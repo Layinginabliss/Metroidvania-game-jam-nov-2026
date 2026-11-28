@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dhm73ocmccscy" path="res://assets/graphics/players/player/crumple/crumple_1.png" id="3_ckjjb"]
 [ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="4_ckjjb"]
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="13_8ydkj"]
+[ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/humanoid/animation_player.gd" id="15_664or"]
 [ext_resource type="PackedScene" uid="uid://dccju4ilifmkc" path="res://scenes/creature/humanoid/movement/player_humanoid_movement.tscn" id="18_lgqa7"]
-[ext_resource type="PackedScene" uid="uid://cwpqa7n5qi3x5" path="res://scenes/abilities/possession/possession_ability.tscn" id="18_uf5tr"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="27_ep0i3"]
 [ext_resource type="AudioStream" uid="uid://dcjs1wjtti2on" path="res://assets/sounds/sfx/health.mp3" id="31_lgug4"]
 [ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/0.png" id="32_47vg8"]
@@ -521,6 +521,9 @@ height = 10.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o7e1a"]
 size = Vector2(50.2221, 12.9622)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ckjjb"]
+radius = 24.66892
+
 [node name="Player" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
 scale = Vector2(3, 3)
@@ -536,6 +539,7 @@ script = ExtResource("13_8ydkj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=382071799]
 libraries/ = SubResource("AnimationLibrary_x6vp5")
+script = ExtResource("15_664or")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=475849694 groups=["players_hurtboxes"]]
 collision_layer = 64
@@ -580,8 +584,6 @@ position = Vector2(0, 17.667)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_wsbty")
 
-[node name="PossessionAbility" parent="." unique_id=634176400 instance=ExtResource("18_uf5tr")]
-
 [node name="PlayerHumanoidMovement" parent="." unique_id=1802295278 instance=ExtResource("18_lgqa7")]
 
 [node name="Areas" type="Node2D" parent="." unique_id=1164605369]
@@ -594,5 +596,13 @@ collision_mask = 64
 position = Vector2(30.889, -5.481)
 shape = SubResource("RectangleShape2D_o7e1a")
 
+[node name="Possession" type="Area2D" parent="." unique_id=1647292535]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Possession" unique_id=2023779271]
+shape = SubResource("CircleShape2D_ckjjb")
+debug_color = Color(0.6745098, 0.30588236, 1, 0.25882354)
+
 [connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]
 [connection signal="timeout" from="Timers/KnockbackTimer" to="." method="_on_knockback_timer_timeout"]
+[connection signal="area_entered" from="Possession" to="." method="_on_possession_area_entered"]
+[connection signal="area_exited" from="Possession" to="." method="_on_possession_area_exited"]

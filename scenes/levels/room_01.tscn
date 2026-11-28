@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
 [ext_resource type="Texture2D" uid="uid://dsrqijiebhbc8" path="res://assets/graphics/background/62025.png" id="2_4sxou"]
+[ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/enemies/enemy_01.tscn" id="5_vwr6b"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/humanoid/player.tscn" id="10_omyku"]
 
@@ -18,22 +19,6 @@ script = ExtResource("1_72afm")
 [node name="Player" parent="." unique_id=813496094 groups=["player"] instance=ExtResource("10_omyku")]
 position = Vector2(401, 400)
 scale = Vector2(6.5, 6.5)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=209131000]
-position = Vector2(-0.7692313, -7.384615)
-scale = Vector2(0.333333, 0.333333)
-process_callback = 0
-limit_left = 0
-limit_top = 0
-limit_right = 2150
-limit_bottom = 720
-limit_smoothed = true
-position_smoothing_speed = 60.0
-rotation_smoothing_speed = 60.0
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-editor_draw_limits = true
-editor_draw_drag_margin = true
 
 [node name="backgrounds" type="Node2D" parent="." unique_id=594089972]
 
@@ -66,3 +51,21 @@ position = Vector2(1490, 470)
 [node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
 position = Vector2(603, 395)
 scale = Vector2(6.5, 6.5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1710120928]
+position = Vector2(-0.7692313, -7.384615)
+scale = Vector2(0.333333, 0.333333)
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 2150
+limit_bottom = 720
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 60.0
+rotation_smoothing_speed = 60.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+editor_draw_limits = true
+editor_draw_drag_margin = true
+script = ExtResource("5_sw8xa")

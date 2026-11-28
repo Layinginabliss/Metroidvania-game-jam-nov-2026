@@ -365,9 +365,9 @@ wait_time = 0.8
 one_shot = true
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1371471529]
-offset_left = -24.1667
+offset_left = -22.083332
 offset_top = -32.5
-offset_right = 18.8333
+offset_right = 20.916668
 offset_bottom = -28.5
 theme_override_styles/background = SubResource("StyleBoxFlat_dj66j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_wfs6c")

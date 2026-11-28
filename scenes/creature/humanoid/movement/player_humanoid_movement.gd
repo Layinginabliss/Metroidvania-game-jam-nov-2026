@@ -1,4 +1,4 @@
-extends Node
+extends Movement
 
 @export var knockback_force := 400.0
 

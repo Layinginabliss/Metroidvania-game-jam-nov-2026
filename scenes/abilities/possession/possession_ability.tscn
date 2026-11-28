@@ -1,12 +1,24 @@
-[gd_scene format=3 uid="uid://cwpqa7n5qi3x5"]
+[gd_scene format=3 uid="uid://c2a6n4qrm7fve"]
 
-[ext_resource type="Script" uid="uid://d4itp63vdy3ko" path="res://scenes/abilities/possession/possession_ability.gd" id="1_xwupb"]
+[sub_resource type="GDScript" id="GDScript_qtrgl"]
+script/source = "extends Area2D
+
+@onready var creature := get_parent()
+
+@export var anim: AnimationPlayer
+var movement: Movement
+
+var enabled := true
+
+
+func _physics_process(delta: float) -> void:
+"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6h0ru"]
 radius = 32.06244
 
 [node name="PossessionAbility" type="Area2D" unique_id=634176400]
-script = ExtResource("1_xwupb")
+script = SubResource("GDScript_qtrgl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1854021481]
 shape = SubResource("CircleShape2D_6h0ru")
