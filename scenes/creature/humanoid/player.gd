@@ -36,7 +36,6 @@ func _physics_process(delta: float) -> void:
 					play_or_restart("idle")
 
 
-
 func possess(target: CharacterBody2D):
 	play_or_restart('crumple')
 	# Remove movement node from self. Recreate it and add it to the target
