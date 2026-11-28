@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://6osl0lh4fg7k"]
 
-[ext_resource type="Script" uid="uid://bvnkky7k73ykw" path="res://scenes/creature/creature.gd" id="1_kvlxm"]
+[ext_resource type="Script" uid="uid://egpnfypy5qul" path="res://scenes/creature/humanoid/player.gd" id="1_u56jr"]
 [ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="2_ujiej"]
+[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/crumple/0.png" id="3_ckjjb"]
+[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="4_ckjjb"]
+[ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="13_8ydkj"]
+[ext_resource type="PackedScene" uid="uid://dccju4ilifmkc" path="res://scenes/creature/humanoid/movement/player_humanoid_movement.tscn" id="18_lgqa7"]
+[ext_resource type="PackedScene" uid="uid://cwpqa7n5qi3x5" path="res://scenes/abilities/possession/possession_ability.tscn" id="18_uf5tr"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="27_ep0i3"]
 [ext_resource type="AudioStream" uid="uid://dcjs1wjtti2on" path="res://assets/sounds/sfx/health.mp3" id="31_lgug4"]
 [ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/0.png" id="32_47vg8"]
-[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="38_liy36"]
 [ext_resource type="Texture2D" uid="uid://gty3kjasn6r4" path="res://assets/graphics/players/player/run/0.png" id="41_gysdj"]
 [ext_resource type="Texture2D" uid="uid://jwkeltx172ml" path="res://assets/graphics/players/player/run/1.png" id="42_tt3kk"]
 [ext_resource type="Texture2D" uid="uid://dxpaxeu8eq7ix" path="res://assets/graphics/players/player/run/2.png" id="43_4sh81"]
@@ -17,6 +21,10 @@
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="53_xmoj3"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="64_efrae"]
 [ext_resource type="AudioStream" uid="uid://brtedo3hvtvq2" path="res://assets/sounds/sfx/Jump.wav" id="67_veupc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckjjb"]
+atlas = ExtResource("3_ckjjb")
+region = Rect2(0, 0, 389, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vxsnf"]
 animations = [{
@@ -30,7 +38,15 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("38_liy36")
+"texture": SubResource("AtlasTexture_ckjjb")
+}],
+"loop": true,
+"name": &"crumple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ckjjb")
 }],
 "loop": true,
 "name": &"death",
@@ -38,7 +54,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("38_liy36")
+"texture": ExtResource("4_ckjjb")
 }],
 "loop": true,
 "name": &"fall",
@@ -46,7 +62,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("38_liy36")
+"texture": ExtResource("4_ckjjb")
 }],
 "loop": true,
 "name": &"hurt",
@@ -62,7 +78,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("38_liy36")
+"texture": ExtResource("4_ckjjb")
 }],
 "loop": true,
 "name": &"jump",
@@ -97,6 +113,21 @@ animations = [{
 "name": &"run",
 "speed": 5.0
 }]
+
+[sub_resource type="Animation" id="Animation_ckjjb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"crumple"]
+}
 
 [sub_resource type="Animation" id="Animation_rj0pe"]
 resource_name = "attack_1"
@@ -206,6 +237,21 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_664or"]
+resource_name = "crumple"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"crumple"]
 }
 
 [sub_resource type="Animation" id="Animation_dl2vw"]
@@ -431,8 +477,10 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x6vp5"]
 _data = {
+&"RESET": SubResource("Animation_ckjjb"),
 &"attack_1": SubResource("Animation_rj0pe"),
 &"attack_2": SubResource("Animation_n7b5s"),
+&"crumple": SubResource("Animation_664or"),
 &"death": SubResource("Animation_dl2vw"),
 &"fall": SubResource("Animation_kpa7h"),
 &"hurt": SubResource("Animation_fq0eu"),
@@ -445,23 +493,24 @@ _data = {
 radius = 5.0
 height = 38.6667
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7e1a"]
-size = Vector2(50.2221, 12.9622)
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wsbty"]
 radius = 2.0
 height = 10.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7e1a"]
+size = Vector2(50.2221, 12.9622)
+
 [node name="Player" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
 scale = Vector2(3, 3)
-script = ExtResource("1_kvlxm")
+script = ExtResource("1_u56jr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2077547715]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_vxsnf")
-animation = &"attack"
+animation = &"crumple"
+script = ExtResource("13_8ydkj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=382071799]
 libraries/ = SubResource("AnimationLibrary_x6vp5")
@@ -473,14 +522,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=671997702]
 position = Vector2(0, 1.333)
 shape = SubResource("CapsuleShape2D_y6jj8")
-
-[node name="AttackArea" type="Area2D" parent="." unique_id=1546934248]
-collision_layer = 0
-collision_mask = 64
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1448359512]
-position = Vector2(30.889, -5.481)
-shape = SubResource("RectangleShape2D_o7e1a")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=524625524]
 
@@ -516,6 +557,20 @@ position = Vector2(0, -32)
 position = Vector2(0, 17.667)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_wsbty")
+
+[node name="PossessionAbility" parent="." unique_id=634176400 instance=ExtResource("18_uf5tr")]
+
+[node name="PlayerHumanoidMovement" parent="." unique_id=1802295278 instance=ExtResource("18_lgqa7")]
+
+[node name="Areas" type="Node2D" parent="." unique_id=1164605369]
+
+[node name="AttackArea" type="Area2D" parent="Areas" unique_id=1546934248]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AttackArea" unique_id=1448359512]
+position = Vector2(30.889, -5.481)
+shape = SubResource("RectangleShape2D_o7e1a")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]

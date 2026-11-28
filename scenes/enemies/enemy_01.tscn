@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dleg5l4a313wr"]
 
-[ext_resource type="Script" uid="uid://bvnkky7k73ykw" path="res://scenes/creature/creature.gd" id="1_r0rtg"]
+[ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/humanoid/melee_enemy.gd" id="1_qspso"]
 [ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="2_3rsay"]
 [ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="12_8e45c"]
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="14_b46ud"]
+[ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/abilities/possession/possessable.tscn" id="17_b46ud"]
+[ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/humanoid/movement/ai_humanoid_movement.tscn" id="18_qspso"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="37_vjqv4"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="38_vdl7s"]
 [ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/knight_1/hit/0.png" id="52_1tveq"]
@@ -294,7 +296,7 @@ z_index = 3
 scale = Vector2(2.4, 2.4)
 collision_layer = 4
 collision_mask = 17
-script = ExtResource("1_r0rtg")
+script = ExtResource("1_qspso")
 metadata/_edit_horizontal_guides_ = [-34.0]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
@@ -374,6 +376,10 @@ show_percentage = false
 
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
+
+[node name="Possessable" parent="." unique_id=226450465 instance=ExtResource("17_b46ud")]
+
+[node name="AiHumanoidMovement" parent="." unique_id=440392876 instance=ExtResource("18_qspso")]
 
 [connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
 [connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]

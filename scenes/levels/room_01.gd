@@ -22,11 +22,3 @@ func _ready():
 		player.global_position = marker.global_position
 	else:
 		print("spawn marker not found: '%s'. using player’s scene position." % spawn_name)
-
-	# handle direction
-	if direction == "left":
-		player.facing_direction = "left"
-		player.get_node("AnimatedSprite2D").flip_h = true
-	elif direction == "right":
-		player.facing_direction = "right"
-		player.get_node("AnimatedSprite2D").flip_h = false

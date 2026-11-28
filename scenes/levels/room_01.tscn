@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
 [ext_resource type="Texture2D" uid="uid://dsrqijiebhbc8" path="res://assets/graphics/background/62025.png" id="2_4sxou"]
-[ext_resource type="Script" uid="uid://k27er1m2gkee" path="res://scenes/player/player_movement.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/enemies/enemy_01.tscn" id="5_vwr6b"]
-[ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/player/player.tscn" id="10_omyku"]
+[ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/humanoid/player.tscn" id="10_omyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxjjj"]
 size = Vector2(2168, 20)
@@ -15,6 +14,26 @@ size = Vector2(717.5, 20)
 [node name="Level" type="Node2D" unique_id=1203933158]
 process_mode = 1
 script = ExtResource("1_72afm")
+
+[node name="Player" parent="." unique_id=813496094 groups=["player"] instance=ExtResource("10_omyku")]
+position = Vector2(401, 400)
+scale = Vector2(6.5, 6.5)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=209131000]
+position = Vector2(-0.7692313, -7.384615)
+scale = Vector2(0.333333, 0.333333)
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 2150
+limit_bottom = 720
+limit_smoothed = true
+position_smoothing_speed = 60.0
+rotation_smoothing_speed = 60.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+editor_draw_limits = true
+editor_draw_drag_margin = true
 
 [node name="backgrounds" type="Node2D" parent="." unique_id=594089972]
 
@@ -39,26 +58,6 @@ position = Vector2(2150, 355)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_tk4et")
 
-[node name="Player" parent="." unique_id=813496094 instance=ExtResource("10_omyku")]
-position = Vector2(401, 400)
-scale = Vector2(6.5, 6.5)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=209131000]
-position = Vector2(-0.7692313, -7.384615)
-scale = Vector2(0.333333, 0.333333)
-process_callback = 0
-limit_left = 0
-limit_top = 0
-limit_right = 2150
-limit_bottom = 720
-limit_smoothed = true
-position_smoothing_speed = 60.0
-rotation_smoothing_speed = 60.0
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-editor_draw_limits = true
-editor_draw_drag_margin = true
-
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1250210372]
 
 [node name="CabinDoor" type="Marker2D" parent="SpawnPoints" unique_id=681890856]
@@ -67,7 +66,3 @@ position = Vector2(1490, 470)
 [node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
 position = Vector2(603, 395)
 scale = Vector2(6.5, 6.5)
-
-[node name="PlayerMovement" type="Node" parent="." unique_id=103267125 node_paths=PackedStringArray("body")]
-script = ExtResource("5_sw8xa")
-body = NodePath("../MeleeEnemy")
