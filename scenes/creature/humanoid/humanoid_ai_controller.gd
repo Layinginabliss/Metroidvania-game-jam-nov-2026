@@ -14,6 +14,7 @@ var _player_noticed := false
 var _player_in_range := false
 var _ability_processing := false
 
+
 func _physics_process(delta):
 	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
