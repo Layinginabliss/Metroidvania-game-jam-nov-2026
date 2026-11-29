@@ -59,9 +59,9 @@ func _punch():
 	ability_delay_timer.start()
 	await ability_delay_timer.timeout
 	
-	$Sounds/AttackSound.play()
+	anim.play_or_restart('ability_1') #also plays sound
 	
-	if _player_in_range:
+	if _player_in_range and not _is_possessed:
 		_player.take_damage()
 
 
@@ -74,8 +74,6 @@ func _die_after_possession():
 	_is_possessed = false
 	# TODO Implement death
 	queue_free()
-	
-	
 
 
 func _on_notice_area_entered(area: Area2D) -> void:

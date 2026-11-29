@@ -1,7 +1,6 @@
 extends Controller
 
 const RUN_SPEED := 300
-const ATTACK_DELAY_SECONDS := 1
 
 @onready var creature: CharacterBody2D = get_parent()
 
