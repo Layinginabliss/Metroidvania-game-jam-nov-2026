@@ -1,30 +1,30 @@
 [gd_scene format=3 uid="uid://dleg5l4a313wr"]
 
-[ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/humanoid/melee_enemy.gd" id="1_qspso"]
-[ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="2_3rsay"]
-[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="12_8e45c"]
-[ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="14_b46ud"]
-[ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="16_haal4"]
-[ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/abilities/possession/possessable.tscn" id="17_b46ud"]
-[ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/humanoid/humanoid_ai_controller.tscn" id="18_qspso"]
-[ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="37_vjqv4"]
-[ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="38_vdl7s"]
-[ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/knight_1/hit/0.png" id="52_1tveq"]
-[ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/0.png" id="53_4byjn"]
-[ext_resource type="Texture2D" uid="uid://gty3kjasn6r4" path="res://assets/graphics/players/player/run/0.png" id="63_hsk0k"]
-[ext_resource type="Texture2D" uid="uid://jwkeltx172ml" path="res://assets/graphics/players/player/run/1.png" id="64_0pndg"]
-[ext_resource type="Texture2D" uid="uid://dxpaxeu8eq7ix" path="res://assets/graphics/players/player/run/2.png" id="65_afgge"]
-[ext_resource type="Texture2D" uid="uid://db0o7p74mu1jg" path="res://assets/graphics/players/player/run/3.png" id="66_txfxa"]
-[ext_resource type="Texture2D" uid="uid://bk12m63fjdnbi" path="res://assets/graphics/players/player/run/4.png" id="67_k35iu"]
-[ext_resource type="Texture2D" uid="uid://c63wjt6on3b1" path="res://assets/graphics/players/player/run/5.png" id="68_h8ch7"]
-[ext_resource type="Texture2D" uid="uid://5i2r76m81mk6" path="res://assets/graphics/players/player/run/6.png" id="69_x6vr0"]
-[ext_resource type="Texture2D" uid="uid://dfivg4o6lui88" path="res://assets/graphics/players/player/run/7.png" id="70_nhs7x"]
+[ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/melee_enemy/melee_enemy.gd" id="1_eykvj"]
+[ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/abilities/possession/possessable.tscn" id="2_andil"]
+[ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="3_5c1sl"]
+[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="4_x5uqo"]
+[ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/knight_1/hit/0.png" id="5_sucwi"]
+[ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/0.png" id="6_c5ac5"]
+[ext_resource type="Texture2D" uid="uid://gty3kjasn6r4" path="res://assets/graphics/players/player/run/0.png" id="7_5oene"]
+[ext_resource type="Texture2D" uid="uid://jwkeltx172ml" path="res://assets/graphics/players/player/run/1.png" id="8_0hpot"]
+[ext_resource type="Texture2D" uid="uid://dxpaxeu8eq7ix" path="res://assets/graphics/players/player/run/2.png" id="9_d1v2e"]
+[ext_resource type="Texture2D" uid="uid://db0o7p74mu1jg" path="res://assets/graphics/players/player/run/3.png" id="10_vsbca"]
+[ext_resource type="Texture2D" uid="uid://bk12m63fjdnbi" path="res://assets/graphics/players/player/run/4.png" id="11_a5b57"]
+[ext_resource type="Texture2D" uid="uid://c63wjt6on3b1" path="res://assets/graphics/players/player/run/5.png" id="12_36rfs"]
+[ext_resource type="Texture2D" uid="uid://5i2r76m81mk6" path="res://assets/graphics/players/player/run/6.png" id="13_5ettr"]
+[ext_resource type="Texture2D" uid="uid://dfivg4o6lui88" path="res://assets/graphics/players/player/run/7.png" id="14_o40lk"]
+[ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="15_vqg2w"]
+[ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="16_5il1r"]
+[ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="17_tups7"]
+[ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="18_77x4c"]
+[ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/melee_enemy/melee_ai_controller.tscn" id="19_jsny2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cbeah"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_3rsay")
+"texture": ExtResource("3_5c1sl")
 }],
 "loop": true,
 "name": &"attack",
@@ -32,7 +32,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("12_8e45c")
+"texture": ExtResource("4_x5uqo")
 }],
 "loop": true,
 "name": &"death",
@@ -40,7 +40,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("52_1tveq")
+"texture": ExtResource("5_sucwi")
 }],
 "loop": true,
 "name": &"hit",
@@ -48,7 +48,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("53_4byjn")
+"texture": ExtResource("6_c5ac5")
 }],
 "loop": true,
 "name": &"idle",
@@ -56,28 +56,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("63_hsk0k")
+"texture": ExtResource("7_5oene")
 }, {
 "duration": 1.0,
-"texture": ExtResource("64_0pndg")
+"texture": ExtResource("8_0hpot")
 }, {
 "duration": 1.0,
-"texture": ExtResource("65_afgge")
+"texture": ExtResource("9_d1v2e")
 }, {
 "duration": 1.0,
-"texture": ExtResource("66_txfxa")
+"texture": ExtResource("10_vsbca")
 }, {
 "duration": 1.0,
-"texture": ExtResource("67_k35iu")
+"texture": ExtResource("11_a5b57")
 }, {
 "duration": 1.0,
-"texture": ExtResource("68_h8ch7")
+"texture": ExtResource("12_36rfs")
 }, {
 "duration": 1.0,
-"texture": ExtResource("69_x6vr0")
+"texture": ExtResource("13_5ettr")
 }, {
 "duration": 1.0,
-"texture": ExtResource("70_nhs7x")
+"texture": ExtResource("14_o40lk")
 }],
 "loop": true,
 "name": &"run",
@@ -291,21 +291,21 @@ z_index = 3
 scale = Vector2(2.4, 2.4)
 collision_layer = 4
 collision_mask = 17
-script = ExtResource("1_qspso")
+script = ExtResource("1_eykvj")
 metadata/_edit_horizontal_guides_ = [-34.0]
 
-[node name="Possessable" parent="." unique_id=226450465 instance=ExtResource("17_b46ud")]
+[node name="Possessable" parent="." unique_id=226450465 instance=ExtResource("2_andil")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_cbeah")
 animation = &"run"
-script = ExtResource("14_b46ud")
+script = ExtResource("15_vqg2w")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]
 libraries/ = SubResource("AnimationLibrary_vc0v1")
-script = ExtResource("16_haal4")
+script = ExtResource("16_5il1r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821321321 groups=["Enemies", "Entities"]]
 position = Vector2(0, 17)
@@ -322,14 +322,14 @@ shape = SubResource("CapsuleShape2D_ssgva")
 [node name="Sounds" type="Node2D" parent="." unique_id=245705436]
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="Sounds" unique_id=803505793]
-stream = ExtResource("37_vjqv4")
+stream = ExtResource("17_tups7")
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Sounds" unique_id=696682130]
-stream = ExtResource("37_vjqv4")
+stream = ExtResource("17_tups7")
 volume_db = 1.0
 
 [node name="AttackSound" type="AudioStreamPlayer" parent="Sounds" unique_id=141846948]
-stream = ExtResource("38_vdl7s")
+stream = ExtResource("18_77x4c")
 
 [node name="Timers" type="Node" parent="." unique_id=1936062718]
 
@@ -356,7 +356,7 @@ show_percentage = false
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
 
-[node name="HumanoidAiController" parent="." unique_id=1789578748 instance=ExtResource("18_qspso")]
+[node name="HumanoidAiController" parent="." unique_id=1789578748 instance=ExtResource("19_jsny2")]
 
 [connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
 [connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]

@@ -53,3 +53,9 @@ func take_damage():
 	anim.play_or_restart("hurt", true)
 	sprite.start_hit_flicker()
 	Globals.player_health -= 1
+	
+# health component
+func heal():
+	if Globals.player_health < Globals.HEALTH_MAX:
+		$Sounds/HealthSound.play()
+		Globals.player_health += 1

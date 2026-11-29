@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
 [ext_resource type="Texture2D" uid="uid://dsrqijiebhbc8" path="res://assets/graphics/background/62025.png" id="2_4sxou"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
-[ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/enemies/melee_enemy.tscn" id="5_vwr6b"]
-[ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/humanoid/main_character.tscn" id="10_omyku"]
+[ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
+[ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/main_character/main_character.tscn" id="10_omyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxjjj"]
 size = Vector2(2168, 20)

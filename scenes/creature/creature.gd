@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/player/player_controller.tscn")
+var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/creature/main_character/player_controller.tscn")
 
 var direction
 

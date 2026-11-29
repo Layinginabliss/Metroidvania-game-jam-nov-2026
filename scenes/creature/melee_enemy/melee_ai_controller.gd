@@ -3,7 +3,7 @@ extends Controller
 const RUN_SPEED := 300
 const ATTACK_DELAY_SECONDS := 1
 
-var AI_CONTROLLER: PackedScene = preload("res://scenes/creature/humanoid/humanoid_ai_controller.tscn")
+var AI_CONTROLLER: PackedScene = preload("res://scenes/creature/melee_enemy/melee_ai_controller.tscn")
 
 @onready var creature: CharacterBody2D = get_parent()
 @onready var areas: Node2D = get_node("Areas")
