@@ -9,12 +9,18 @@ var possession_target: CharacterBody2D
 signal has_possession_of(target_creature)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	# Handle possession input
 	if Input.is_action_just_pressed("interact") and possession_target != null and Globals.player_control:
 		_possess()
 		
-
+	# Handle facing direction - TODO get animation to handle
+	if direction < 0:
+		sprite.flip_h = true
+	elif direction > 0:
+		sprite.flip_h = false
+		
+		
 	# Animation
 	if not anim.current_animation == "crumple":
 		if not is_on_floor():

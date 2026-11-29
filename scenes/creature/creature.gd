@@ -2,10 +2,15 @@ extends CharacterBody2D
 
 var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/creature/main_character/player_controller.tscn")
 
-var direction
-
 signal died
 
+var direction: float
 
 func _add_player_controller():
 	add_child(PLAYER_CONTROLLER.instantiate())
+
+func ability_1(): #B
+	pass
+	
+func ability_2(): #LT
+	pass

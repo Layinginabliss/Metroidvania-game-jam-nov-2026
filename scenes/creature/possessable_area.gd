@@ -1,7 +1,7 @@
 extends Area2D
 
 
-@onready var creature := get_parent()
+@export var creature: CharacterBody2D
 @onready var interact_button = get_node("Sprite2D")
 	
 	

@@ -478,6 +478,8 @@ script = ExtResource("1_u56jr")
 [node name="PlayerController" parent="." unique_id=1802295278 instance=ExtResource("2_3l3k4")]
 
 [node name="PossessionArea" type="Area2D" parent="." unique_id=1647292535]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=2023779271]
 shape = SubResource("CircleShape2D_ckjjb")

@@ -1,40 +1,6 @@
 [gd_scene format=3 uid="uid://y1i8uxpdr38g"]
 
 [ext_resource type="Script" uid="uid://dksgay2srv2wp" path="res://scenes/creature/melee_enemy/melee_ai_controller.gd" id="1_bdygt"]
-[ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="2_0e3gs"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bdygt"]
-radius = 89.1
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bdygt"]
-size = Vector2(15.2774, 15.3411)
-
-[node name="MeleeAiController" type="Node2D" unique_id=475230189]
+[node name="MeleeAiController" type="Node" unique_id=364082728]
 script = ExtResource("1_bdygt")
-
-[node name="Areas" type="Node2D" parent="." unique_id=188994131]
-
-[node name="NoticeArea" type="Area2D" parent="Areas" unique_id=110648007]
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=923066781]
-shape = SubResource("CircleShape2D_bdygt")
-
-[node name="AttackRange" type="Area2D" parent="Areas" unique_id=555539446]
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AttackRange" unique_id=695956435]
-position = Vector2(15, -5.5)
-shape = SubResource("RectangleShape2D_bdygt")
-
-[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=1967461848]
-stream = ExtResource("2_0e3gs")
-
-[node name="AbilityDelayTimer" type="Timer" parent="." unique_id=875496454]
-
-[connection signal="area_entered" from="Areas/NoticeArea" to="." method="_on_notice_area_area_entered"]
-[connection signal="area_exited" from="Areas/NoticeArea" to="." method="_on_notice_area_area_exited"]
-[connection signal="area_entered" from="Areas/AttackRange" to="." method="_on_attack_range_area_entered"]
-[connection signal="area_exited" from="Areas/AttackRange" to="." method="_on_attack_range_area_exited"]
