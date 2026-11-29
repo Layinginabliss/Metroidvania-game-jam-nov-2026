@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c2a6n4qrm7fve"]
+
+[sub_resource type="GDScript" id="GDScript_qtrgl"]
+script/source = "extends Area2D
+
+@onready var creature := get_parent()
+
+@export var anim: AnimationPlayer
+var movement: Movement
+
+var enabled := true
+
+
+func _physics_process(delta: float) -> void:
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6h0ru"]
+radius = 32.06244
+
+[node name="PossessionAbility" type="Area2D" unique_id=634176400]
+script = SubResource("GDScript_qtrgl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1854021481]
+shape = SubResource("CircleShape2D_6h0ru")
+debug_color = Color(0.54284835, 0.42187306, 0.96481735, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
