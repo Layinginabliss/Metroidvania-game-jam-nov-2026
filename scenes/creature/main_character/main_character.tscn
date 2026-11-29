@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/jump.png" id="8_8l8hj"]
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="13_8ydkj"]
 [ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="15_664or"]
+[ext_resource type="Texture2D" uid="uid://br43j2lsfgx1x" path="res://assets/graphics/hud/transparent-button-xbox-xbox-b-button-ico-11563250430ffphnhh1sb.png" id="24_rq4vc"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="27_ep0i3"]
 [ext_resource type="AudioStream" uid="uid://dcjs1wjtti2on" path="res://assets/sounds/sfx/health.mp3" id="31_lgug4"]
 [ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/idle.png" id="32_47vg8"]
@@ -414,8 +415,6 @@ scale = Vector2(3, 3)
 collision_layer = 2
 script = ExtResource("1_u56jr")
 
-[node name="PlayerController" parent="." unique_id=1802295278 instance=ExtResource("2_3l3k4")]
-
 [node name="PossessionArea" type="Area2D" parent="." unique_id=1647292535]
 collision_layer = 0
 collision_mask = 4
@@ -478,6 +477,14 @@ position = Vector2(0, -32)
 position = Vector2(0, 17.667)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_wsbty")
+
+[node name="PlayerController" parent="." unique_id=2143893911 instance=ExtResource("2_3l3k4")]
+
+[node name="DodgeButton" type="Sprite2D" parent="." unique_id=1028590656]
+visible = false
+position = Vector2(21.44722, -22.13849)
+scale = Vector2(0.008458995, 0.00899071)
+texture = ExtResource("24_rq4vc")
 
 [connection signal="area_entered" from="PossessionArea" to="." method="_on_possession_area_entered"]
 [connection signal="area_exited" from="PossessionArea" to="." method="_on_possession_area_exited"]

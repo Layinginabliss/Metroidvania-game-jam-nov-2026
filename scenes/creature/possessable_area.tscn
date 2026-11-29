@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4nf3hdvvb2y2"]
 
 [ext_resource type="Script" uid="uid://pejeoibbkc0d" path="res://scenes/creature/possessable_area.gd" id="1_fiiuy"]
-[ext_resource type="Texture2D" uid="uid://c2ichllh6u5lm" path="res://assets/graphics/hud/xbox_x.png" id="2_h67n3"]
+[ext_resource type="Texture2D" uid="uid://ddqi41ev6er1c" path="res://assets/graphics/hud/277-2772222_xbox-y-button-png-transparent-png-xbox-controller.png" id="2_wxea2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_umc32"]
 radius = 26.019224
@@ -15,11 +15,11 @@ script = ExtResource("1_fiiuy")
 shape = SubResource("CircleShape2D_umc32")
 debug_color = Color(0.77254903, 0.15686275, 1, 0.09411765)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=239795422]
+[node name="PossessBtn" type="Sprite2D" parent="." unique_id=355818186]
 visible = false
-position = Vector2(17.3125, -25.25)
-scale = Vector2(0.032701716, 0.03292683)
-texture = ExtResource("2_h67n3")
+position = Vector2(18.75, -23.75)
+scale = Vector2(0.013808135, 0.013425937)
+texture = ExtResource("2_wxea2")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

@@ -286,6 +286,8 @@ collision_mask = 17
 script = ExtResource("1_eykvj")
 metadata/_edit_horizontal_guides_ = [-34.0]
 
+[node name="MeleeAiController" parent="." unique_id=1789578748 instance=ExtResource("19_jsny2")]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
@@ -370,8 +372,6 @@ show_percentage = false
 
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
-
-[node name="MeleeAiController" parent="." unique_id=1789578748 instance=ExtResource("19_jsny2")]
 
 [connection signal="area_entered" from="Areas/AbilityRange" to="." method="_on_ability_range_area_entered"]
 [connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]

@@ -2,21 +2,30 @@ extends Controller
 
 const RUN_SPEED := 450
 
-@onready var creature := get_parent()
+@onready var creature: Creature = get_parent()
 
 var _losing_movement := false
 var _is_jumping := false
 var _is_running := false
 var _is_moving := false
+var _ability_1_enabled := false
 
 
 func _ready():
 	creature.died.connect(finish_movement_then_queue_free)
+	creature.enable_ability_1.connect(_enable_ability_1)
+	creature.disable_ability_1.connect(_disable_ability_1)
 
-	
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ability_1"):
+		if _ability_1_enabled:
+			_handle_ability_1()
+			_disable_ability_1()
+
+
 func _physics_process(delta):
 	creature.direction = Input.get_axis("left", "right")
-	Globals.player_pos = creature.global_position
 		
 	_handle_y_movement(delta)
 	
@@ -51,17 +60,25 @@ func _handle_x_movement():
 
 
 func _handle_jump():
-	if Input.is_action_just_pressed("jump") and creature.is_on_floor() and Globals.player_control:
+	if Input.is_action_just_pressed("jump") and creature.is_on_floor():
 		creature.velocity.y = JUMP_VELOCITY
 		_is_jumping = true
 
 
+func _enable_ability_1():
+	_ability_1_enabled = true
+	
+	
+func _disable_ability_1():
+	_ability_1_enabled = false
+	
+
 func _handle_ability_1(): #B
-	pass
+	creature.ability_1()
 	
 
 func _handle_ability_2(): #LT
-	pass
+	creature.ability_2()
 	
 
 func finish_movement_then_queue_free() -> void:

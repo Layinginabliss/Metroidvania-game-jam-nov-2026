@@ -1,4 +1,4 @@
-extends "res://scenes/creature/creature.gd"
+extends Creature
 
 const HOLD_UNPOSSESS_SECONDS = 3
 var MELEE_AI_CONTROLLER: PackedScene = preload("res://scenes/creature/melee_enemy/melee_ai_controller.tscn")
@@ -10,6 +10,7 @@ var MELEE_AI_CONTROLLER: PackedScene = preload("res://scenes/creature/melee_enem
 @onready var ability_delay_timer: Timer = get_node("Timers/AbilityDelayTimer")
 @onready var areas: Node2D = get_node("Areas")
 
+
 var _is_possessed := false
 var _player_in_range := false
 var _player: CharacterBody2D
@@ -17,12 +18,13 @@ var _player: CharacterBody2D
 signal player_noticed(player: CharacterBody2D)
 signal player_in_ability_range(player: CharacterBody2D)
 
-
+	
 func _input(event: InputEvent) -> void:
 	if _is_possessed:
 		if event.is_action_pressed("unpossess") and Globals.player_control:
 			_die_after_possession()
-	
+
+
 func _physics_process(_delta: float) -> void:
 	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
@@ -57,12 +59,20 @@ func ability_1():
 
 func _punch():
 	ability_delay_timer.start()
+		
 	await ability_delay_timer.timeout
 	
 	anim.play_or_restart('ability_1') #also plays sound
 	
+	if _player.dodged:
+		_player_in_range = false
+		possessable_area.possess_btn.show()
+	
 	if _player_in_range and not _is_possessed:
 		_player.take_damage()
+	
+	_player.enable_dodge(false)
+	possessable_area.possess_btn.hide()
 
 
 # Become un-possesssed
@@ -91,8 +101,10 @@ func _on_notice_area_exited(_area: Area2D) -> void:
 func _on_ability_range_area_entered(area: Area2D) -> void:
 	_player_in_range = true
 	player_in_ability_range.emit(true)
+	_player.enable_dodge(true)
 
 
 func _on_ability_range_area_exited(area: Area2D) -> void:
 	_player_in_range = false
 	player_in_ability_range.emit(false)
+	_player.enable_dodge(false)
