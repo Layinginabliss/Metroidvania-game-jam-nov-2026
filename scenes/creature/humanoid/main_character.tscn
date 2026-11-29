@@ -278,18 +278,6 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sounds/HitSound:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_kpa7h"]
 resource_name = "fall"
@@ -347,18 +335,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sounds/HitSound:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_agtou"]
@@ -493,9 +469,6 @@ height = 38.6667
 radius = 2.0
 height = 14.666667
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7e1a"]
-size = Vector2(50.2221, 12.9622)
-
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
 scale = Vector2(3, 3)
@@ -531,9 +504,6 @@ shape = SubResource("CapsuleShape2D_y6jj8")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=524625524]
 
-[node name="HitSound" type="AudioStreamPlayer" parent="Sounds" unique_id=535047052]
-stream = ExtResource("64_efrae")
-
 [node name="HealthSound" type="AudioStreamPlayer" parent="Sounds" unique_id=911828277]
 stream = ExtResource("31_lgug4")
 
@@ -545,6 +515,10 @@ stream = ExtResource("67_veupc")
 
 [node name="AttackSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1186208546]
 stream = ExtResource("53_xmoj3")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Sounds" unique_id=568944702]
+stream = ExtResource("64_efrae")
+volume_db = 1.0
 
 [node name="Timers" type="Node" parent="." unique_id=1584631906]
 
@@ -563,16 +537,6 @@ position = Vector2(0, -32)
 position = Vector2(0, 17.667)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_wsbty")
-
-[node name="Areas" type="Node2D" parent="." unique_id=1164605369]
-
-[node name="AttackArea" type="Area2D" parent="Areas" unique_id=1546934248]
-collision_layer = 0
-collision_mask = 64
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AttackArea" unique_id=1448359512]
-position = Vector2(30.889, -5.481)
-shape = SubResource("RectangleShape2D_o7e1a")
 
 [connection signal="area_entered" from="Possession" to="." method="_on_possession_area_entered"]
 [connection signal="area_exited" from="Possession" to="." method="_on_possession_area_exited"]

@@ -20,6 +20,13 @@ func _physics_process(delta):
 	direction = Input.get_axis("left", "right")
 	Globals.player_pos = creature.global_position
 	
+	# Handle facing direction - TODO get animation to handle
+	if direction < 0:
+		creature.sprite.flip_h = true
+	elif direction > 0:
+		creature.sprite.flip_h = false
+		
+		
 	_handle_y_movement(delta)
 	
 	if _losing_movement:
@@ -58,7 +65,11 @@ func _handle_jump():
 		_is_jumping = true
 
 
-func _handle_ability_1():
+func _handle_ability_1(): #B
+	pass
+	
+
+func _handle_ability_2(): #LT
 	pass
 	
 

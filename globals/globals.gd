@@ -12,7 +12,7 @@ var next_spawn_point: String = "default"
 var next_facing_direction: String = "right"  # or "left"
 
 const HEALTH_MAX: int = 5
-var player_health: int = 5:
+var player_health: int = HEALTH_MAX:
 	set(value):
 		player_health = value
 		stat_change.emit()

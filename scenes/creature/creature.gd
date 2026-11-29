@@ -1,12 +1,8 @@
 extends CharacterBody2D
 
-enum Facing { LEFT, RIGHT }
-
 var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/player/player_controller.tscn")
 
 var direction
-
-@onready var areas: Node2D = get_node_or_null("Areas")
 
 signal died
 

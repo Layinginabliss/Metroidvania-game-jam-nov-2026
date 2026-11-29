@@ -6,15 +6,6 @@ extends "res://scenes/creature/creature.gd"
 
 var attacking := false
 
-func _physics_process(delta: float) -> void:
-	# Sprite facing direction
-	var control = get_controller_node()
-	if control:
-		if control.direction < 0:
-			_set_facing(Facing.LEFT)
-		elif control.direction > 0:
-			_set_facing(Facing.RIGHT)
-			
 
 func get_possessed():
 	var control = get_controller_node()
@@ -50,14 +41,3 @@ func get_controller_node():
 	var control = get_node_or_null('PlayerController')
 	control = get_node_or_null('HumanoidAiController') if control == null else control
 	return control
-	
-	
-func _set_facing(facing) -> void:
-	if facing == Facing.LEFT:
-		sprite.flip_h = true
-		if areas:
-			areas.scale.x = -1
-	else:
-		sprite.flip_h = false
-		if areas:
-			areas.scale.x = 1

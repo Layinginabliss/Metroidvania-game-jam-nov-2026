@@ -9,21 +9,10 @@ signal has_possession_of(target_creature)
 
 
 func _physics_process(delta: float) -> void:
-	# Check if player creature have a movement node. If not then we are possessing something
-	var control = get_node_or_null('PlayerControl')
-		
-	
 	# Handle possession input
 	if Input.is_action_just_pressed("interact") and possession_target != null and Globals.player_control:
 		_possess()
-	
-	# Sprite facing direction
-	if control:
-		if control.direction < 0:
-			_set_facing(Facing.LEFT)
-		elif control.direction > 0:
-			_set_facing(Facing.RIGHT)
-	
+
 	# Animation
 	if not anim.current_animation == "crumple":
 		if not is_on_floor():
@@ -51,20 +40,16 @@ func _possess():
 	possession_target = null
 
 
-func _set_facing(facing) -> void:
-	if facing == Facing.LEFT:
-		sprite.flip_h = true
-		if areas:
-			areas.scale.x = -1
-	else:
-		sprite.flip_h = false
-		if areas:
-			areas.scale.x = 1
-
-
 func _on_possession_area_entered(area: Area2D) -> void:
 	possession_target = area.creature
 
 
 func _on_possession_area_exited(_area: Area2D) -> void:
 	possession_target = null
+	
+
+func take_damage():
+	$Sounds/HitSound.play()
+	anim.play_or_restart("hurt", true)
+	sprite.start_hit_flicker()
+	Globals.player_health -= 1

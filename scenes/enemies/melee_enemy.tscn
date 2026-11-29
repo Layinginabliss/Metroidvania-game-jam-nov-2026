@@ -280,9 +280,6 @@ height = 15.8333
 radius = 6.66667
 height = 38.3333
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_44huu"]
-size = Vector2(15.2774, 15.3411)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj66j"]
 bg_color = Color(0, 0, 0, 0.929412)
 
@@ -321,16 +318,6 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1615003724]
 shape = SubResource("CapsuleShape2D_ssgva")
-
-[node name="Areas" type="Node2D" parent="." unique_id=919086847]
-
-[node name="AttackArea" type="Area2D" parent="Areas" unique_id=153733043]
-collision_layer = 0
-collision_mask = 64
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AttackArea" unique_id=1025112986]
-position = Vector2(15, -5.5)
-shape = SubResource("RectangleShape2D_44huu")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=245705436]
 
