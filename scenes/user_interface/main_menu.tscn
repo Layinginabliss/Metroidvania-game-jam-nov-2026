@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://cdekdfm1xyjly"]
+[gd_scene format=3 uid="uid://cdekdfm1xyjly"]
 
-[ext_resource type="Script" path="res://scenes/user_interface/main_menu.gd" id="1_pguvi"]
+[ext_resource type="Script" uid="uid://ddk88pqy88bbi" path="res://scenes/user_interface/main_menu.gd" id="1_pguvi"]
 [ext_resource type="Texture2D" uid="uid://btpescxskpw8i" path="res://assets/graphics/background/main-menu/black.png" id="2_r85m0"]
 [ext_resource type="AudioStream" uid="uid://dbs6asxp4qqqr" path="res://assets/sounds/bgm/01 - buffy - old fashion - intro.mp3" id="3_47d16"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=409304052]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -14,14 +14,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pguvi")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=678206418]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1255093851]
 offset_right = 1279.0
 offset_bottom = 799.0
 texture = ExtResource("2_r85m0")
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer"]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=2069622479]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,246 +32,246 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="HBx" type="HBoxContainer" parent="CanvasLayer/Margin"]
+[node name="HBx" type="HBoxContainer" parent="CanvasLayer/Margin" unique_id=1672798669]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx"]
+[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx" unique_id=1114649589]
 layout_mode = 2
 alignment = 1
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx"]
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx" unique_id=561322896]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx/Panel"]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx/Panel" unique_id=444757328]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin"]
+[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin" unique_id=2129779401]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnStart" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx"]
+[node name="BtnStart" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=1394983461]
 layout_mode = 2
 text = "START GAME"
 
-[node name="BtnSettings" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx"]
+[node name="BtnSettings" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=387846226]
 layout_mode = 2
 text = "SETTINGS"
 
-[node name="BtnControls" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx"]
+[node name="BtnControls" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=1297475556]
 layout_mode = 2
 text = "CONTROLS"
 
-[node name="BtnCredits" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx"]
+[node name="BtnCredits" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=1272322628]
 layout_mode = 2
 text = "CREDITS"
 
-[node name="BtnExit" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx"]
+[node name="BtnExit" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=1736399615]
 layout_mode = 2
 text = "EXIT"
 
-[node name="VBx2" type="VBoxContainer" parent="CanvasLayer/Margin/HBx"]
+[node name="VBx2" type="VBoxContainer" parent="CanvasLayer/Margin/HBx" unique_id=1528229231]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="PanelSettings" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2"]
+[node name="PanelSettings" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2" unique_id=201619605]
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings"]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings" unique_id=1472772162]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin"]
+[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin" unique_id=2057449974]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="LblGraphics" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="LblGraphics" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=342447346]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
 text = "GRAPHICS"
 horizontal_alignment = 1
 
-[node name="HSep1" type="HSeparator" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="HSep1" type="HSeparator" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=580114664]
 layout_mode = 2
 
-[node name="Resolution" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="Resolution" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=1798614965]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Resolution"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Resolution" unique_id=1876614140]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "RESOLUTION"
 
-[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Resolution"]
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Resolution" unique_id=1105952541]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 
-[node name="FullScr" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="FullScr" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=220445092]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/FullScr"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/FullScr" unique_id=1087483432]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "FULLSCREEN"
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/FullScr"]
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/FullScr" unique_id=569632414]
 layout_mode = 2
 
-[node name="Borderless" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="Borderless" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=295292723]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Borderless"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Borderless" unique_id=1072805168]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "BORDERLESS"
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Borderless"]
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Borderless" unique_id=1578517163]
 layout_mode = 2
 
-[node name="Spacer" type="Control" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="Spacer" type="Control" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=211645979]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="LblAudio" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="LblAudio" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=336909846]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
 text = "AUDIO"
 horizontal_alignment = 1
 
-[node name="HSep2" type="HSeparator" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="HSep2" type="HSeparator" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=2136136368]
 layout_mode = 2
 
-[node name="Sfx" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="Sfx" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=149383514]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Sfx"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Sfx" unique_id=1644363882]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "EFFECTS"
 
-[node name="Slider" type="HSlider" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Sfx"]
+[node name="Slider" type="HSlider" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Sfx" unique_id=202256894]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Bgm" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx"]
+[node name="Bgm" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx" unique_id=1190145534]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Bgm"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Bgm" unique_id=1265667354]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "MUSIC"
 
-[node name="Slider" type="HSlider" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Bgm"]
+[node name="Slider" type="HSlider" parent="CanvasLayer/Margin/HBx/VBx2/PanelSettings/Margin/VBx/Bgm" unique_id=943408842]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="PanelControls" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2"]
+[node name="PanelControls" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2" unique_id=1613516272]
 visible = false
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls"]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls" unique_id=978691269]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin"]
+[node name="VBx" type="VBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin" unique_id=1144912323]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnLeft" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx"]
+[node name="BtnLeft" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx" unique_id=1419487876]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnLeft"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnLeft" unique_id=1712555174]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "LEFT"
 
-[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnLeft"]
+[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnLeft" unique_id=1089242484]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Key"
 
-[node name="BtnRight" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx"]
+[node name="BtnRight" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx" unique_id=1629074696]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnRight"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnRight" unique_id=529693007]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "RIGHT"
 
-[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnRight"]
+[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnRight" unique_id=982806994]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Key"
 
-[node name="BtnJump" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx"]
+[node name="BtnJump" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx" unique_id=549397367]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnJump"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnJump" unique_id=2081721247]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "JUMP"
 
-[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnJump"]
+[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnJump" unique_id=1848042157]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Key"
 
-[node name="BtnAttack" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx"]
+[node name="BtnAttack" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx" unique_id=2126629590]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnAttack"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnAttack" unique_id=1200298298]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ATTACK"
 
-[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnAttack"]
+[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnAttack" unique_id=183053414]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Key"
 
-[node name="BtnInteract" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx"]
+[node name="BtnInteract" type="HBoxContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx" unique_id=1903969860]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnInteract"]
+[node name="Label" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnInteract" unique_id=1682497886]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "INTERACT"
 
-[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnInteract"]
+[node name="Btn" type="Button" parent="CanvasLayer/Margin/HBx/VBx2/PanelControls/Margin/VBx/BtnInteract" unique_id=1901557357]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Key"
 
-[node name="PanelCredits" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2"]
+[node name="PanelCredits" type="PanelContainer" parent="CanvasLayer/Margin/HBx/VBx2" unique_id=477100779]
 visible = false
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelCredits"]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBx/VBx2/PanelCredits" unique_id=1036471756]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="CreditsLabel" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelCredits/Margin"]
+[node name="CreditsLabel" type="Label" parent="CanvasLayer/Margin/HBx/VBx2/PanelCredits/Margin" unique_id=1584916941]
 layout_mode = 2
 text = "Programming
 BurnOutCat
@@ -297,7 +297,7 @@ de_vinchee
 Thanks for playing!"
 horizontal_alignment = 1
 
-[node name="ControlRemap" type="Control" parent="CanvasLayer"]
+[node name="ControlRemap" type="Control" parent="CanvasLayer" unique_id=1150601372]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -306,7 +306,7 @@ offset_bottom = 680.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/ControlRemap"]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/ControlRemap" unique_id=860072757]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -315,7 +315,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.784314)
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/ControlRemap"]
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/ControlRemap" unique_id=1923621522]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -329,19 +329,19 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ControlRemap/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/ControlRemap/Panel" unique_id=941993517]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Label" type="Label" parent="CanvasLayer/ControlRemap/Panel/MarginContainer"]
+[node name="Label" type="Label" parent="CanvasLayer/ControlRemap/Panel/MarginContainer" unique_id=2034207642]
 layout_mode = 2
 text = "Press a new key..."
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/ControlRemap"]
+[node name="Button" type="Button" parent="CanvasLayer/ControlRemap" unique_id=55514983]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -350,11 +350,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TimerRemap" type="Timer" parent="CanvasLayer/ControlRemap"]
+[node name="TimerRemap" type="Timer" parent="CanvasLayer/ControlRemap" unique_id=1789861222]
 wait_time = 0.5
 one_shot = true
 
-[node name="MainMenuMusic" type="AudioStreamPlayer" parent="."]
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="." unique_id=360370681]
 stream = ExtResource("3_47d16")
 autoplay = true
-bus = &"BGM"
