@@ -1,17 +1,11 @@
 extends Movement
 
-@export var knockback_force := 400.0
-
 const RUN_SPEED := 450
 
-# physics
-const GRAVITY := 4000
-const JUMP_VELOCITY := -1300
-const MAX_FALL_SPEED := 2000.0 
+@export var knockback_force := 400.0
 
 @onready var creature := get_parent()
 
-var direction: float
 var _can_move := true
 var _losing_movement := false
 var _is_jumping := false

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
 [ext_resource type="Texture2D" uid="uid://dsrqijiebhbc8" path="res://assets/graphics/background/62025.png" id="2_4sxou"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
-[ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/enemies/enemy_01.tscn" id="5_vwr6b"]
+[ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/enemies/melee_enemy.tscn" id="5_vwr6b"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/humanoid/player.tscn" id="10_omyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxjjj"]
@@ -17,7 +17,7 @@ process_mode = 1
 script = ExtResource("1_72afm")
 
 [node name="Player" parent="." unique_id=813496094 groups=["player"] instance=ExtResource("10_omyku")]
-position = Vector2(401, 400)
+position = Vector2(392.00003, 481)
 scale = Vector2(6.5, 6.5)
 
 [node name="backgrounds" type="Node2D" parent="." unique_id=594089972]
@@ -49,7 +49,7 @@ shape = SubResource("RectangleShape2D_tk4et")
 position = Vector2(1490, 470)
 
 [node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
-position = Vector2(603, 395)
+position = Vector2(1175, 483.00003)
 scale = Vector2(6.5, 6.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1710120928]

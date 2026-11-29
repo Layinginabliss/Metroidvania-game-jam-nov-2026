@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 enum Facing { LEFT, RIGHT }
 
+var PLAYER_HUMANOID_MOVEMENT_SCENE: PackedScene = preload("res://scenes/creature/humanoid/movement/player_humanoid_movement.tscn")
 
 var direction
 
@@ -10,6 +11,11 @@ var direction
 signal died
 
 
-func get_possessed(_player_movement: Node):
-	if self not in get_tree().get_nodes_in_group('player'):
-		printerr('get_possessed logic not implemented')
+func get_possessed():
+	if self != get_tree().get_nodes_in_group('player')[0]:
+		printerr('possession logic not implemented for creature')
+
+
+func add_player_movement():
+	var player_movement = PLAYER_HUMANOID_MOVEMENT_SCENE.instantiate()
+	add_child(player_movement)

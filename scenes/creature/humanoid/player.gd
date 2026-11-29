@@ -1,7 +1,6 @@
 extends "res://scenes/creature/creature.gd"
 
 const PLAYER_MOVEMENT_NODE = 'PlayerHumanoidMovement'
-var PLAYER_HUMANOID_MOVEMENT_SCENE: PackedScene = preload("res://scenes/creature/humanoid/movement/player_humanoid_movement.tscn")
 
 @onready var sprite = get_node("AnimatedSprite2D")
 @onready var anim: AnimationPlayer = get_node("AnimationPlayer")
@@ -14,18 +13,20 @@ signal has_possession_of(target_creature)
 func _physics_process(delta: float) -> void:
 	# Check if player creature have a movement node. If not then we are possessing something
 	var movement = get_node_or_null('PlayerHumanoidMovement')
-
+		
+	
 	# Handle possession input
 	if Input.is_action_just_pressed("interact") and possession_target != null and Globals.player_control:
 		_possess()
 	
+	# Sprite facing direction
 	if movement:
-		if movement.direction <= 0:
-			set_facing(Facing.LEFT)
+		if movement.direction < 0:
+			_set_facing(Facing.LEFT)
 		elif movement.direction > 0:
-			set_facing(Facing.RIGHT)
+			_set_facing(Facing.RIGHT)
 	
-	
+	# Animation
 	if not anim.current_animation == "crumple":
 		if not is_on_floor():
 			if velocity.y < 0:
@@ -47,14 +48,14 @@ func _possess():
 	anim.play_or_restart('crumple')
 	# Remove movement node from self. Recreate it and add it to the target
 	get_node(PLAYER_MOVEMENT_NODE).finish_movement_then_queue_free()
-	var player_movement = PLAYER_HUMANOID_MOVEMENT_SCENE.instantiate()
-	possession_target.get_possessed(player_movement)
+	possession_target.get_possessed()
 	has_possession_of.emit(possession_target)
 	possession_target = null
 
 
 
-func set_facing(facing) -> void:
+
+func _set_facing(facing) -> void:
 	if facing == Facing.LEFT:
 		sprite.flip_h = true
 		if areas:

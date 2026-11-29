@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="2_3rsay"]
 [ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="12_8e45c"]
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="14_b46ud"]
+[ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="16_haal4"]
 [ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/abilities/possession/possessable.tscn" id="17_b46ud"]
 [ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/humanoid/movement/ai_humanoid_movement.tscn" id="18_qspso"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="37_vjqv4"]
@@ -305,11 +306,12 @@ metadata/_edit_horizontal_guides_ = [-34.0]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_cbeah")
-animation = &"attack"
+animation = &"run"
 script = ExtResource("14_b46ud")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]
 libraries/ = SubResource("AnimationLibrary_vc0v1")
+script = ExtResource("16_haal4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821321321 groups=["Enemies", "Entities"]]
 position = Vector2(0, 17)
@@ -339,7 +341,6 @@ collision_layer = 16
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=1796781609]
-visible = false
 shape = SubResource("CircleShape2D_lluka")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=245705436]
@@ -379,7 +380,10 @@ show_percentage = false
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
 
-[node name="AiHumanoidMovement" parent="." unique_id=440392876 instance=ExtResource("18_qspso")]
+[node name="AiHumanoidMovement" parent="." unique_id=440392876 node_paths=PackedStringArray("player") instance=ExtResource("18_qspso")]
+player = NodePath("")
+is_chasing = true
 
+[connection signal="area_entered" from="Areas/NoticeArea" to="." method="_on_notice_area_area_entered"]
 [connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
 [connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]
