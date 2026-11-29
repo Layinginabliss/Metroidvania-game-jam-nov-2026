@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/melee_enemy/melee_enemy.gd" id="1_eykvj"]
 [ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/creature/possessable_area.tscn" id="2_andil"]
-[ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/players/player/attack/0.png" id="3_5c1sl"]
-[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/players/player/jump/0.png" id="4_x5uqo"]
-[ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/knight_1/hit/0.png" id="5_sucwi"]
-[ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/players/player/idle/0.png" id="6_c5ac5"]
-[ext_resource type="Texture2D" uid="uid://gty3kjasn6r4" path="res://assets/graphics/players/player/run/0.png" id="7_5oene"]
-[ext_resource type="Texture2D" uid="uid://jwkeltx172ml" path="res://assets/graphics/players/player/run/1.png" id="8_0hpot"]
-[ext_resource type="Texture2D" uid="uid://dxpaxeu8eq7ix" path="res://assets/graphics/players/player/run/2.png" id="9_d1v2e"]
-[ext_resource type="Texture2D" uid="uid://db0o7p74mu1jg" path="res://assets/graphics/players/player/run/3.png" id="10_vsbca"]
-[ext_resource type="Texture2D" uid="uid://bk12m63fjdnbi" path="res://assets/graphics/players/player/run/4.png" id="11_a5b57"]
-[ext_resource type="Texture2D" uid="uid://c63wjt6on3b1" path="res://assets/graphics/players/player/run/5.png" id="12_36rfs"]
-[ext_resource type="Texture2D" uid="uid://5i2r76m81mk6" path="res://assets/graphics/players/player/run/6.png" id="13_5ettr"]
-[ext_resource type="Texture2D" uid="uid://dfivg4o6lui88" path="res://assets/graphics/players/player/run/7.png" id="14_o40lk"]
+[ext_resource type="Texture2D" uid="uid://c0j2aa76evfep" path="res://assets/graphics/enemies/melee/attack/mele_attack.png" id="3_5c1sl"]
+[ext_resource type="Texture2D" uid="uid://kjs0tid0ssyn" path="res://assets/graphics/enemies/melee/death/melee_death.png" id="3_ulaup"]
+[ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/melee/hit/melee_hit.png" id="5_sucwi"]
+[ext_resource type="Texture2D" uid="uid://ptndabyqssvn" path="res://assets/graphics/enemies/melee/idle/melee_idle.png" id="6_c5ac5"]
+[ext_resource type="Texture2D" uid="uid://gty3kjasn6r4" path="res://assets/graphics/enemies/melee/run/0.png" id="7_5oene"]
+[ext_resource type="Texture2D" uid="uid://jwkeltx172ml" path="res://assets/graphics/enemies/melee/run/1.png" id="8_0hpot"]
+[ext_resource type="Texture2D" uid="uid://dxpaxeu8eq7ix" path="res://assets/graphics/enemies/melee/run/2.png" id="9_d1v2e"]
+[ext_resource type="Texture2D" uid="uid://db0o7p74mu1jg" path="res://assets/graphics/enemies/melee/run/3.png" id="10_vsbca"]
+[ext_resource type="Texture2D" uid="uid://bk12m63fjdnbi" path="res://assets/graphics/enemies/melee/run/4.png" id="11_a5b57"]
+[ext_resource type="Texture2D" uid="uid://c63wjt6on3b1" path="res://assets/graphics/enemies/melee/run/5.png" id="12_36rfs"]
+[ext_resource type="Texture2D" uid="uid://5i2r76m81mk6" path="res://assets/graphics/enemies/melee/run/6.png" id="13_5ettr"]
+[ext_resource type="Texture2D" uid="uid://dfivg4o6lui88" path="res://assets/graphics/enemies/melee/run/7.png" id="14_o40lk"]
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="15_vqg2w"]
 [ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="16_5il1r"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="17_tups7"]
@@ -32,7 +32,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_x5uqo")
+"texture": ExtResource("3_ulaup")
 }],
 "loop": true,
 "name": &"death",
@@ -304,7 +304,7 @@ metadata/_edit_horizontal_guides_ = [-34.0]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_cbeah")
-animation = &"run"
+animation = &"death"
 script = ExtResource("15_vqg2w")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]

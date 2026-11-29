@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0j2aa76evfep"
-path="res://.godot/imported/0.png-bb77b515056c731c14a424c0e57f230a.ctex"
+uid="uid://jwkeltx172ml"
+path="res://.godot/imported/1.png-c9a9b3e103f83e155d2f2aebc2c05754.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/attack/0.png"
-dest_files=["res://.godot/imported/0.png-bb77b515056c731c14a424c0e57f230a.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/1.png"
+dest_files=["res://.godot/imported/1.png-c9a9b3e103f83e155d2f2aebc2c05754.ctex"]
 
 [params]
 

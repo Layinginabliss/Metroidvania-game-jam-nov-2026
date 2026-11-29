@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kjs0tid0ssyn"
-path="res://.godot/imported/0.png-cc88c35c6937c167301204470333f061.ctex"
+uid="uid://5i2r76m81mk6"
+path="res://.godot/imported/6.png-12fd7a9de210989ac0a33056745c5c69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/death/0.png"
-dest_files=["res://.godot/imported/0.png-cc88c35c6937c167301204470333f061.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/6.png"
+dest_files=["res://.godot/imported/6.png-12fd7a9de210989ac0a33056745c5c69.ctex"]
 
 [params]
 

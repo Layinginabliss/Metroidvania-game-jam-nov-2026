@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxpaxeu8eq7ix"
-path="res://.godot/imported/2.png-cfd5306e0fca106b6e8717b63a12625b.ctex"
+uid="uid://ptndabyqssvn"
+path="res://.godot/imported/idle.png-020bb5445c33b15e1a68b773a371b5d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/run/2.png"
-dest_files=["res://.godot/imported/2.png-cfd5306e0fca106b6e8717b63a12625b.ctex"]
+source_file="res://assets/graphics/players/player/idle/idle.png"
+dest_files=["res://.godot/imported/idle.png-020bb5445c33b15e1a68b773a371b5d6.ctex"]
 
 [params]
 

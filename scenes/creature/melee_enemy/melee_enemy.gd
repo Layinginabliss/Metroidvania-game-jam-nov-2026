@@ -17,11 +17,13 @@ var _player: CharacterBody2D
 signal player_noticed(player: CharacterBody2D)
 signal player_in_ability_range(player: CharacterBody2D)
 
-func _physics_process(_delta: float) -> void:
+
+func _input(event: InputEvent) -> void:
 	if _is_possessed:
-		if Input.is_action_pressed("unpossess") and Globals.player_control:
-			_become_lucid()
-			
+		if event.is_action_pressed("unpossess") and Globals.player_control:
+			_die_after_possession()
+	
+func _physics_process(_delta: float) -> void:
 	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
 		sprite.flip_h = true
@@ -64,20 +66,16 @@ func _punch():
 
 
 # Become un-possesssed
-func _become_lucid():
+func _die_after_possession():
 	get_node('PlayerController').finish_movement_then_queue_free()
 	var player = get_tree().get_first_node_in_group('player')
 	player.resume_player_control()
-	_restore_ai_control()
 	sprite.modulate = Color.WHITE # TODO Remove once we do proper art
-	possessable_area.monitorable = true
-	possessable_area.monitoring = true
 	_is_possessed = false
-
-
-func _restore_ai_control():
-	# TODO what happens after we unpossess a creature? Restore AI control or just die?
-	add_child(MELEE_AI_CONTROLLER.instantiate())
+	# TODO Implement death
+	queue_free()
+	
+	
 
 
 func _on_notice_area_entered(area: Area2D) -> void:

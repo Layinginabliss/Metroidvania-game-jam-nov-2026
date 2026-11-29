@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfivg4o6lui88"
-path="res://.godot/imported/7.png-05641a8c4ce747fa99bd067632da8b8b.ctex"
+uid="uid://kjs0tid0ssyn"
+path="res://.godot/imported/jump.png-be7ecf180cea00baed2d3084d213a152.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/run/7.png"
-dest_files=["res://.godot/imported/7.png-05641a8c4ce747fa99bd067632da8b8b.ctex"]
+source_file="res://assets/graphics/players/player/jump/jump.png"
+dest_files=["res://.godot/imported/jump.png-be7ecf180cea00baed2d3084d213a152.ctex"]
 
 [params]
 

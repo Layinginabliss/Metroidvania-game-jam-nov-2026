@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kjs0tid0ssyn"
-path="res://.godot/imported/0.png-6362c9557b925e2544d59d2b79d074a1.ctex"
+path="res://.godot/imported/fall.png-bf6b5166bff17a7488f7acb4cc061c58.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/fall/0.png"
-dest_files=["res://.godot/imported/0.png-6362c9557b925e2544d59d2b79d074a1.ctex"]
+source_file="res://assets/graphics/players/player/fall/fall.png"
+dest_files=["res://.godot/imported/fall.png-bf6b5166bff17a7488f7acb4cc061c58.ctex"]
 
 [params]
 

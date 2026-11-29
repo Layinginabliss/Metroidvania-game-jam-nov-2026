@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhm73ocmccscy"
-path="res://.godot/imported/crumple_1.png-c16320f0a20497ed8acdd07361a227b3.ctex"
+uid="uid://kjs0tid0ssyn"
+path="res://.godot/imported/hurt.png-d17ab5722cf764c371a82b366c082d27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/crumple/crumple_1.png"
-dest_files=["res://.godot/imported/crumple_1.png-c16320f0a20497ed8acdd07361a227b3.ctex"]
+source_file="res://assets/graphics/players/player/hurt/hurt.png"
+dest_files=["res://.godot/imported/hurt.png-d17ab5722cf764c371a82b366c082d27.ctex"]
 
 [params]
 

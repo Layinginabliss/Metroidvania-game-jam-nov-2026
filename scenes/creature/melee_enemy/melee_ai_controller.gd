@@ -4,7 +4,6 @@ const RUN_SPEED := 300
 const ATTACK_DELAY_SECONDS := 1
 
 @onready var creature: CharacterBody2D = get_parent()
-@onready var ability_trigger_range = get_node("AbilityTriggerRange")
 
 var _player: CharacterBody2D
 var _player_noticed := false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gty3kjasn6r4"
-path="res://.godot/imported/0.png-dc2db8ae209dd4a3bdbe3d0474650090.ctex"
+uid="uid://dxpaxeu8eq7ix"
+path="res://.godot/imported/2.png-23dac5951f45d703c42eb2ce1d22b0c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/run/0.png"
-dest_files=["res://.godot/imported/0.png-dc2db8ae209dd4a3bdbe3d0474650090.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/2.png"
+dest_files=["res://.godot/imported/2.png-23dac5951f45d703c42eb2ce1d22b0c2.ctex"]
 
 [params]
 

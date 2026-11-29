@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ptndabyqssvn"
-path="res://.godot/imported/0.png-d79ac7803d313145402dfc5305931e04.ctex"
+uid="uid://db0o7p74mu1jg"
+path="res://.godot/imported/3.png-9547fc24f6c1c498a326423fa857a940.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/idle/0.png"
-dest_files=["res://.godot/imported/0.png-d79ac7803d313145402dfc5305931e04.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/3.png"
+dest_files=["res://.godot/imported/3.png-9547fc24f6c1c498a326423fa857a940.ctex"]
 
 [params]
 

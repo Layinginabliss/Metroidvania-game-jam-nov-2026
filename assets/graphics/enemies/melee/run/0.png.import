@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0j2aa76evfep"
-path="res://.godot/imported/0.png-aa6ed8f0b672c475f80520536fbdf755.ctex"
+uid="uid://gty3kjasn6r4"
+path="res://.godot/imported/0.png-e7280457fdd356eb8daf1a0fc059532b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/attack/0.png"
-dest_files=["res://.godot/imported/0.png-aa6ed8f0b672c475f80520536fbdf755.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/0.png"
+dest_files=["res://.godot/imported/0.png-e7280457fdd356eb8daf1a0fc059532b.ctex"]
 
 [params]
 

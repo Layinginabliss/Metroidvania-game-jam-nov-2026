@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk12m63fjdnbi"
-path="res://.godot/imported/4.png-456ac7d20cf6bbe35067fd914d676a6e.ctex"
+uid="uid://dhm73ocmccscy"
+path="res://.godot/imported/crumple.png-edf353c4ef22b986f715bdad8cd1eab5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/knight_1/run/4.png"
-dest_files=["res://.godot/imported/4.png-456ac7d20cf6bbe35067fd914d676a6e.ctex"]
+source_file="res://assets/graphics/players/player/crumple/crumple.png"
+dest_files=["res://.godot/imported/crumple.png-edf353c4ef22b986f715bdad8cd1eab5.ctex"]
 
 [params]
 

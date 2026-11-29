@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kjs0tid0ssyn"
-path="res://.godot/imported/0.png-0e260ab652a8bb2f7146196fcf256bef.ctex"
+uid="uid://bk12m63fjdnbi"
+path="res://.godot/imported/4.png-8e8be503768fa2d207554126ac32a776.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/hurt/0.png"
-dest_files=["res://.godot/imported/0.png-0e260ab652a8bb2f7146196fcf256bef.ctex"]
+source_file="res://assets/graphics/enemies/melee/run/4.png"
+dest_files=["res://.godot/imported/4.png-8e8be503768fa2d207554126ac32a776.ctex"]
 
 [params]
 
