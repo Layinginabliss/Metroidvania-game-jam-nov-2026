@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://d1relwtfkber3" path="res://scenes/creature/creature_sprite.gd" id="14_b46ud"]
 [ext_resource type="Script" uid="uid://cphf8rjqofgar" path="res://scenes/creature/animation_player.gd" id="16_haal4"]
 [ext_resource type="PackedScene" uid="uid://c4nf3hdvvb2y2" path="res://scenes/abilities/possession/possessable.tscn" id="17_b46ud"]
-[ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/humanoid/movement/ai_humanoid_movement.tscn" id="18_qspso"]
+[ext_resource type="PackedScene" uid="uid://y1i8uxpdr38g" path="res://scenes/creature/humanoid/movement/ai_control.tscn" id="18_qspso"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="37_vjqv4"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="38_vdl7s"]
 [ext_resource type="Texture2D" uid="uid://csrqwcnp5r7l4" path="res://assets/graphics/enemies/knight_1/hit/0.png" id="52_1tveq"]
@@ -380,8 +380,7 @@ show_percentage = false
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
 
-[node name="AiHumanoidMovement" parent="." unique_id=440392876 node_paths=PackedStringArray("player") instance=ExtResource("18_qspso")]
-player = NodePath("")
+[node name="AiControl" parent="." unique_id=440392876 instance=ExtResource("18_qspso")]
 is_chasing = true
 
 [connection signal="area_entered" from="Areas/NoticeArea" to="." method="_on_notice_area_area_entered"]

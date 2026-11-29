@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dccju4ilifmkc"]
+
+[ext_resource type="Script" uid="uid://k27er1m2gkee" path="res://scenes/player/player_control.gd" id="1_xrpma"]
+
+[node name="PlayerControl" type="Node" unique_id=1802295278]
+script = ExtResource("1_xrpma")

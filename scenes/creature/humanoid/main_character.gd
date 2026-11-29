@@ -1,7 +1,5 @@
 extends "res://scenes/creature/creature.gd"
 
-const PLAYER_MOVEMENT_NODE = 'PlayerHumanoidMovement'
-
 @onready var sprite = get_node("AnimatedSprite2D")
 @onready var anim: AnimationPlayer = get_node("AnimationPlayer")
 
@@ -12,7 +10,7 @@ signal has_possession_of(target_creature)
 
 func _physics_process(delta: float) -> void:
 	# Check if player creature have a movement node. If not then we are possessing something
-	var movement = get_node_or_null('PlayerHumanoidMovement')
+	var control = get_node_or_null('PlayerControl')
 		
 	
 	# Handle possession input
@@ -20,10 +18,10 @@ func _physics_process(delta: float) -> void:
 		_possess()
 	
 	# Sprite facing direction
-	if movement:
-		if movement.direction < 0:
+	if control:
+		if control.direction < 0:
 			_set_facing(Facing.LEFT)
-		elif movement.direction > 0:
+		elif control.direction > 0:
 			_set_facing(Facing.RIGHT)
 	
 	# Animation
@@ -47,12 +45,10 @@ func _physics_process(delta: float) -> void:
 func _possess():
 	anim.play_or_restart('crumple')
 	# Remove movement node from self. Recreate it and add it to the target
-	get_node(PLAYER_MOVEMENT_NODE).finish_movement_then_queue_free()
+	get_node('PlayerControl').finish_movement_then_queue_free()
 	possession_target.get_possessed()
 	has_possession_of.emit(possession_target)
 	possession_target = null
-
-
 
 
 func _set_facing(facing) -> void:
@@ -70,5 +66,5 @@ func _on_possession_area_entered(area: Area2D) -> void:
 	possession_target = area.creature
 
 
-func _on_possession_area_exited(area: Area2D) -> void:
+func _on_possession_area_exited(_area: Area2D) -> void:
 	possession_target = null
