@@ -1,6 +1,6 @@
 extends Node
 
-class_name Movement
+class_name Controller
 
 # physics
 const GRAVITY := 4000

@@ -1,4 +1,4 @@
-extends Movement
+extends Controller
 
 const RUN_SPEED := 450
 

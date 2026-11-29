@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://y1i8uxpdr38g"]
+
+[ext_resource type="Script" uid="uid://dksgay2srv2wp" path="res://scenes/creature/humanoid/humanoid_ai_controller.gd" id="1_bdygt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fdiyg"]
+radius = 89.1
+
+[node name="HumanoidAiController" type="Area2D" unique_id=1789578748]
+script = ExtResource("1_bdygt")
+
+[node name="NoticeAreaShape" type="CollisionShape2D" parent="." unique_id=1824359706]
+shape = SubResource("CircleShape2D_fdiyg")

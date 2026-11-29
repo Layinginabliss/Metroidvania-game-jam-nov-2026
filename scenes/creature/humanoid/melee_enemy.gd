@@ -8,7 +8,7 @@ var attacking := false
 
 func _physics_process(delta: float) -> void:
 	# Sprite facing direction
-	var control = get_control_node()
+	var control = get_controller_node()
 	if control:
 		if control.direction < 0:
 			_set_facing(Facing.LEFT)
@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 			
 
 func get_possessed():
-	var control = get_control_node()
+	var control = get_controller_node()
 	
 	if control:
 		control.queue_free()
@@ -39,16 +39,16 @@ func _on_notice_area_area_entered(area: Area2D) -> void:
 func _start_chase(player: CharacterBody2D):
 	anim.play_or_restart('charge')
 	
-	var control = get_control_node()
+	var control = get_controller_node()
 	
 	if control:
 		control.player = player
 		control.is_chasing = true
 	
 	
-func get_control_node():
-	var control = get_node_or_null('PlayerControl')
-	control = get_node_or_null('AiControl') if control == null else control
+func get_controller_node():
+	var control = get_node_or_null('PlayerController')
+	control = get_node_or_null('HumanoidAiController') if control == null else control
 	return control
 	
 	

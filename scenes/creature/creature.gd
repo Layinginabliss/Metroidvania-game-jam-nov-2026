@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 enum Facing { LEFT, RIGHT }
 
-var PLAYER_HUMANOID_MOVEMENT_SCENE: PackedScene = preload("res://scenes/player/player_control.tscn")
+var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/player/player_controller.tscn")
 
 var direction
 
@@ -17,5 +17,5 @@ func get_possessed():
 
 
 func add_player_control():
-	var player_movement = PLAYER_HUMANOID_MOVEMENT_SCENE.instantiate()
+	var player_movement = PLAYER_CONTROLLER.instantiate()
 	add_child(player_movement)

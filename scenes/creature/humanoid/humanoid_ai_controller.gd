@@ -1,8 +1,8 @@
-extends Movement
+extends Controller
 
 const RUN_SPEED := 300
 
-var AI_CONTROL: PackedScene = preload("res://scenes/creature/humanoid/movement/ai_control.tscn")
+var AI_CONTROLLER: PackedScene = preload("res://scenes/creature/humanoid/humanoid_ai_controller.tscn")
 
 @onready var creature: CharacterBody2D = get_parent()
 
@@ -29,6 +29,6 @@ func _handle_y_movement(delta):
 func _handle_x_movement():
 	# chasing
 	if is_chasing and player != null:
-		direction = signf(player.global_position.x - creature.global_position.x)
+		self.direction = signf(player.global_position.x - creature.global_position.x)
 		creature.velocity.x = direction * RUN_SPEED
-	
+		
