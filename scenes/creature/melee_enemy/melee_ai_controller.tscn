@@ -9,7 +9,7 @@ radius = 89.1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bdygt"]
 size = Vector2(15.2774, 15.3411)
 
-[node name="HumanoidAiController" type="Node2D" unique_id=475230189]
+[node name="MeleeAiController" type="Node2D" unique_id=475230189]
 script = ExtResource("1_bdygt")
 
 [node name="Areas" type="Node2D" parent="." unique_id=188994131]

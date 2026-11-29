@@ -294,8 +294,6 @@ collision_mask = 17
 script = ExtResource("1_eykvj")
 metadata/_edit_horizontal_guides_ = [-34.0]
 
-[node name="Possessable" parent="." unique_id=226450465 instance=ExtResource("2_andil")]
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
 texture_filter = 1
 scale = Vector2(0.08, 0.08)
@@ -356,7 +354,9 @@ show_percentage = false
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
 position = Vector2(0, -32)
 
-[node name="HumanoidAiController" parent="." unique_id=1789578748 instance=ExtResource("19_jsny2")]
+[node name="MeleeAiController" parent="." unique_id=1789578748 instance=ExtResource("19_jsny2")]
+
+[node name="Possessable" parent="." unique_id=226450465 instance=ExtResource("2_andil")]
 
 [connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
 [connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]

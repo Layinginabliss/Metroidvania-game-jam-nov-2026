@@ -475,11 +475,11 @@ scale = Vector2(3, 3)
 collision_layer = 2
 script = ExtResource("1_u56jr")
 
-[node name="PlayerControl" parent="." unique_id=1802295278 instance=ExtResource("2_3l3k4")]
+[node name="PlayerController" parent="." unique_id=1802295278 instance=ExtResource("2_3l3k4")]
 
-[node name="Possession" type="Area2D" parent="." unique_id=1647292535]
+[node name="PossessionArea" type="Area2D" parent="." unique_id=1647292535]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Possession" unique_id=2023779271]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=2023779271]
 shape = SubResource("CircleShape2D_ckjjb")
 debug_color = Color(0.6745098, 0.30588236, 1, 0.25882354)
 
@@ -538,7 +538,7 @@ position = Vector2(0, 17.667)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_wsbty")
 
-[connection signal="area_entered" from="Possession" to="." method="_on_possession_area_entered"]
-[connection signal="area_exited" from="Possession" to="." method="_on_possession_area_exited"]
+[connection signal="area_entered" from="PossessionArea" to="." method="_on_possession_area_entered"]
+[connection signal="area_exited" from="PossessionArea" to="." method="_on_possession_area_exited"]
 [connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]
 [connection signal="timeout" from="Timers/KnockbackTimer" to="." method="_on_knockback_timer_timeout"]

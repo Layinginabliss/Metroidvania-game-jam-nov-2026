@@ -2,6 +2,7 @@ extends "res://scenes/creature/creature.gd"
 
 @onready var sprite = get_node("AnimatedSprite2D")
 @onready var anim: AnimationPlayer = get_node("AnimationPlayer")
+@onready var possession_area := get_node("PossessionArea")
 
 var possession_target: CharacterBody2D
 
@@ -12,6 +13,7 @@ func _physics_process(delta: float) -> void:
 	# Handle possession input
 	if Input.is_action_just_pressed("interact") and possession_target != null and Globals.player_control:
 		_possess()
+		
 
 	# Animation
 	if not anim.current_animation == "crumple":
@@ -30,16 +32,19 @@ func _physics_process(delta: float) -> void:
 				if anim.current_animation != "idle":
 					anim.play_or_restart("idle")
 
-
+# Possession logic
 func _possess():
 	anim.play_or_restart('crumple')
-	# Remove movement node from self. Recreate it and add it to the target
-	get_node('PlayerControl').finish_movement_then_queue_free()
-	possession_target.get_possessed()
+
+	get_node('PlayerController').finish_movement_then_queue_free()
+	possession_target.become_possessed()
+	
 	has_possession_of.emit(possession_target)
 	possession_target = null
+	possession_area.monitoring = false
+	possession_area.monitorable = false
 
-
+	
 func _on_possession_area_entered(area: Area2D) -> void:
 	possession_target = area.creature
 
@@ -47,11 +52,19 @@ func _on_possession_area_entered(area: Area2D) -> void:
 func _on_possession_area_exited(_area: Area2D) -> void:
 	possession_target = null
 	
+# Return from possession logic
+func resume_player_control():
+	anim.play_or_restart('idle')
+	_add_player_controller()
+	has_possession_of.emit(null)
+	possession_area.monitoring = true
+	possession_area.monitorable = true
+
 
 func take_damage():
 	$Sounds/HitSound.play()
 	anim.play_or_restart("hurt", true)
-	sprite.start_hit_flicker()
+	sprite.trigger_hit_flicker()
 	Globals.player_health -= 1
 	
 # health component
