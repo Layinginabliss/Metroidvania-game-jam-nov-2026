@@ -29,4 +29,7 @@ func _ready():
 
 
 func _on_possession(target_creature: CharacterBody2D):
-	camera.track_creature = target_creature
+	if target_creature == null:
+		camera.track_creature = get_tree().get_first_node_in_group('player')
+	else:
+		camera.track_creature = target_creature

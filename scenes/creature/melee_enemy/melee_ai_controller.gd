@@ -3,8 +3,6 @@ extends Controller
 const RUN_SPEED := 300
 const ATTACK_DELAY_SECONDS := 1
 
-var AI_CONTROLLER: PackedScene = preload("res://scenes/creature/melee_enemy/melee_ai_controller.tscn")
-
 @onready var creature: CharacterBody2D = get_parent()
 @onready var areas: Node2D = get_node("Areas")
 @onready var ability_delay_timer: Timer = get_node("AbilityDelayTimer")
@@ -43,8 +41,13 @@ func _handle_y_movement(delta):
 func _handle_x_movement():
 	# chasing
 	if _player_noticed and not _player_in_range and not _ability_processing:
-		self.direction = signf(_player.global_position.x - creature.global_position.x)
-		creature.velocity.x = direction * RUN_SPEED
+		var distance_diff = _player.global_position.x - creature.global_position.x
+		self.direction = signf(distance_diff)
+
+		if abs(distance_diff) < 10:
+			creature.velocity.x = 0
+		else:
+			creature.velocity.x = direction * RUN_SPEED
 	else:
 		creature.velocity.x = 0.0
 		

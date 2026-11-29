@@ -2,8 +2,6 @@ extends Controller
 
 const RUN_SPEED := 450
 
-@export var knockback_force := 400.0
-
 @onready var creature := get_parent()
 
 var _losing_movement := false
