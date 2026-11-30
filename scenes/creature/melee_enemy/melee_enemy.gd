@@ -84,6 +84,7 @@ func become_possessed():
 		area.monitorable = false
 		area.monitoring = false
 	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
+	possess_btn.hide()
 
 
 func ability_1(target: CharacterBody2D):
@@ -91,11 +92,14 @@ func ability_1(target: CharacterBody2D):
 	punching = true
 
 
+# Triggered by animation player
 func punch():
 	if _ability_target != null:
 		_ability_target.take_damage()
-		_ability_target.disable_dodge_against(self)
-	punching = false 
+		_ability_target.disable_ability_1_against(self)
+		_ability_target.stop_ability_1()
+	punching = false
+	possess_btn.hide()
 
 
 func _on_player_dodged(target: CharacterBody2D):
@@ -129,3 +133,4 @@ func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 
 func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
 	_ability_target = null
+	possess_btn.hide()

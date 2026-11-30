@@ -60,7 +60,7 @@ func _handle_jump():
 
 func _handle_ability_1():
 	if Input.is_action_just_pressed("ability_1"):
-		if not creature.ability_1_enabled_against.is_empty():
+		if not creature.ability_1_enabled_against.values().all(func(v): return v == false):
 			for target in creature.ability_1_enabled_against:
 				creature.ability_1(target)
 

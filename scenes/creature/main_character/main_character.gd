@@ -100,12 +100,16 @@ func ability_1(target: CharacterBody2D):
 		dodging = true # guard when being attacked by multiple enemies
 
 
-func enable_dodge_against(enemy: CharacterBody2D):
+func stop_ability_1():
+	dodging = false
+
+
+func enable_ability_1_against(enemy: CharacterBody2D):
 	ability_1_enabled_against[enemy] = true
 	dodge_btn.show()
 
 	
-func disable_dodge_against(enemy: CharacterBody2D):
+func disable_ability_1_against(enemy: CharacterBody2D):
 	dodging = false
 	
 	ability_1_enabled_against[enemy] = false
@@ -120,8 +124,8 @@ func disable_dodge_against(enemy: CharacterBody2D):
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	enable_dodge_against(area.get_parent().get_parent())
+	enable_ability_1_against(area.get_parent().get_parent())
 
 
 func _on_hurtbox_area_exited(area: Area2D) -> void:
-	disable_dodge_against(area.get_parent().get_parent())
+	disable_ability_1_against(area.get_parent().get_parent())
