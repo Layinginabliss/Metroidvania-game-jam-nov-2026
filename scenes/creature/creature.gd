@@ -9,7 +9,7 @@ signal died
 
 
 var direction: float
-var ability_1_enabled_against: Array[CharacterBody2D] = []
+var ability_1_enabled_against = {}
 
 
 func ability_1(target: CharacterBody2D): #B

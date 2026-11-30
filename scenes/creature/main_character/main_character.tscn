@@ -17,6 +17,9 @@
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujd6u"]
 animation = &"dodge"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qtxjs"]
+animation = &"heal"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iyhf2"]
 animation = &"hurt"
 
@@ -80,19 +83,40 @@ advance_expression = "possessing == true"
 advance_mode = 2
 advance_expression = "possessing == false"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xqtka"]
+advance_mode = 2
+advance_expression = "heal == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ocpx5"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "heal == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a6o66"]
+advance_mode = 2
+advance_expression = "heal == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pnuai"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "heal == false"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_7brk7"]
+states/Start/position = Vector2(296, 140)
 states/dodge/node = SubResource("AnimationNodeAnimation_ujd6u")
-states/dodge/position = Vector2(593, 187)
+states/dodge/position = Vector2(318, -122)
+states/heal/node = SubResource("AnimationNodeAnimation_qtxjs")
+states/heal/position = Vector2(753, -117)
 states/hurt/node = SubResource("AnimationNodeAnimation_iyhf2")
-states/hurt/position = Vector2(577, -58)
+states/hurt/position = Vector2(753, 50)
 states/idle/node = SubResource("AnimationNodeAnimation_7brk7")
 states/idle/position = Vector2(477, 50)
 states/possessing/node = SubResource("AnimationNodeAnimation_a6o66")
-states/possessing/position = Vector2(406, 182)
+states/possessing/position = Vector2(240, 50)
 states/run/node = SubResource("AnimationNodeAnimation_jmeqb")
-states/run/position = Vector2(676, 50)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ujd6u"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_iyhf2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_6sb6f"), "run", "dodge", SubResource("AnimationNodeStateMachineTransition_tehd1"), "dodge", "run", SubResource("AnimationNodeStateMachineTransition_7brk7"), "idle", "dodge", SubResource("AnimationNodeStateMachineTransition_jmeqb"), "dodge", "idle", SubResource("AnimationNodeStateMachineTransition_kxllk"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_i6gc5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_b56va"), "run", "hurt", SubResource("AnimationNodeStateMachineTransition_qtxjs"), "hurt", "run", SubResource("AnimationNodeStateMachineTransition_rq4vc"), "dodge", "possessing", SubResource("AnimationNodeStateMachineTransition_8l8hj"), "possessing", "idle", SubResource("AnimationNodeStateMachineTransition_ua8u2")]
-graph_offset = Vector2(103, -30)
+states/run/position = Vector2(477, -111)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ujd6u"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_iyhf2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_6sb6f"), "run", "dodge", SubResource("AnimationNodeStateMachineTransition_tehd1"), "dodge", "run", SubResource("AnimationNodeStateMachineTransition_7brk7"), "idle", "dodge", SubResource("AnimationNodeStateMachineTransition_jmeqb"), "dodge", "idle", SubResource("AnimationNodeStateMachineTransition_kxllk"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_i6gc5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_b56va"), "run", "hurt", SubResource("AnimationNodeStateMachineTransition_qtxjs"), "hurt", "run", SubResource("AnimationNodeStateMachineTransition_rq4vc"), "dodge", "possessing", SubResource("AnimationNodeStateMachineTransition_8l8hj"), "possessing", "idle", SubResource("AnimationNodeStateMachineTransition_ua8u2"), "idle", "heal", SubResource("AnimationNodeStateMachineTransition_xqtka"), "heal", "idle", SubResource("AnimationNodeStateMachineTransition_ocpx5"), "run", "heal", SubResource("AnimationNodeStateMachineTransition_a6o66"), "heal", "run", SubResource("AnimationNodeStateMachineTransition_pnuai")]
+graph_offset = Vector2(15, -184)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2g72"]
 atlas = ExtResource("2_7brk7")
@@ -395,6 +419,61 @@ tracks/2/keys = {
 "values": [Color(0.9882353, 0.5686275, 0.8862745, 0.74509805)]
 }
 
+[sub_resource type="Animation" id="Animation_qtxjs"]
+resource_name = "heal"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666669, 0.26666668, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(1.2513996e-06, 0.6223828, 0.5384651, 1), Color(1, 1, 1, 1), Color(5.2943824e-07, 0.626121, 0.50529575, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "audio"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sounds/HitSound")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("31_lgug4")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/3/use_blend = true
+
 [sub_resource type="Animation" id="Animation_tehd1"]
 resource_name = "hurt"
 length = 0.5
@@ -539,22 +618,22 @@ _data = {
 &"RESET": SubResource("Animation_7brk7"),
 &"die": SubResource("Animation_ujd6u"),
 &"dodge": SubResource("Animation_6sb6f"),
+&"heal": SubResource("Animation_qtxjs"),
 &"hurt": SubResource("Animation_tehd1"),
 &"idle": SubResource("Animation_iyhf2"),
 &"possessing": SubResource("Animation_a6o66"),
 &"run": SubResource("Animation_jmeqb")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wsbty"]
-radius = 2.0
-height = 14.666667
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_ckjjb"]
 radius = 24.66892
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y6jj8"]
-radius = 5.0
-height = 38.6667
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a6o66"]
+height = 39.333336
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wsbty"]
+radius = 2.0
+height = 14.666667
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
@@ -576,6 +655,23 @@ animation = &"fall"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=382071799]
 libraries/ = SubResource("AnimationLibrary_ujd6u")
+
+[node name="Areas" type="Node2D" parent="." unique_id=2097530973]
+
+[node name="PossessionArea" type="Area2D" parent="Areas" unique_id=1647292535]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/PossessionArea" unique_id=2023779271]
+shape = SubResource("CircleShape2D_ckjjb")
+debug_color = Color(0.6745098, 0.30588236, 1, 0.25882354)
+
+[node name="Hurtbox" type="Area2D" parent="Areas" unique_id=613689363]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=835749947]
+shape = SubResource("CapsuleShape2D_a6o66")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=524625524]
 
@@ -620,27 +716,9 @@ position = Vector2(21.44722, -22.13849)
 scale = Vector2(0.008458995, 0.00899071)
 texture = ExtResource("24_rq4vc")
 
-[node name="Areas" type="Node2D" parent="." unique_id=2097530973]
-
-[node name="PossessionArea" type="Area2D" parent="Areas" unique_id=1647292535]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/PossessionArea" unique_id=2023779271]
-shape = SubResource("CircleShape2D_ckjjb")
-debug_color = Color(0.6745098, 0.30588236, 1, 0.25882354)
-
-[node name="Hurtbox" type="Area2D" parent="Areas" unique_id=475849694 groups=["players_hurtboxes"]]
-collision_layer = 66
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=671997702]
-position = Vector2(0, 1.333)
-shape = SubResource("CapsuleShape2D_y6jj8")
-
-[connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]
-[connection signal="timeout" from="Timers/KnockbackTimer" to="." method="_on_knockback_timer_timeout"]
 [connection signal="area_entered" from="Areas/PossessionArea" to="." method="_on_possession_area_entered"]
 [connection signal="area_exited" from="Areas/PossessionArea" to="." method="_on_possession_area_exited"]
 [connection signal="area_entered" from="Areas/Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_exited" from="Areas/Hurtbox" to="." method="_on_hurtbox_area_exited"]
+[connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]
+[connection signal="timeout" from="Timers/KnockbackTimer" to="." method="_on_knockback_timer_timeout"]

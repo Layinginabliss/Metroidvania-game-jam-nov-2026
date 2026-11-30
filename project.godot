@@ -119,6 +119,7 @@ possess={
 2d_physics/layer_5="Items and Zones"
 2d_physics/layer_6="Npcs"
 2d_physics/layer_7="Hurtboxes"
+2d_physics/layer_8="Possession"
 
 [physics]
 

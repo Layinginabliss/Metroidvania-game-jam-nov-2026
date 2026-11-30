@@ -6,11 +6,11 @@ extends Creature
 @export var hurt := false
 @export var die := false
 @export var possessing := false
+@export var heal := false
 #
 
 @onready var areas = get_node("Areas")
 @onready var sprite = get_node("AnimatedSprite2D")
-@onready var anim: AnimationPlayer = get_node("AnimationPlayer")
 @onready var possession_area := get_node("Areas/PossessionArea")
 @onready var hurtbox := get_node("Areas/Hurtbox")
 @onready var dodge_btn = get_node("DodgeButton")
@@ -22,6 +22,8 @@ signal dodged(creature: CharacterBody2D)
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		gain_health()
 	if event.is_action_pressed("possess"):
 		if dodging:
 			possess_creature()
@@ -63,7 +65,7 @@ func unpossess_creature():
 
 
 func _on_possession_area_entered(area: Area2D) -> void:
-	possession_target = area.creature
+	possession_target = area.get_parent().get_parent()
 
 
 func _on_possession_area_exited(_area: Area2D) -> void:
@@ -78,10 +80,14 @@ func take_damage():
 
 	
 # health component
-func heal():
+func gain_health():
 	if Globals.player_health < Globals.HEALTH_MAX:
-		$Sounds/HealthSound.play()
 		Globals.player_health += 1
+		heal = true
+		await get_tree().create_timer(0.1).timeout #wait for animation tree to finish. There's probably a better way though
+		heal = false
+
+
 
 # Triggered by player controller
 func ability_1(target: CharacterBody2D):
@@ -91,25 +97,27 @@ func ability_1(target: CharacterBody2D):
 
 
 func enable_dodge_against(enemy: CharacterBody2D):
-	ability_1_enabled_against.append(enemy)
+	ability_1_enabled_against[enemy] = true
 	dodge_btn.show()
 
 	
 func disable_dodge_against(enemy: CharacterBody2D):
 	dodging = false
 	
-	# enemy may have been removed earlier by dodge or player leaving ability area
-	var enemy_found_i = ability_1_enabled_against.find(enemy)
-	if enemy_found_i > -1:
-		ability_1_enabled_against.remove_at(enemy_found_i)
-	
-	if ability_1_enabled_against.is_empty():
+	ability_1_enabled_against[enemy] = false
+
+	var nobody_enabled = true
+	for creature_enabled in ability_1_enabled_against.values():
+		if creature_enabled == true:
+			nobody_enabled = false
+
+	if nobody_enabled:
 		dodge_btn.hide()
 
 
-func _on_hurtbox_area_entered(enemy_area: Area2D) -> void:
-	enable_dodge_against(enemy_area.get_parent().get_parent())
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	enable_dodge_against(area.get_parent().get_parent())
 
 
-func _on_hurtbox_area_exited(enemy_area: Area2D) -> void:
-	disable_dodge_against(enemy_area.get_parent().get_parent())
+func _on_hurtbox_area_exited(area: Area2D) -> void:
+	disable_dodge_against(area.get_parent().get_parent())

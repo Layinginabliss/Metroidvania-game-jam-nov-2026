@@ -1,6 +1,6 @@
 extends Creature
 
-const RUN_SPEED := 300
+const RUN_SPEED := 150
 const GRAVITY := 4000
 const JUMP_VELOCITY := -1300
 const MAX_FALL_SPEED := 2000.0
@@ -12,7 +12,6 @@ const HOLD_UNPOSSESS_SECONDS = 3
 
 
 @onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
-@onready var anim: AnimationPlayer = get_node("AnimationPlayer")
 
 @onready var areas: Node2D = get_node("Areas")
 @onready var possess_btn = get_node("PossessBtn")
