@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://k27er1m2gkee" path="res://scenes/creature/main_character/player_controller.gd" id="1_4q5nu"]
 
-[node name="PlayerController" type="Node" unique_id=1802295278]
+[node name="PlayerController" type="Node" unique_id=1904868175]
 script = ExtResource("1_4q5nu")
