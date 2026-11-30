@@ -640,6 +640,12 @@ z_index = 5
 scale = Vector2(3, 3)
 collision_layer = 2
 script = ExtResource("1_u56jr")
+dodging = null
+running = null
+hurt = null
+die = null
+possessing = null
+heal = null
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=652566121]
 tree_root = SubResource("AnimationNodeStateMachine_7brk7")

@@ -37,6 +37,10 @@ func _physics_process(_delta: float) -> void:
 	elif direction > 0:
 		sprite.flip_h = false
 
+	if velocity == Vector2.ZERO:
+		running = false
+	else:
+		running = true
 
 # Possession logic
 func possess_creature():
