@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gty3kjasn6r4"
-path="res://.godot/imported/0.png-e7280457fdd356eb8daf1a0fc059532b.ctex"
+uid="uid://0gv2q8ebvmrt"
+path="res://.godot/imported/16x32 Punch-Sheet.png-371e7b434a9fc9c6b49afb189272e232.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/melee/run/0.png"
-dest_files=["res://.godot/imported/0.png-e7280457fdd356eb8daf1a0fc059532b.ctex"]
+source_file="res://assets/graphics/16x32 Punch-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Punch-Sheet.png-371e7b434a9fc9c6b49afb189272e232.ctex"]
 
 [params]
 

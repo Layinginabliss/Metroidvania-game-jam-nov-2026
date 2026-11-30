@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxpaxeu8eq7ix"
-path="res://.godot/imported/2.png-c30ee64b528a6c0654e0aab4f540c38d.ctex"
+uid="uid://c5xho2mqxpb5c"
+path="res://.godot/imported/16x32 Idle-Sheet.png-058afa6b5bf0fe368098792707562faf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/run/2.png"
-dest_files=["res://.godot/imported/2.png-c30ee64b528a6c0654e0aab4f540c38d.ctex"]
+source_file="res://assets/graphics/16x32 Idle-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Idle-Sheet.png-058afa6b5bf0fe368098792707562faf.ctex"]
 
 [params]
 

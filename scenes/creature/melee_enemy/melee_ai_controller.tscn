@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://y1i8uxpdr38g"]
-
-[ext_resource type="Script" uid="uid://dksgay2srv2wp" path="res://scenes/creature/melee_enemy/melee_ai_controller.gd" id="1_bdygt"]
-
-[node name="MeleeAiController" type="Node" unique_id=364082728]
-script = ExtResource("1_bdygt")

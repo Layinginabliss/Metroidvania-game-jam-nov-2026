@@ -1,31 +1,39 @@
 extends Creature
 
+const RUN_SPEED := 300
+const GRAVITY := 4000
+const JUMP_VELOCITY := -1300
+const MAX_FALL_SPEED := 2000.0
 const HOLD_UNPOSSESS_SECONDS = 3
-var MELEE_AI_CONTROLLER: PackedScene = preload("res://scenes/creature/melee_enemy/melee_ai_controller.tscn")
+
+# Advance expression variables for animation tree
+@export var charging = false
+@export var punching = false
+
 
 @onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 @onready var anim: AnimationPlayer = get_node("AnimationPlayer")
-@onready var possessable_area: Area2D = get_node("Areas/PossessableArea")
 
-@onready var ability_delay_timer: Timer = get_node("Timers/AbilityDelayTimer")
 @onready var areas: Node2D = get_node("Areas")
+@onready var possess_btn = get_node("PossessBtn")
+
+var is_possessed := false
+
+var _player_in_notice_area: CharacterBody2D
+var _ability_target: CharacterBody2D
 
 
-var _is_possessed := false
-var _player_in_range := false
-var _player: CharacterBody2D
+func _ready() -> void:
+	get_tree().get_first_node_in_group('player').dodged.connect(_on_player_dodged)
 
-signal player_noticed(player: CharacterBody2D)
-signal player_in_ability_range(player: CharacterBody2D)
 
-	
 func _input(event: InputEvent) -> void:
-	if _is_possessed:
+	if is_possessed:
 		if event.is_action_pressed("unpossess") and Globals.player_control:
-			_die_after_possession()
+			die_after_possession()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
 		sprite.flip_h = true
@@ -35,76 +43,90 @@ func _physics_process(_delta: float) -> void:
 		areas.scale.x = 1
 		
 
-# Get possessed logic
-func become_possessed():
-	_is_possessed = true
-	use_player_controller()
-	
+	if not is_possessed:
+		ai_y_movement(delta)
+		ai_x_movement()
+		
+		move_and_slide()
 
-func use_player_controller():
-	var controller = get_node_or_null('MeleeAiController')
-	
-	if controller:
-		controller.queue_free()
-	
+
+func ai_y_movement(delta):
+	# apply gravity
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+
+	# clamp fall speed
+	if velocity.y > MAX_FALL_SPEED:
+		velocity.y = MAX_FALL_SPEED
+		
+
+func ai_x_movement():
+	# chasing
+	if _player_in_notice_area != null and not punching:
+		var distance_diff = _player_in_notice_area.global_position.x - global_position.x
+		direction = signf(distance_diff)
+		charging = true
+
+		if abs(distance_diff) < 10: #Handles when player is in front/behind enemy
+			velocity.x = 0
+			charging = false
+		else:
+			velocity.x = direction * RUN_SPEED
+	else:
+		velocity.x = 0.0
+		charging = false
+		
+
+# Handle possession
+func become_possessed():
+	is_possessed = true
 	_add_player_controller()
-	possessable_area.monitorable = false
-	possessable_area.monitoring = false
+	for area in areas.get_children():
+		area.monitorable = false
+		area.monitoring = false
 	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
 
 
-func ability_1():
-	_punch()
+func ability_1(target: CharacterBody2D):
+	_ability_target = target
+	punching = true
 
 
-func _punch():
-	ability_delay_timer.start()
-		
-	await ability_delay_timer.timeout
-	
-	anim.play_or_restart('ability_1') #also plays sound
-	
-	if _player.dodged:
-		_player_in_range = false
-		possessable_area.possess_btn.show()
-	
-	if _player_in_range and not _is_possessed:
-		_player.take_damage()
-	
-	_player.enable_dodge(false)
-	possessable_area.possess_btn.hide()
+func punch():
+	if _ability_target != null:
+		_ability_target.take_damage()
+		_ability_target.disable_dodge_against(self)
+	punching = false 
+
+
+func _on_player_dodged(target: CharacterBody2D):
+	if target == self:
+		_ability_target = null
+		possess_btn.show()
 
 
 # Become un-possesssed
-func _die_after_possession():
+func die_after_possession():
 	get_node('PlayerController').finish_movement_then_queue_free()
 	var player = get_tree().get_first_node_in_group('player')
-	player.resume_player_control()
+	player.unpossess_creature()
 	sprite.modulate = Color.WHITE # TODO Remove once we do proper art
-	_is_possessed = false
+	is_possessed = false
 	# TODO Implement death
 	queue_free()
 
 
-func _on_notice_area_entered(area: Area2D) -> void:
-	_player = area.get_parent()
-	anim.play_or_restart('charge')
-	player_noticed.emit(area.get_parent())
+func _on_notice_area_entered(player_hurtbox: Area2D) -> void:
+	_player_in_notice_area = player_hurtbox.get_parent().get_parent()
 
 
-func _on_notice_area_exited(_area: Area2D) -> void:
-	_player = null
-	anim.play_or_restart('idle')
-	player_noticed.emit(null)
+func _on_notice_area_exited(_player_hurtbox: Area2D) -> void:
+	_player_in_notice_area = null
 
 
-func _on_ability_range_area_entered(area: Area2D) -> void:
-	_player_in_range = true
-	player_in_ability_range.emit(true)
-	_player.enable_dodge(true)
+func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
+	ability_1(creature_hurtbox.get_parent().get_parent())
 
 
-func _on_ability_range_area_exited(area: Area2D) -> void:
-	_player_in_range = false
-	player_in_ability_range.emit(false)
-	_player.enable_dodge(false)
+func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
+	_ability_target = null

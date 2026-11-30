@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ptndabyqssvn"
-path="res://.godot/imported/idle.png-020bb5445c33b15e1a68b773a371b5d6.ctex"
+uid="uid://21e2i7t51k28"
+path="res://.godot/imported/16x32 Jump-Sheet.png-9610749ac9c787fa7bf8c744b9570820.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/players/player/idle/idle.png"
-dest_files=["res://.godot/imported/idle.png-020bb5445c33b15e1a68b773a371b5d6.ctex"]
+source_file="res://assets/graphics/16x32 Jump-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Jump-Sheet.png-9610749ac9c787fa7bf8c744b9570820.ctex"]
 
 [params]
 

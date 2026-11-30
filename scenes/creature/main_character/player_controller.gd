@@ -13,15 +13,7 @@ var _ability_1_enabled := false
 
 func _ready():
 	creature.died.connect(finish_movement_then_queue_free)
-	creature.enable_ability_1.connect(_enable_ability_1)
-	creature.disable_ability_1.connect(_disable_ability_1)
 
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ability_1"):
-		if _ability_1_enabled:
-			_handle_ability_1()
-			_disable_ability_1()
 
 
 func _physics_process(delta):
@@ -35,6 +27,7 @@ func _physics_process(delta):
 	else:
 		_handle_x_movement()
 		_handle_jump()
+		_handle_ability_1()
 
 	creature.move_and_slide()
 
@@ -65,20 +58,15 @@ func _handle_jump():
 		_is_jumping = true
 
 
-func _enable_ability_1():
-	_ability_1_enabled = true
-	
-	
-func _disable_ability_1():
-	_ability_1_enabled = false
-	
+func _handle_ability_1():
+	if Input.is_action_just_pressed("ability_1"):
+		if not creature.ability_1_enabled_against.is_empty():
+			for target in creature.ability_1_enabled_against:
+				creature.ability_1(target)
 
-func _handle_ability_1(): #B
-	creature.ability_1()
-	
 
 func _handle_ability_2(): #LT
-	creature.ability_2()
+	pass
 	
 
 func finish_movement_then_queue_free() -> void:

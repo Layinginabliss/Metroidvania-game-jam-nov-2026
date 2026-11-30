@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csrqwcnp5r7l4"
-path="res://.godot/imported/melee_hit.png-b964001b0ba2ba05584dc2dfbc5e3e4e.ctex"
+uid="uid://fjwkx6itlscj"
+path="res://.godot/imported/16x32 Hit-Sheet.png-9c66620e67c4a99fe024f70f11ffff96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/enemies/melee/hit/melee_hit.png"
-dest_files=["res://.godot/imported/melee_hit.png-b964001b0ba2ba05584dc2dfbc5e3e4e.ctex"]
+source_file="res://assets/graphics/16x32 Hit-Sheet.png"
+dest_files=["res://.godot/imported/16x32 Hit-Sheet.png-9c66620e67c4a99fe024f70f11ffff96.ctex"]
 
 [params]
 
