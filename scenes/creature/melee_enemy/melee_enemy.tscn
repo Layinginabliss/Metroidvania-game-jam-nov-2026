@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dleg5l4a313wr"]
 
 [ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/melee_enemy/melee_enemy.gd" id="1_eykvj"]
+[ext_resource type="Shape2D" uid="uid://b3owjwgj7u4mj" path="res://resources/body_area_shape.tres" id="2_07phd"]
 [ext_resource type="Texture2D" uid="uid://0gv2q8ebvmrt" path="res://assets/graphics/16x32 Punch-Sheet.png" id="2_eclyv"]
 [ext_resource type="Texture2D" uid="uid://gtifegb81j81" path="res://assets/graphics/16x32 Run-Sheet.png" id="4_eclyv"]
 [ext_resource type="Texture2D" uid="uid://fjwkx6itlscj" path="res://assets/graphics/16x32 Hit-Sheet.png" id="5_7dbv1"]
@@ -438,10 +439,6 @@ _data = {
 &"punch": SubResource("Animation_63d1k")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_behly"]
-radius = 2.5
-height = 15.8333
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s5bpb"]
 size = Vector2(13.055368, 17.5)
 
@@ -450,10 +447,6 @@ radius = 26.019224
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ulaup"]
 radius = 75.445435
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ssgva"]
-radius = 6.66667
-height = 38.3333
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj66j"]
 bg_color = Color(0, 0, 0, 0.929412)
@@ -466,6 +459,10 @@ z_index = 3
 scale = Vector2(2.4, 2.4)
 script = ExtResource("1_eykvj")
 metadata/_edit_horizontal_guides_ = [-34.0]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1393336839]
+shape = ExtResource("2_07phd")
+debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=722571229]
 tree_root = SubResource("AnimationNodeStateMachine_b51xt")
@@ -481,11 +478,6 @@ animation = &"idle"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]
 libraries/ = SubResource("AnimationLibrary_vc0v1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=821321321 groups=["Enemies", "Entities"]]
-position = Vector2(0, 17)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_behly")
 
 [node name="Areas" type="Node2D" parent="." unique_id=1988589983]
 
@@ -517,7 +509,8 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=1615003724]
-shape = SubResource("CapsuleShape2D_ssgva")
+shape = ExtResource("2_07phd")
+debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
 
 [node name="Sounds" type="Node2D" parent="." unique_id=245705436]
 

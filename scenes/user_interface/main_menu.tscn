@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ddk88pqy88bbi" path="res://scenes/user_interface/main_menu.gd" id="1_pguvi"]
 [ext_resource type="Texture2D" uid="uid://btpescxskpw8i" path="res://assets/graphics/background/main-menu/black.png" id="2_r85m0"]
-[ext_resource type="AudioStream" uid="uid://dbs6asxp4qqqr" path="res://assets/sounds/bgm/01 - buffy - old fashion - intro.mp3" id="3_47d16"]
 
 [node name="MainMenu" type="Control" unique_id=409304052]
 process_mode = 3
@@ -17,8 +16,8 @@ script = ExtResource("1_pguvi")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=678206418]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1255093851]
-offset_right = 1279.0
-offset_bottom = 799.0
+offset_right = 1980.0
+offset_bottom = 1080.0
 texture = ExtResource("2_r85m0")
 
 [node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=2069622479]
@@ -355,5 +354,4 @@ wait_time = 0.5
 one_shot = true
 
 [node name="MainMenuMusic" type="AudioStreamPlayer" parent="." unique_id=360370681]
-stream = ExtResource("3_47d16")
 autoplay = true

@@ -1,0 +1,5 @@
+[gd_resource type="CapsuleShape2D" format=3 uid="uid://b3owjwgj7u4mj"]
+
+[resource]
+radius = 6.66667
+height = 33.333332

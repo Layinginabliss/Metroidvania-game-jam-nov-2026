@@ -21,6 +21,11 @@ FmodManager="*uid://cds10pm7hwn3p"
 Globals="*uid://b2toplmco7g72"
 SettingsLoader="*uid://c77g0a7odvj3f"
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/extract_scene/plugin.cfg", "res://addons/fmod/plugin.cfg")
