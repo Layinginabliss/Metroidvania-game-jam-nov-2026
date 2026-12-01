@@ -61,7 +61,7 @@ func ai_y_movement(delta):
 
 func ai_x_movement():
 	# chasing
-	if _player_in_notice_area != null and not punching:
+	if _player_in_notice_area != null and not punching and _ability_target == null:
 		var distance_diff = _player_in_notice_area.global_position.x - global_position.x
 		direction = signf(distance_diff)
 		charging = true
@@ -98,7 +98,6 @@ func punch():
 		_ability_target.take_damage()
 		_ability_target.disable_ability_1_against(self)
 		_ability_target.stop_ability_1()
-	punching = false
 	possess_btn.hide()
 
 
@@ -134,3 +133,4 @@ func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
 	_ability_target = null
 	possess_btn.hide()
+	punching = false

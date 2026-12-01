@@ -375,6 +375,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_63d1k"]
 resource_name = "attack"
 length = 0.7
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
