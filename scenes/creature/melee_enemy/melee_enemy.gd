@@ -1,6 +1,5 @@
 extends Creature
 
-const RUN_SPEED := 150
 const GRAVITY := 4000
 const JUMP_VELOCITY := -1300
 const MAX_FALL_SPEED := 2000.0

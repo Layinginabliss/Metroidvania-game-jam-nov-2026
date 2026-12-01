@@ -7,7 +7,8 @@ extends Creature
 @export var die := false
 @export var possessing := false
 @export var heal := false
-#
+@export var sliding := false
+# --- #
 
 @onready var areas = get_node("Areas")
 @onready var sprite = get_node("AnimatedSprite2D")
@@ -15,15 +16,19 @@ extends Creature
 @onready var hurtbox := get_node("Areas/Hurtbox")
 @onready var dodge_btn = get_node("DodgeButton")
 
+const EASE_OUT_CURVE = 0.6
+const SLIDE_SPEED := 900
+const SLIDE_STOP_VELOCITY := 400
+
 var possession_target: CharacterBody2D
+var sliding_delta := 0.0
+var sliding_direction: int
 
 signal has_possession_of(target_creature)
 signal dodged(creature: CharacterBody2D)
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("jump"):
-		gain_health()
 	if event.is_action_pressed("possess"):
 		if dodging:
 			possess_creature()
@@ -31,17 +36,27 @@ func _input(event: InputEvent) -> void:
 			die = true
 
 
-func _physics_process(_delta: float) -> void:
-	if direction < 0:
-		sprite.flip_h = true
-	elif direction > 0:
-		sprite.flip_h = false
-
-	if velocity == Vector2.ZERO:
-		running = false
+func _physics_process(delta: float) -> void:
+	if not overriding_movement: #player controller controls movement, unless an ability overrides it
+		if direction < 0:
+			sprite.flip_h = true
+		elif direction > 0:
+			sprite.flip_h = false
+			
+			
+		if velocity == Vector2.ZERO:
+			running = false
+		else:
+			running = true
 	else:
-		running = true
-
+		if sliding:
+			running = false
+			sliding_delta += delta
+			velocity.x = (1 - ease(sliding_delta, EASE_OUT_CURVE)) * SLIDE_SPEED  * sliding_direction
+			
+			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
+				stop_ability_2()
+				
 # Possession logic
 func possess_creature():
 	possessing = true
@@ -102,7 +117,20 @@ func ability_1(target: CharacterBody2D):
 
 func stop_ability_1():
 	dodging = false
+	
+	
+func ability_2(_target: CharacterBody2D):
+	if not sliding:
+		sliding = true
+		overriding_movement = true
+		sliding_direction = direction
 
+
+func stop_ability_2():
+	sliding = false
+	overriding_movement = false
+	sliding_delta = 0.0
+	
 
 func enable_ability_1_against(enemy: CharacterBody2D):
 	ability_1_enabled_against[enemy] = true

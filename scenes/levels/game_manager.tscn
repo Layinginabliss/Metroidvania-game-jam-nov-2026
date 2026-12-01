@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cmh7shs0ohgk" path="res://scenes/levels/game_manager.gd" id="1_t44kl"]
 [ext_resource type="Texture2D" uid="uid://cai7dyl8a44om" path="res://assets/graphics/hud/Sprite-0001.png" id="2_ie2kp"]
 [ext_resource type="PackedScene" uid="uid://bnwu7bhnmjc64" path="res://scenes/user_interface/pause_menu.tscn" id="3_fpmw8"]
-[ext_resource type="AudioStream" uid="uid://dlu6g80dx7688" path="res://assets/sounds/bgm/Kim Lightyear - Falling Stars.mp3" id="4_0dl4o"]
 [ext_resource type="Texture2D" uid="uid://ddqi41ev6er1c" path="res://assets/graphics/hud/277-2772222_xbox-y-button-png-transparent-png-xbox-controller.png" id="5_qyv7e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bq7r1"]
@@ -125,7 +124,6 @@ text = "Unpossess creature"
 [node name="BGM" type="Node2D" parent="." unique_id=1519283379]
 
 [node name="Music_1" type="AudioStreamPlayer" parent="BGM" unique_id=722199969]
-stream = ExtResource("4_0dl4o")
 autoplay = true
 
 [node name="SFX" type="Node2D" parent="." unique_id=2056479179]
