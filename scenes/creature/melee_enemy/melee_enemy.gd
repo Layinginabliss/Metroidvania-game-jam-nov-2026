@@ -12,7 +12,7 @@ const HOLD_UNPOSSESS_SECONDS = 3
 
 
 @onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
-
+#
 @onready var areas: Node2D = get_node("Areas")
 @onready var possess_btn = get_node("PossessBtn")
 
