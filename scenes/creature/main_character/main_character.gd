@@ -112,7 +112,8 @@ func gain_health():
 func ability_1(target: CharacterBody2D):
 	if not dodging:
 		dodged.emit(target)
-		dodging = true # guard when being attacked by multiple enemies
+		dodging = true
+		Engine.time_scale = 0.5
 
 
 func stop_ability_1():
