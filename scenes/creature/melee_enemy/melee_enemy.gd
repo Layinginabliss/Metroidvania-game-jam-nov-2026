@@ -95,7 +95,6 @@ func ability_1(target: CharacterBody2D):
 func punch():
 	if _ability_target != null:
 		_ability_target.take_damage()
-		_ability_target.disable_ability_1_against(self)
 		_ability_target.stop_ability_1()
 	possess_btn.hide()
 
