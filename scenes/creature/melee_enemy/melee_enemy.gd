@@ -9,7 +9,6 @@ const HOLD_UNPOSSESS_SECONDS = 3
 @export var charging = false
 @export var punching = false
 
-
 @onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 
 @onready var areas: Node2D = get_node("Areas")
@@ -32,6 +31,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	print(_ability_target)
 	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
 		sprite.flip_h = true
@@ -60,7 +60,7 @@ func ai_y_movement(delta):
 
 func ai_x_movement():
 	# chasing
-	if _player_in_notice_area != null and not punching and _ability_target == null:
+	if _player_in_notice_area != null and not punching and not  _player_in_notice_area.dodging:
 		var distance_diff = _player_in_notice_area.global_position.x - global_position.x
 		direction = signf(distance_diff)
 		charging = true

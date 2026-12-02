@@ -130,7 +130,7 @@ states/run/position = Vector2(477, -111)
 states/slide/node = SubResource("AnimationNodeAnimation_6sb6f")
 states/slide/position = Vector2(477, -243)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ujd6u"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_iyhf2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_6sb6f"), "run", "dodge", SubResource("AnimationNodeStateMachineTransition_tehd1"), "dodge", "run", SubResource("AnimationNodeStateMachineTransition_7brk7"), "idle", "dodge", SubResource("AnimationNodeStateMachineTransition_jmeqb"), "dodge", "idle", SubResource("AnimationNodeStateMachineTransition_kxllk"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_i6gc5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_b56va"), "run", "hurt", SubResource("AnimationNodeStateMachineTransition_qtxjs"), "hurt", "run", SubResource("AnimationNodeStateMachineTransition_rq4vc"), "dodge", "possessing", SubResource("AnimationNodeStateMachineTransition_8l8hj"), "possessing", "idle", SubResource("AnimationNodeStateMachineTransition_ua8u2"), "idle", "heal", SubResource("AnimationNodeStateMachineTransition_xqtka"), "heal", "idle", SubResource("AnimationNodeStateMachineTransition_ocpx5"), "run", "heal", SubResource("AnimationNodeStateMachineTransition_a6o66"), "heal", "run", SubResource("AnimationNodeStateMachineTransition_pnuai"), "run", "slide", SubResource("AnimationNodeStateMachineTransition_ql1jw"), "slide", "run", SubResource("AnimationNodeStateMachineTransition_8cig8")]
-graph_offset = Vector2(98, -320)
+graph_offset = Vector2(33, -275)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2g72"]
 atlas = ExtResource("2_7brk7")
@@ -832,12 +832,8 @@ volume_db = 1.0
 
 [node name="Timers" type="Node" parent="." unique_id=1584631906]
 
-[node name="VulnerableTimer" type="Timer" parent="Timers" unique_id=1096857450]
-wait_time = 0.5
-one_shot = true
-
-[node name="KnockbackTimer" type="Timer" parent="Timers" unique_id=499152517]
-wait_time = 0.5
+[node name="DodgeTimer" type="Timer" parent="Timers" unique_id=816792287]
+wait_time = 1.5
 one_shot = true
 
 [node name="HeadMarker" type="Marker2D" parent="." unique_id=2066909656]
@@ -855,5 +851,4 @@ texture = ExtResource("24_rq4vc")
 [connection signal="area_exited" from="Areas/PossessionArea" to="." method="_on_possession_area_exited"]
 [connection signal="area_entered" from="Areas/Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_exited" from="Areas/Hurtbox" to="." method="_on_hurtbox_area_exited"]
-[connection signal="timeout" from="Timers/VulnerableTimer" to="." method="_on_vulnerable_timer_timeout"]
-[connection signal="timeout" from="Timers/KnockbackTimer" to="." method="_on_knockback_timer_timeout"]
+[connection signal="timeout" from="Timers/DodgeTimer" to="." method="_on_dodge_timer_timeout"]
