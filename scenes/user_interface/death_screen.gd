@@ -27,6 +27,5 @@ func _reset_globals():
 		Globals.reset()
 	else:
 		Globals.player_health = Globals.HEALTH_MAX
-		Globals.player_control = true
 		Globals.controls_hint_dismissed = false
 		Globals.next_mode = ""

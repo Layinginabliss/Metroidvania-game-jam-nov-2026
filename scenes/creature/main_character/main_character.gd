@@ -29,6 +29,11 @@ signal has_possession_of(target_creature)
 signal dodged(creature: CharacterBody2D)
 
 
+func _ready() -> void:
+	if Globals.player_pos:
+		global_position = Globals.player_pos
+
+	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("possess"):
 		if dodging:

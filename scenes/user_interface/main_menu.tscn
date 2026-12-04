@@ -59,6 +59,10 @@ theme_override_constants/separation = 10
 layout_mode = 2
 text = "START GAME"
 
+[node name="BtnLoad" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=155286531]
+layout_mode = 2
+text = "LOAD GAME"
+
 [node name="BtnSettings" type="Button" parent="CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx" unique_id=387846226]
 layout_mode = 2
 text = "SETTINGS"

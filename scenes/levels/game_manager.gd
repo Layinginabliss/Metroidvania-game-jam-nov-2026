@@ -40,10 +40,9 @@ var game_paused: bool = false:
 func _ready():
 	# lets items / NPCs find the game manager with get_tree().get_first_node_in_group("game_manager")
 	add_to_group("game_manager")
-
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	game_paused = false
-	Globals.player_control = true
 
 	interact_prompt.visible = false
 
@@ -77,13 +76,9 @@ func _physics_process(_delta):
 
 
 func _input(event):
-	# to block UI interactions during level transitions
-	if not Globals.player_control:
-		return
-
 	var pause_menu = $CanvasLayer/PauseMenu
 
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("cancel"):
 		if pause_menu.visible:
 			game_paused = false  # unpause
 			pause_menu.visible = false  # hide Pause Menu
@@ -97,7 +92,6 @@ func update_health_text():
 
 
 func start_new_game():
-
 	# we make sure to reset all flags and variables first befoure a fresh new game like health..etc
 	Globals.reset()
 
@@ -105,8 +99,9 @@ func start_new_game():
 	load_level("room_01")
 
 
-func load_level(level_name: String, spawn_point: String = "Default", facing_direction: String = "right"):
 
+
+func load_level(level_name: String, spawn_point: String = "Default", facing_direction: String = "right"):
 	# don't leave a prompt hanging around from the previous level
 	hide_interact_prompt()
 
@@ -115,7 +110,6 @@ func load_level(level_name: String, spawn_point: String = "Default", facing_dire
 	Globals.next_facing_direction = facing_direction
 
 	# fade out start
-	Globals.player_control = false # stop player movement during transition
 	if fade_rect:
 		var tween = create_tween()
 		tween.tween_property(fade_rect, "color:a", 1.0, 0.8) # fade to black over 0.8 seconds
@@ -140,7 +134,6 @@ func load_level(level_name: String, spawn_point: String = "Default", facing_dire
 		tween.tween_property(fade_rect, "color:a", 0.0, 0.8) # fade to transparent over 0.8 seconds
 		await tween.finished
 
-	Globals.player_control = true # give control back to player
 	# fade in end
 
 func unload_level():

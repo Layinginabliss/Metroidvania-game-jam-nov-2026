@@ -1,11 +1,11 @@
 extends Node
 
 const GRAVITY = 4000
+const SAVE_FILE = "user://savegame.txt"
 # signal to GameManager to tell it to update the UI
 signal stat_change
 
 # player status
-var player_control: bool = false
 var player_pos: Vector2
 
 var current_area := "room_01"
@@ -22,7 +22,6 @@ var player_health: int = HEALTH_MAX:
 # var controls_hint_dismissed: bool = false
 
 func reset():
-	player_control = false
 	current_area = "room_01"
 	next_spawn_point = "default"
 	next_facing_direction = "right"

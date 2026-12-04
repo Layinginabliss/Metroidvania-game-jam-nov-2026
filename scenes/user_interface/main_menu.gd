@@ -19,6 +19,7 @@ var available_resolutions: Array[Vector2i] = []
 
 # left side navigation buttons
 @onready var btn_start: Button = $CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx/BtnStart
+@onready var btn_load: Button = $CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx/BtnLoad
 @onready var btn_settings: Button = $CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx/BtnSettings
 @onready var btn_controls: Button = $CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx/BtnControls
 @onready var btn_credits: Button = $CanvasLayer/Margin/HBx/VBx/Panel/Margin/VBx/BtnCredits
@@ -62,6 +63,7 @@ func _ready() -> void:
 
 	# connect navigation buttons
 	btn_start.pressed.connect(_on_start_pressed)
+	btn_load.pressed.connect(_on_load_pressed)
 	btn_settings.pressed.connect(show_section.bind("settings"))
 	btn_controls.pressed.connect(show_section.bind("controls"))
 	btn_credits.pressed.connect(show_section.bind("credits"))
@@ -117,12 +119,23 @@ func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 
+func _on_load_pressed() -> void:
+	if FileAccess.file_exists(Globals.SAVE_FILE):
+		var load_file = FileAccess.open(Globals.SAVE_FILE, FileAccess.READ)
+		var data: Dictionary = load_file.get_var()
+		
+		if data.has("position"):
+			Globals.player_pos = data["position"]
+			print("Loaded")
+	
+	get_tree().change_scene_to_file(GAME_SCENE)
+	
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not remap_overlay.visible and remap_timer.time_left == 0.0:
+	if event.is_action_pressed("cancel") and not remap_overlay.visible and remap_timer.time_left == 0.0:
 		var section_btn = section_buttons.get(selected_section)
 		if section_btn:
 			hide_all_section_panels()

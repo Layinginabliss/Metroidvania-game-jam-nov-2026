@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
 [ext_resource type="Texture2D" uid="uid://d08exfanpxcge" path="res://assets/graphics/Doll_idle_frame1.png" id="6_13845"]
+[ext_resource type="PackedScene" uid="uid://3p4myamtprbw" path="res://scenes/save_area.tscn" id="6_xhy0y"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/main_character/main_character.tscn" id="10_omyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxjjj"]
@@ -14,6 +15,9 @@ size = Vector2(1005.12506, 35.999756)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhy0y"]
 size = Vector2(757.0001, 68.99841)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0kn2"]
+size = Vector2(71, 159.5)
 
 [node name="Level" type="Node2D" unique_id=1203933158]
 process_mode = 1
@@ -76,3 +80,10 @@ color = Color(0.49678767, 0.30788392, 0, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=122117508]
 position = Vector2(-77.28131, 0)
 shape = SubResource("RectangleShape2D_xhy0y")
+
+[node name="SaveArea" parent="." unique_id=2040564907 instance=ExtResource("6_xhy0y")]
+position = Vector2(617, 776)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaveArea" unique_id=447768207]
+position = Vector2(538, 43)
+shape = SubResource("RectangleShape2D_y0kn2")

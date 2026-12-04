@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://3p4myamtprbw"]
+
+[ext_resource type="Script" uid="uid://bjlpa0ggabr51" path="res://save_area.gd" id="1_th32b"]
+
+[node name="SaveArea" type="Area2D" unique_id=2040564907]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_th32b")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
