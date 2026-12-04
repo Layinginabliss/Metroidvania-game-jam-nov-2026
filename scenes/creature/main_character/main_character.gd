@@ -12,7 +12,6 @@ extends Creature
 
 @onready var areas = get_node("Areas")
 @onready var sprite = get_node("AnimatedSprite2D")
-@onready var possession_area := get_node("Areas/PossessionArea")
 @onready var hurtbox: Area2D = get_node("Areas/Hurtbox")
 @onready var dodge_btn = get_node("DodgeButton")
 @onready var dodge_timer = get_node("Timers/DodgeTimer")
@@ -21,7 +20,7 @@ const EASE_OUT_CURVE = 0.6
 const SLIDE_SPEED := 900
 const SLIDE_STOP_VELOCITY := 400
 
-var possession_target: CharacterBody2D
+var dodged_target: CharacterBody2D
 var sliding_delta := 0.0
 var sliding_direction: int
 
@@ -36,7 +35,7 @@ func _ready() -> void:
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("possess"):
-		if dodging:
+		if dodging and dodged_target != null:
 			possess_creature()
 			dodging = false
 			die = true
@@ -72,11 +71,11 @@ func _physics_process(delta: float) -> void:
 func possess_creature():
 	possessing = true
 	get_node('PlayerController').finish_movement_then_queue_free()
-	possession_target.become_possessed()
+	dodged_target.become_possessed()
 	
-	has_possession_of.emit(possession_target) # To change camera
+	has_possession_of.emit(dodged_target) # To change camera
 	
-	possession_target = null
+	dodged_target = null
 	
 	for area in areas.get_children():
 		area.monitoring = false
@@ -88,18 +87,8 @@ func unpossess_creature():
 	possessing = false
 	_add_player_controller()
 	has_possession_of.emit(null)
-	possession_area.monitoring = true
 	hurtbox.monitoring = true
-	possession_area.monitorable = true
 	hurtbox.monitorable = true
-
-
-func _on_possession_area_entered(area: Area2D) -> void:
-	possession_target = area.get_parent().get_parent()
-
-
-func _on_possession_area_exited(_area: Area2D) -> void:
-	possession_target = null
 
 
 func take_damage():
@@ -126,6 +115,7 @@ func ability_1():
 func stop_ability_1():
 	dodging = false
 	overriding_movement = false
+	dodged_target = null
 	hurtbox.set_collision_layer_value(2, true)
 	
 	
@@ -133,11 +123,13 @@ func dodge():
 	if not ability_1_enabled_against.values().all(func(v): return v == false):
 		for target in ability_1_enabled_against:
 			if not dodging:
-				dodged.emit(target)
-				dodging = true
-				overriding_movement = true
-				dodge_timer.start()
-				hurtbox.set_collision_layer_value(2, false)
+				if ability_1_enabled_against[target] == true:
+					dodged.emit(target)
+					dodged_target = target
+					dodging = true
+					overriding_movement = true
+					dodge_timer.start()
+					hurtbox.set_collision_layer_value(2, false)
 
 	
 func ability_2():

@@ -1,0 +1,370 @@
+[gd_scene format=3 uid="uid://dpi7e7rarhi0s"]
+
+[ext_resource type="Script" uid="uid://e500df53nmr8" path="res://scenes/creature/lizard/lizard.gd" id="1_770dx"]
+[ext_resource type="Shape2D" uid="uid://dmp5fygen4m80" path="res://resources/lizard_body_shape.tres" id="2_770dx"]
+[ext_resource type="Texture2D" uid="uid://bq8s2g4mseu3q" path="res://assets/graphics/enemies/lizard attack.png" id="3_770dx"]
+[ext_resource type="Texture2D" uid="uid://dmck0w0vch3bo" path="res://assets/graphics/enemies/Crawler.png" id="3_uc36y"]
+[ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="9_la5l1"]
+[ext_resource type="Texture2D" uid="uid://ddqi41ev6er1c" path="res://assets/graphics/hud/277-2772222_xbox-y-button-png-transparent-png-xbox-controller.png" id="10_iubnm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_770dx"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dbv1"]
+animation = &"charge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m23vi"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ebn8g"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7dbv1"]
+advance_mode = 2
+advance_expression = "charging == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_akks2"]
+advance_mode = 2
+advance_expression = "charging == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uc36y"]
+advance_mode = 2
+advance_expression = "attacking == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ejjtt"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "attacking == false"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_b51xt"]
+states/Start/position = Vector2(197, 100)
+states/attack/node = SubResource("AnimationNodeAnimation_770dx")
+states/attack/position = Vector2(451, 201)
+states/charge/node = SubResource("AnimationNodeAnimation_7dbv1")
+states/charge/position = Vector2(641, 91)
+states/idle/node = SubResource("AnimationNodeAnimation_m23vi")
+states/idle/position = Vector2(407, 91)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "charge", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "charge", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_uc36y"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_ejjtt")]
+graph_offset = Vector2(-34, -18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc36y"]
+atlas = ExtResource("3_770dx")
+region = Rect2(0, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejjtt"]
+atlas = ExtResource("3_770dx")
+region = Rect2(280, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ees5s"]
+atlas = ExtResource("3_uc36y")
+region = Rect2(0, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x7ax"]
+atlas = ExtResource("3_uc36y")
+region = Rect2(0, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkmta"]
+atlas = ExtResource("3_uc36y")
+region = Rect2(280, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flp61"]
+atlas = ExtResource("3_uc36y")
+region = Rect2(560, 0, 280, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u0p6"]
+atlas = ExtResource("3_uc36y")
+region = Rect2(840, 0, 280, 280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbeah"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc36y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejjtt")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ees5s")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x7ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkmta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flp61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u0p6")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_7dbv1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_770dx"]
+resource_name = "attack"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"lick"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_v06od"]
+resource_name = "charge"
+length = 0.9
+loop_mode = 1
+step = 0.0043
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45064378),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 3]
+}
+
+[sub_resource type="Animation" id="Animation_vgqpy"]
+resource_name = "idle"
+length = 0.46666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vc0v1"]
+_data = {
+&"RESET": SubResource("Animation_7dbv1"),
+&"attack": SubResource("Animation_770dx"),
+&"charge": SubResource("Animation_v06od"),
+&"idle": SubResource("Animation_vgqpy")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbgbl"]
+size = Vector2(25.625002, 116.14583)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_770dx"]
+size = Vector2(82.916664, 29.166664)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj66j"]
+bg_color = Color(0, 0, 0, 0.929412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfs6c"]
+bg_color = Color(0.576471, 0.0509804, 0.0627451, 0.996078)
+
+[node name="Lizard" type="CharacterBody2D" unique_id=1897873409 groups=["MeleeEnemies"]]
+z_index = 3
+scale = Vector2(2.4, 2.4)
+collision_layer = 4
+up_direction = Vector2(0, 1)
+script = ExtResource("1_770dx")
+metadata/_edit_horizontal_guides_ = [-34.0]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1393336839]
+rotation = 1.5463617
+shape = ExtResource("2_770dx")
+debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=722571229]
+tree_root = SubResource("AnimationNodeStateMachine_b51xt")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
+texture_filter = 1
+position = Vector2(-5.9604645e-08, 40)
+rotation = 3.1415927
+scale = Vector2(0.3285716, 0.43018022)
+sprite_frames = SubResource("SpriteFrames_cbeah")
+animation = &"idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]
+active = false
+libraries/ = SubResource("AnimationLibrary_vc0v1")
+
+[node name="Areas" type="Node2D" parent="." unique_id=1988589983]
+
+[node name="AbilityRange" type="Area2D" parent="Areas" unique_id=1835387943]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=2093903645]
+position = Vector2(24.270832, 43.177086)
+shape = SubResource("RectangleShape2D_sbgbl")
+debug_color = Color(0.94509804, 0, 0.5921569, 0.10980392)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=544964216]
+position = Vector2(1.4583321, -1.6666665)
+shape = SubResource("RectangleShape2D_770dx")
+debug_color = Color(0.94509804, 0, 0.5921569, 0.10980392)
+
+[node name="Hurtbox" type="Area2D" parent="Areas" unique_id=185129117 groups=["enemy_hurtboxes"]]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=1615003724]
+rotation = 1.5707964
+shape = ExtResource("2_770dx")
+debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
+
+[node name="Sounds" type="Node2D" parent="." unique_id=245705436]
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="Sounds" unique_id=803505793]
+stream = ExtResource("9_la5l1")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Sounds" unique_id=696682130]
+stream = ExtResource("9_la5l1")
+volume_db = 1.0
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="Sounds" unique_id=141846948]
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1042004070]
+
+[node name="Timers" type="Node" parent="." unique_id=1936062718]
+
+[node name="FreezeTimer" type="Timer" parent="Timers" unique_id=884023553]
+wait_time = 0.8
+one_shot = true
+
+[node name="DeathCleanup" type="Timer" parent="Timers" unique_id=618430510]
+wait_time = 0.8
+one_shot = true
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1371471529]
+visible = false
+offset_left = -22.083332
+offset_top = -32.5
+offset_right = 20.916668
+offset_bottom = -28.5
+theme_override_styles/background = SubResource("StyleBoxFlat_dj66j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wfs6c")
+max_value = 5.0
+step = 1.0
+value = 5.0
+show_percentage = false
+
+[node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
+position = Vector2(0, -32)
+
+[node name="PossessBtn" type="Sprite2D" parent="." unique_id=1651173576]
+visible = false
+position = Vector2(18.75, -23.75)
+scale = Vector2(0.013808135, 0.013425937)
+texture = ExtResource("10_iubnm")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1412272385]
+
+[connection signal="area_entered" from="Areas/AbilityRange" to="." method="_on_ability_range_area_entered"]
+[connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]
+[connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
+[connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]

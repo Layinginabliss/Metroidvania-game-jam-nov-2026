@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cf5f5kc70auuw"]
 
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
+[ext_resource type="PackedScene" uid="uid://dpi7e7rarhi0s" path="res://scenes/creature/lizard/lizard.tscn" id="3_xhy0y"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
 [ext_resource type="Texture2D" uid="uid://d08exfanpxcge" path="res://assets/graphics/Doll_idle_frame1.png" id="6_13845"]
@@ -36,6 +37,10 @@ collision_mask = 6
 position = Vector2(1068, 905)
 shape = SubResource("RectangleShape2D_kxjjj")
 
+[node name="Ceiling" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=512133223]
+position = Vector2(1083, 401)
+shape = SubResource("RectangleShape2D_kxjjj")
+
 [node name="Left" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=1580586177]
 position = Vector2(13.999833, 397.43753)
 rotation = 1.5708
@@ -45,6 +50,9 @@ shape = SubResource("RectangleShape2D_tk4et")
 position = Vector2(1938, 459)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_tk4et")
+
+[node name="Lizard" parent="backgrounds/LevelBoundaries" unique_id=1897873409 instance=ExtResource("3_xhy0y")]
+position = Vector2(460, 465)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1250210372]
 

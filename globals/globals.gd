@@ -1,6 +1,6 @@
 extends Node
 
-const GRAVITY = 4000
+const GRAVITY = 6000
 const SAVE_FILE = "user://savegame.txt"
 # signal to GameManager to tell it to update the UI
 signal stat_change

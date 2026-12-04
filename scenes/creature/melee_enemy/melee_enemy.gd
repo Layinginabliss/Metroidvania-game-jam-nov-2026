@@ -1,4 +1,4 @@
-extends Creature
+extends Possessable
 
 const GRAVITY := 4000
 const JUMP_VELOCITY := -1300
@@ -9,25 +9,12 @@ const HOLD_UNPOSSESS_SECONDS = 3
 @export var charging = false
 @export var punching = false
 
-@onready var sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
-
-@onready var areas: Node2D = get_node("Areas")
-@onready var possess_btn = get_node("PossessBtn")
-
-var is_possessed := false
-
-var _player_in_notice_area: CharacterBody2D
-var ability_target: CharacterBody2D
-
 
 func _ready() -> void:
+	sprite = get_node("AnimatedSprite2D")
+	areas = get_node("Areas")
+	possess_btn = get_node("PossessBtn")
 	get_tree().get_first_node_in_group('player').dodged.connect(_on_player_dodged)
-
-
-func _input(event: InputEvent) -> void:
-	if is_possessed:
-		if event.is_action_pressed("unpossess"):
-			die_after_possession()
 
 
 func _physics_process(delta: float) -> void:
@@ -58,8 +45,8 @@ func ai_y_movement(delta):
 
 func ai_x_movement():
 	# chasing
-	if _player_in_notice_area != null and not punching and not  _player_in_notice_area.dodging:
-		var distance_diff = _player_in_notice_area.global_position.x - global_position.x
+	if player_in_notice_area != null and not punching and not player_in_notice_area.dodging:
+		var distance_diff = player_in_notice_area.global_position.x - global_position.x
 		direction = signf(distance_diff)
 		charging = true
 
@@ -71,17 +58,6 @@ func ai_x_movement():
 	else:
 		velocity.x = 0.0
 		charging = false
-		
-
-# Handle possession
-func become_possessed():
-	is_possessed = true
-	_add_player_controller()
-	for area in areas.get_children():
-		area.monitorable = false
-		area.monitoring = false
-	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
-	possess_btn.hide()
 
 
 func ability_1():
@@ -96,29 +72,12 @@ func punch():
 	possess_btn.hide()
 
 
-func _on_player_dodged(target: CharacterBody2D):
-	if target == self:
-		ability_target = null
-		possess_btn.show()
-
-
-# Become un-possesssed
-func die_after_possession():
-	get_node('PlayerController').finish_movement_then_queue_free()
-	var player = get_tree().get_first_node_in_group('player')
-	player.unpossess_creature()
-	sprite.modulate = Color.WHITE # TODO Remove once we do proper art
-	is_possessed = false
-	# TODO Implement death
-	queue_free()
-
-
 func _on_notice_area_entered(player_hurtbox: Area2D) -> void:
-	_player_in_notice_area = player_hurtbox.get_parent().get_parent()
+	player_in_notice_area = player_hurtbox.get_parent().get_parent()
 
 
 func _on_notice_area_exited(_player_hurtbox: Area2D) -> void:
-	_player_in_notice_area = null
+	player_in_notice_area = null
 
 
 func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
