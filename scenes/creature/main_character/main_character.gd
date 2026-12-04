@@ -13,8 +13,9 @@ extends Creature
 @onready var areas = get_node("Areas")
 @onready var sprite = get_node("AnimatedSprite2D")
 @onready var possession_area := get_node("Areas/PossessionArea")
-@onready var hurtbox := get_node("Areas/Hurtbox")
+@onready var hurtbox: Area2D = get_node("Areas/Hurtbox")
 @onready var dodge_btn = get_node("DodgeButton")
+@onready var dodge_timer = get_node("Timers/DodgeTimer")
 
 const EASE_OUT_CURVE = 0.6
 const SLIDE_SPEED := 900
@@ -56,7 +57,8 @@ func _physics_process(delta: float) -> void:
 			
 			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
 				stop_ability_2()
-				
+			
+
 # Possession logic
 func possess_creature():
 	possessing = true
@@ -107,17 +109,20 @@ func gain_health():
 		heal = false
 
 
-
 # Triggered by player controller
 func ability_1(target: CharacterBody2D):
 	if not dodging:
 		dodged.emit(target)
-		dodging = true
-		Engine.time_scale = 0.5
+		dodging = true # guard when being attacked by multiple enemies
+		overriding_movement = true
+		dodge_timer.start()
+		hurtbox.set_collision_layer_value(2, false)
 
 
 func stop_ability_1():
 	dodging = false
+	overriding_movement = false
+	hurtbox.set_collision_layer_value(2, true)
 	
 	
 func ability_2(_target: CharacterBody2D):
@@ -158,3 +163,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func _on_hurtbox_area_exited(area: Area2D) -> void:
 	disable_ability_1_against(area.get_parent().get_parent())
+
+
+func _on_dodge_timer_timeout() -> void:
+	stop_ability_1()
