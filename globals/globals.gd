@@ -1,5 +1,6 @@
 extends Node
 
+const GRAVITY = 4000
 # signal to GameManager to tell it to update the UI
 signal stat_change
 

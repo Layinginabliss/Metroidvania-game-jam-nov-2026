@@ -1,11 +1,14 @@
-extends Controller
+extends Node
+
+const JUMP_VELOCITY := -1300
+const MAX_FALL_SPEED := 2000.0 
+
 
 @onready var creature: Creature = get_parent()
 
 var _losing_movement := false
 var _is_jumping := false
 var _ability_1_enabled := false
-
 
 func _ready():
 	creature.died.connect(finish_movement_then_queue_free)
@@ -14,27 +17,25 @@ func _ready():
 
 func _physics_process(delta):
 	creature.direction = Input.get_axis("left", "right")
-		
-	_handle_y_movement(delta)
 	
-	if _losing_movement:
-		if creature.velocity.y == 0.0:
-			queue_free()
-	else:
-		_handle_ability_1()
-		_handle_ability_2()
-		
-		if not creature.overriding_movement:
+	if not creature.overriding_movement:
+		if _losing_movement:
+			if creature.velocity.y == 0.0:
+				queue_free()
+		else:
+			_handle_ability_1()
+			_handle_ability_2()
+			_handle_y_movement(delta)
 			_handle_x_movement()
 			_handle_jump()
-
+	
 	creature.move_and_slide()
 
 
 func _handle_y_movement(delta):
 	# apply gravity
 	if not creature.is_on_floor():
-		creature.velocity.y += GRAVITY * delta
+		creature.velocity.y += Globals.GRAVITY * delta
 	else:
 		if _is_jumping:
 			_is_jumping = false
