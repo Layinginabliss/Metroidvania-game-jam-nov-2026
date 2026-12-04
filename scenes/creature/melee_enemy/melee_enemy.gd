@@ -17,7 +17,7 @@ const HOLD_UNPOSSESS_SECONDS = 3
 var is_possessed := false
 
 var _player_in_notice_area: CharacterBody2D
-var _ability_target: CharacterBody2D
+var ability_target: CharacterBody2D
 
 
 func _ready() -> void:
@@ -31,8 +31,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	print(_ability_target)
-	# Handle facing direction - TODO get animation to handle
 	if direction < 0:
 		sprite.flip_h = true
 		areas.scale.x = -1
@@ -86,22 +84,21 @@ func become_possessed():
 	possess_btn.hide()
 
 
-func ability_1(target: CharacterBody2D):
-	_ability_target = target
+func ability_1():
 	punching = true
 
 
 # Triggered by animation player
 func punch():
-	if _ability_target != null:
-		_ability_target.take_damage()
-		_ability_target.stop_ability_1()
+	if ability_target != null:
+		ability_target.take_damage()
+		ability_target.stop_ability_1()
 	possess_btn.hide()
 
 
 func _on_player_dodged(target: CharacterBody2D):
 	if target == self:
-		_ability_target = null
+		ability_target = null
 		possess_btn.show()
 
 
@@ -125,10 +122,11 @@ func _on_notice_area_exited(_player_hurtbox: Area2D) -> void:
 
 
 func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
-	ability_1(creature_hurtbox.get_parent().get_parent())
+	ability_target = creature_hurtbox.get_parent().get_parent()
+	ability_1()
 
 
 func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
-	_ability_target = null
+	ability_target = null
 	possess_btn.hide()
 	punching = false

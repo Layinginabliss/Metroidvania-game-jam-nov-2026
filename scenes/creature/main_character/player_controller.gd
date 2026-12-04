@@ -56,14 +56,12 @@ func _handle_jump():
 
 func _handle_ability_1():
 	if Input.is_action_just_pressed("ability_1"):
-		if not creature.ability_1_enabled_against.values().all(func(v): return v == false):
-			for target in creature.ability_1_enabled_against:
-				creature.ability_1(target)
+		creature.ability_1()
 
 
 func _handle_ability_2(): #LT
 	if Input.is_action_just_pressed("ability_2"):
-		creature.ability_2(null)
+		creature.ability_2()
 
 
 func finish_movement_then_queue_free() -> void:

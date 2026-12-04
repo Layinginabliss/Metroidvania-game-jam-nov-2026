@@ -13,10 +13,10 @@ var ability_1_enabled_against = {}
 var overriding_movement := false
 
 
-func ability_1(target: CharacterBody2D): #B
+func ability_1(): #B
 	pass
 	
-func ability_2(target: CharacterBody2D): #LT
+func ability_2(): #LT
 	pass
 
 

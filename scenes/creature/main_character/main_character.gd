@@ -50,13 +50,17 @@ func _physics_process(delta: float) -> void:
 		else:
 			running = true
 	else:
+		running = false
+		
 		if sliding:
-			running = false
 			sliding_delta += delta
 			velocity.x = (1 - ease(sliding_delta, EASE_OUT_CURVE)) * SLIDE_SPEED  * sliding_direction
 			
 			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
 				stop_ability_2()
+		
+		elif dodging:
+			velocity = Vector2.ZERO
 			
 
 # Possession logic
@@ -110,13 +114,15 @@ func gain_health():
 
 
 # Triggered by player controller
-func ability_1(target: CharacterBody2D):
-	if not dodging:
-		dodged.emit(target)
-		dodging = true # guard when being attacked by multiple enemies
-		overriding_movement = true
-		dodge_timer.start()
-		hurtbox.set_collision_layer_value(2, false)
+func ability_1():
+	if not ability_1_enabled_against.values().all(func(v): return v == false):
+		for target in ability_1_enabled_against:
+			if not dodging:
+				dodged.emit(target)
+				dodging = true # guard when being attacked by multiple enemies
+				overriding_movement = true
+				dodge_timer.start()
+				hurtbox.set_collision_layer_value(2, false)
 
 
 func stop_ability_1():
@@ -125,7 +131,7 @@ func stop_ability_1():
 	hurtbox.set_collision_layer_value(2, true)
 	
 	
-func ability_2(_target: CharacterBody2D):
+func ability_2():
 	if not sliding:
 		sliding = true
 		overriding_movement = true
