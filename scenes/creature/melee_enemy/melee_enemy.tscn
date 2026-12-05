@@ -3,16 +3,13 @@
 [ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/melee_enemy/melee_enemy.gd" id="1_eykvj"]
 [ext_resource type="Shape2D" uid="uid://b3owjwgj7u4mj" path="res://resources/body_area_shape.tres" id="2_07phd"]
 [ext_resource type="Texture2D" uid="uid://0gv2q8ebvmrt" path="res://assets/graphics/16x32 Punch-Sheet.png" id="2_eclyv"]
+[ext_resource type="PackedScene" uid="uid://biabpr8dabq73" path="res://scenes/creature/possessable.tscn" id="3_07phd"]
 [ext_resource type="Texture2D" uid="uid://gtifegb81j81" path="res://assets/graphics/16x32 Run-Sheet.png" id="4_eclyv"]
 [ext_resource type="Texture2D" uid="uid://fjwkx6itlscj" path="res://assets/graphics/16x32 Hit-Sheet.png" id="5_7dbv1"]
 [ext_resource type="Texture2D" uid="uid://c5xho2mqxpb5c" path="res://assets/graphics/16x32 Idle-Sheet.png" id="5_s5bpb"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="11_7dbv1"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="17_tups7"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="18_77x4c"]
-[ext_resource type="Texture2D" uid="uid://ddqi41ev6er1c" path="res://assets/graphics/hud/277-2772222_xbox-y-button-png-transparent-png-xbox-controller.png" id="20_s5bpb"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dbv1"]
-animation = &"charge"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m23vi"]
 animation = &"idle"
@@ -20,16 +17,19 @@ animation = &"idle"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_akks2"]
 animation = &"punch"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dbv1"]
+animation = &"run"
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ebn8g"]
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7dbv1"]
 advance_mode = 2
-advance_expression = "charging == false"
+advance_expression = "running == false"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_akks2"]
 advance_mode = 2
-advance_expression = "charging == true"
+advance_expression = "running == true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_64qw4"]
 advance_mode = 2
@@ -41,13 +41,13 @@ advance_expression = "punching == false"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_b51xt"]
 states/Start/position = Vector2(197, 100)
-states/charge/node = SubResource("AnimationNodeAnimation_7dbv1")
-states/charge/position = Vector2(641, 91)
 states/idle/node = SubResource("AnimationNodeAnimation_m23vi")
 states/idle/position = Vector2(413, 26)
 states/punch/node = SubResource("AnimationNodeAnimation_akks2")
 states/punch/position = Vector2(420, 168)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "charge", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "charge", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "punch", SubResource("AnimationNodeStateMachineTransition_64qw4"), "punch", "idle", SubResource("AnimationNodeStateMachineTransition_2bn7n")]
+states/run/node = SubResource("AnimationNodeAnimation_7dbv1")
+states/run/position = Vector2(642, 91)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "punch", SubResource("AnimationNodeStateMachineTransition_64qw4"), "punch", "idle", SubResource("AnimationNodeStateMachineTransition_2bn7n")]
 graph_offset = Vector2(-34, -18)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dbv1"]
@@ -268,55 +268,6 @@ tracks/1/keys = {
 "values": [0]
 }
 
-[sub_resource type="Animation" id="Animation_v06od"]
-resource_name = "charge"
-length = 0.6
-loop_mode = 1
-step = 0.0043
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"run"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6]
-}
-tracks/2/type = "audio"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sounds/FootstepSound")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("11_7dbv1")
-}, {
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("11_7dbv1")
-}],
-"times": PackedFloat32Array(0, 0.3004292)
-}
-tracks/2/use_blend = false
-
 [sub_resource type="Animation" id="Animation_akks2"]
 resource_name = "hurt"
 tracks/0/type = "value"
@@ -431,13 +382,62 @@ tracks/3/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_v06od"]
+resource_name = "run"
+length = 0.6
+loop_mode = 1
+step = 0.0043
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sounds/FootstepSound")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("11_7dbv1")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("11_7dbv1")
+}],
+"times": PackedFloat32Array(0, 0.3004292)
+}
+tracks/2/use_blend = false
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vc0v1"]
 _data = {
 &"RESET": SubResource("Animation_7dbv1"),
-&"charge": SubResource("Animation_v06od"),
 &"hurt": SubResource("Animation_akks2"),
 &"idle": SubResource("Animation_vgqpy"),
-&"punch": SubResource("Animation_63d1k")
+&"punch": SubResource("Animation_63d1k"),
+&"run": SubResource("Animation_v06od")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s5bpb"]
@@ -446,22 +446,19 @@ size = Vector2(27.083332, 17.5)
 [sub_resource type="CircleShape2D" id="CircleShape2D_ulaup"]
 radius = 75.445435
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj66j"]
-bg_color = Color(0, 0, 0, 0.929412)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfs6c"]
-bg_color = Color(0.576471, 0.0509804, 0.0627451, 0.996078)
-
-[node name="MeleeEnemy" type="CharacterBody2D" unique_id=1897873409 groups=["MeleeEnemies"]]
+[node name="MeleeEnemy" type="CharacterBody2D" unique_id=705360402 groups=["MeleeEnemies"]]
 z_index = 3
 scale = Vector2(2.4, 2.4)
 collision_layer = 4
 script = ExtResource("1_eykvj")
+metadata/_custom_type_script = "uid://cwfd85gdiequx"
 metadata/_edit_horizontal_guides_ = [-34.0]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1393336839]
 shape = ExtResource("2_07phd")
 debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
+
+[node name="Possessable" parent="." unique_id=112442324 instance=ExtResource("3_07phd")]
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=722571229]
 tree_root = SubResource("AnimationNodeStateMachine_b51xt")
@@ -515,28 +512,6 @@ volume_db = 1.0
 [node name="AttackSound" type="AudioStreamPlayer" parent="Sounds" unique_id=141846948]
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1042004070]
-
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1371471529]
-visible = false
-offset_left = -22.083332
-offset_top = -32.5
-offset_right = 20.916668
-offset_bottom = -28.5
-theme_override_styles/background = SubResource("StyleBoxFlat_dj66j")
-theme_override_styles/fill = SubResource("StyleBoxFlat_wfs6c")
-max_value = 5.0
-step = 1.0
-value = 5.0
-show_percentage = false
-
-[node name="HeadMarker" type="Marker2D" parent="." unique_id=1396221701]
-position = Vector2(0, -32)
-
-[node name="PossessBtn" type="Sprite2D" parent="." unique_id=1651173576]
-visible = false
-position = Vector2(18.75, -23.75)
-scale = Vector2(0.013808135, 0.013425937)
-texture = ExtResource("20_s5bpb")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1412272385]
 

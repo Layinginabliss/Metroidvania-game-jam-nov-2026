@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://biabpr8dabq73"]
+
+[ext_resource type="Script" uid="uid://cwfd85gdiequx" path="res://scenes/creature/possessable.gd" id="1_w8xvj"]
+[ext_resource type="Texture2D" uid="uid://ddqi41ev6er1c" path="res://assets/graphics/hud/277-2772222_xbox-y-button-png-transparent-png-xbox-controller.png" id="2_jtoht"]
+
+[node name="Possessable" type="Node2D" unique_id=112442324]
+script = ExtResource("1_w8xvj")
+
+[node name="PossessBtn" type="Sprite2D" parent="." unique_id=1937163191]
+visible = false
+position = Vector2(213, -228)
+scale = Vector2(0.059229646, 0.058935195)
+texture = ExtResource("2_jtoht")

@@ -4,20 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dpi7e7rarhi0s" path="res://scenes/creature/lizard/lizard.tscn" id="3_xhy0y"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
-[ext_resource type="PackedScene" uid="uid://3p4myamtprbw" path="res://scenes/save_area.tscn" id="6_xhy0y"]
+[ext_resource type="PackedScene" uid="uid://lyc2uvyqagwi" path="res://scenes/creature/wolf/wolf.tscn" id="7_xhy0y"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/main_character/main_character.tscn" id="10_omyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxjjj"]
-size = Vector2(2168, 20)
+size = Vector2(4042, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tk4et"]
 size = Vector2(1005.12506, 35.999756)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhy0y"]
 size = Vector2(757.0001, 68.99841)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0kn2"]
-size = Vector2(71, 159.5)
 
 [node name="Level" type="Node2D" unique_id=1203933158]
 process_mode = 1
@@ -33,23 +30,23 @@ scale = Vector2(6.5, 6.5)
 collision_mask = 6
 
 [node name="Floor" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=1675328113]
-position = Vector2(1075, 1068)
+position = Vector2(2012, 1068)
 shape = SubResource("RectangleShape2D_kxjjj")
 
 [node name="ColorRect" type="ColorRect" parent="backgrounds/LevelBoundaries/Floor" unique_id=927113973]
-offset_left = -1085.0
+offset_left = -2020.0
 offset_top = -9.0
-offset_right = 1100.0
+offset_right = 2060.0
 offset_bottom = 40.0
 
 [node name="Ceiling" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=512133223]
-position = Vector2(1083, 401)
+position = Vector2(2008, 381)
 shape = SubResource("RectangleShape2D_kxjjj")
 
 [node name="ColorRect2" type="ColorRect" parent="backgrounds/LevelBoundaries/Ceiling" unique_id=761032733]
-offset_left = -1107.0
+offset_left = -2002.0
 offset_top = -40.0
-offset_right = 1078.0
+offset_right = 2023.0
 offset_bottom = 9.0
 
 [node name="Left" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=1580586177]
@@ -64,7 +61,7 @@ offset_right = 1952.0
 offset_bottom = 33.000847
 
 [node name="Right" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=948122011]
-position = Vector2(2151, 673)
+position = Vector2(4041, 557)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_tk4et")
 
@@ -80,7 +77,7 @@ offset_bottom = 22.00122
 position = Vector2(1490, 470)
 
 [node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
-position = Vector2(1994.0001, 950)
+position = Vector2(3955, 935.00006)
 scale = Vector2(6.5, 6.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=965697959]
@@ -92,7 +89,7 @@ position_smoothing_enabled = true
 script = ExtResource("5_sw8xa")
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=2109366882]
-position = Vector2(1232, 631)
+position = Vector2(2645, 620)
 rotation = 1.5708
 
 [node name="ColorRect" type="ColorRect" parent="Wall" unique_id=1772767136]
@@ -106,12 +103,8 @@ color = Color(0.49678767, 0.30788392, 0, 1)
 position = Vector2(-77.28131, 0)
 shape = SubResource("RectangleShape2D_xhy0y")
 
-[node name="SaveArea" parent="." unique_id=2040564907 instance=ExtResource("6_xhy0y")]
-position = Vector2(897, 946)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SaveArea" unique_id=447768207]
-position = Vector2(483, 31)
-shape = SubResource("RectangleShape2D_y0kn2")
-
 [node name="Lizard" parent="." unique_id=1897873409 instance=ExtResource("3_xhy0y")]
-position = Vector2(409, 463.00003)
+position = Vector2(3083, 463)
+
+[node name="Wolf" parent="." unique_id=1011908603 instance=ExtResource("7_xhy0y")]
+position = Vector2(1129, 937)

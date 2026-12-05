@@ -1,16 +1,14 @@
-class_name Possessable extends Creature
+extends Node2D
 
-@onready var sprite: AnimatedSprite2D
-@onready var areas: Node2D
-@onready var possess_btn
+@onready var parent = get_parent()
+
+var possess_btn
 
 var is_possessed := false
-
-var player_in_notice_area: CharacterBody2D
-var ability_target: CharacterBody2D
-
+	
 
 func _ready() -> void:
+	possess_btn = get_node("PossessBtn")
 	get_tree().get_first_node_in_group('player').dodged.connect(_on_player_dodged)
 
 
@@ -22,8 +20,13 @@ func _input(event: InputEvent) -> void:
 
 func _on_player_dodged(target: CharacterBody2D):
 	if target == self:
-		ability_target = null
+		parent.ability_target = null
 		possess_btn.show()
+
+
+func set_possessed():
+	is_possessed = true
+	possess_btn.hide()
 
 
 # Become un-possesssed
@@ -31,7 +34,11 @@ func die_after_possession():
 	get_node('PlayerController').finish_movement_then_queue_free()
 	var player = get_tree().get_first_node_in_group('player')
 	player.unpossess_creature()
-	sprite.modulate = Color.WHITE # TODO Remove once we do proper art
+	parent.sprite.modulate = Color.WHITE # TODO Remove once we do proper art
 	is_possessed = false
 	# TODO Implement death
-	queue_free()
+	parent.queue_free()
+
+
+func _on_ability_range_area_exited(area: Area2D) -> void:
+	possess_btn.hide()

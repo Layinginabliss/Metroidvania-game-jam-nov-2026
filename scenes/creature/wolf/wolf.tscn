@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://lyc2uvyqagwi"]
+
+[ext_resource type="Texture2D" uid="uid://caimryywwpb1s" path="res://assets/graphics/enemies/Doll_jam_wolf_test_384x384.png" id="1_hjtjk"]
+[ext_resource type="Script" uid="uid://2ermaepfvcyp" path="res://scenes/creature/wolf/wolf.gd" id="1_io61s"]
+[ext_resource type="PackedScene" uid="uid://biabpr8dabq73" path="res://scenes/creature/possessable.tscn" id="2_dpf1d"]
+[ext_resource type="Texture2D" uid="uid://qjouvigrt34t" path="res://assets/graphics/enemies/Doll_jam_wolf_sprite_sheet_running_256x512.png" id="2_io61s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_io61s"]
+size = Vector2(271, 316)
+
+[sub_resource type="Animation" id="Animation_dpf1d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+
+[sub_resource type="Animation" id="Animation_io61s"]
+resource_name = "idle"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_wvf5w"]
+resource_name = "run"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wu5bv"]
+_data = {
+&"RESET": SubResource("Animation_dpf1d"),
+&"idle": SubResource("Animation_io61s"),
+&"run": SubResource("Animation_wvf5w")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io61s"]
+atlas = ExtResource("1_hjtjk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8imsr"]
+atlas = ExtResource("1_hjtjk")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpf1d"]
+atlas = ExtResource("2_io61s")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvf5w"]
+atlas = ExtResource("2_io61s")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu5bv"]
+atlas = ExtResource("2_io61s")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrd8r"]
+atlas = ExtResource("2_io61s")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vnfm"]
+atlas = ExtResource("2_io61s")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gj0d"]
+atlas = ExtResource("2_io61s")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wus5k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io61s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8imsr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpf1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvf5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu5bv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrd8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vnfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gj0d")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_io61s"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dpf1d"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wvf5w"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wu5bv"]
+advance_mode = 2
+advance_expression = "running == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qrd8r"]
+advance_mode = 2
+advance_expression = "running == false"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dpf1d"]
+states/idle/node = SubResource("AnimationNodeAnimation_io61s")
+states/idle/position = Vector2(552, 52)
+states/run/node = SubResource("AnimationNodeAnimation_dpf1d")
+states/run/position = Vector2(734, 55)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvf5w"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_wu5bv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_qrd8r")]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpf1d"]
+size = Vector2(192, 231)
+
+[node name="Wolf" type="CharacterBody2D" unique_id=1011908603]
+collision_layer = 4
+script = ExtResource("1_io61s")
+metadata/_custom_type_script = "uid://cwfd85gdiequx"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071275517]
+position = Vector2(-15.5, -46)
+shape = SubResource("RectangleShape2D_io61s")
+
+[node name="Possessable" parent="." unique_id=2041207386 instance=ExtResource("2_dpf1d")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1304975543]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_wu5bv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1613872765]
+sprite_frames = SubResource("SpriteFrames_wus5k")
+animation = &"run"
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=771816801]
+root_node = NodePath("../AnimatedSprite2D")
+tree_root = SubResource("AnimationNodeStateMachine_dpf1d")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Timers" type="Node" parent="." unique_id=1515829668]
+
+[node name="MovementTimer" type="Timer" parent="Timers" unique_id=1661742290]
+autostart = true
+
+[node name="Areas" type="Node2D" parent="." unique_id=1136549220]
+
+[node name="AbilityRange" type="Area2D" parent="Areas" unique_id=74243714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=1515962987]
+position = Vector2(124, -2.5)
+shape = SubResource("RectangleShape2D_dpf1d")
+
+[connection signal="timeout" from="Timers/MovementTimer" to="." method="_on_movement_timer_timeout"]
+[connection signal="area_entered" from="Areas/AbilityRange" to="." method="_on_ability_range_area_entered"]
+[connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]
+[connection signal="area_exited" from="Areas/AbilityRange" to="Possessable" method="_on_ability_range_area_exited"]
