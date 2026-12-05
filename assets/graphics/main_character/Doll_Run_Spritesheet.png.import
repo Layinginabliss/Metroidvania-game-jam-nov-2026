@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5xho2mqxpb5c"
-path="res://.godot/imported/16x32 Idle-Sheet.png-058afa6b5bf0fe368098792707562faf.ctex"
+uid="uid://bflcpgisjdmnq"
+path="res://.godot/imported/Doll_Run_Spritesheet.png-04384bdb04829c1d66040809b97f0291.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/16x32 Idle-Sheet.png"
-dest_files=["res://.godot/imported/16x32 Idle-Sheet.png-058afa6b5bf0fe368098792707562faf.ctex"]
+source_file="res://assets/graphics/main_character/Doll_Run_Spritesheet.png"
+dest_files=["res://.godot/imported/Doll_Run_Spritesheet.png-04384bdb04829c1d66040809b97f0291.ctex"]
 
 [params]
 
