@@ -20,17 +20,6 @@ func _input(event: InputEvent) -> void:
 			die_after_possession()
 
 
-# Handle possession
-func become_possessed():
-	is_possessed = true
-	_add_player_controller()
-	for area in areas.get_children():
-		area.monitorable = false
-		area.monitoring = false
-	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
-	possess_btn.hide()
-
-
 func _on_player_dodged(target: CharacterBody2D):
 	if target == self:
 		ability_target = null

@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://dpi7e7rarhi0s" path="res://scenes/creature/lizard/lizard.tscn" id="3_xhy0y"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
 [ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
-[ext_resource type="Texture2D" uid="uid://d08exfanpxcge" path="res://assets/graphics/Doll_idle_frame1.png" id="6_13845"]
 [ext_resource type="PackedScene" uid="uid://3p4myamtprbw" path="res://scenes/save_area.tscn" id="6_xhy0y"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/main_character/main_character.tscn" id="10_omyku"]
 
@@ -25,7 +24,7 @@ process_mode = 1
 script = ExtResource("1_72afm")
 
 [node name="Player" parent="." unique_id=813496094 groups=["player"] instance=ExtResource("10_omyku")]
-position = Vector2(309, 772)
+position = Vector2(215, 942)
 scale = Vector2(6.5, 6.5)
 
 [node name="backgrounds" type="Node2D" parent="." unique_id=594089972]
@@ -34,25 +33,46 @@ scale = Vector2(6.5, 6.5)
 collision_mask = 6
 
 [node name="Floor" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=1675328113]
-position = Vector2(1068, 905)
+position = Vector2(1075, 1068)
 shape = SubResource("RectangleShape2D_kxjjj")
+
+[node name="ColorRect" type="ColorRect" parent="backgrounds/LevelBoundaries/Floor" unique_id=927113973]
+offset_left = -1085.0
+offset_top = -9.0
+offset_right = 1100.0
+offset_bottom = 40.0
 
 [node name="Ceiling" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=512133223]
 position = Vector2(1083, 401)
 shape = SubResource("RectangleShape2D_kxjjj")
 
+[node name="ColorRect2" type="ColorRect" parent="backgrounds/LevelBoundaries/Ceiling" unique_id=761032733]
+offset_left = -1107.0
+offset_top = -40.0
+offset_right = 1078.0
+offset_bottom = 9.0
+
 [node name="Left" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=1580586177]
-position = Vector2(13.999833, 397.43753)
+position = Vector2(12, 586)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_tk4et")
+
+[node name="ColorRect3" type="ColorRect" parent="backgrounds/LevelBoundaries/Left" unique_id=569415733]
+offset_left = -233.00003
+offset_top = -15.999153
+offset_right = 1952.0
+offset_bottom = 33.000847
 
 [node name="Right" type="CollisionShape2D" parent="backgrounds/LevelBoundaries" unique_id=948122011]
-position = Vector2(1938, 459)
+position = Vector2(2151, 673)
 rotation = 1.5708
 shape = SubResource("RectangleShape2D_tk4et")
 
-[node name="Lizard" parent="backgrounds/LevelBoundaries" unique_id=1897873409 instance=ExtResource("3_xhy0y")]
-position = Vector2(460, 465)
+[node name="ColorRect4" type="ColorRect" parent="backgrounds/LevelBoundaries/Right" unique_id=1965271804]
+offset_left = -317.0001
+offset_top = -26.99878
+offset_right = 1867.9999
+offset_bottom = 22.00122
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1250210372]
 
@@ -60,22 +80,19 @@ position = Vector2(460, 465)
 position = Vector2(1490, 470)
 
 [node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
-position = Vector2(1813, 787.00006)
+position = Vector2(1994.0001, 950)
 scale = Vector2(6.5, 6.5)
 
-[node name="DollIdleFrame1" type="Sprite2D" parent="." unique_id=1385820896]
-position = Vector2(547, 784)
-texture = ExtResource("6_13845")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=965697959]
-zoom = Vector2(0.495, 0.495)
-limit_bottom = 1080
+position = Vector2(223, 933)
+zoom = Vector2(1.105, 1.105)
+limit_bottom = 1300
 limit_smoothed = true
 position_smoothing_enabled = true
 script = ExtResource("5_sw8xa")
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=2109366882]
-position = Vector2(774.49915, 453.78125)
+position = Vector2(1232, 631)
 rotation = 1.5708
 
 [node name="ColorRect" type="ColorRect" parent="Wall" unique_id=1772767136]
@@ -90,8 +107,11 @@ position = Vector2(-77.28131, 0)
 shape = SubResource("RectangleShape2D_xhy0y")
 
 [node name="SaveArea" parent="." unique_id=2040564907 instance=ExtResource("6_xhy0y")]
-position = Vector2(617, 776)
+position = Vector2(897, 946)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SaveArea" unique_id=447768207]
-position = Vector2(538, 43)
+position = Vector2(483, 31)
 shape = SubResource("RectangleShape2D_y0kn2")
+
+[node name="Lizard" parent="." unique_id=1897873409 instance=ExtResource("3_xhy0y")]
+position = Vector2(409, 463.00003)

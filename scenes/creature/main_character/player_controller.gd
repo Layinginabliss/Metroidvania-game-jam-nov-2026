@@ -14,7 +14,6 @@ func _ready():
 	creature.died.connect(finish_movement_then_queue_free)
 
 
-
 func _physics_process(delta):
 	creature.direction = Input.get_axis("left", "right")
 	

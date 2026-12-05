@@ -32,7 +32,6 @@ advance_mode = 2
 advance_expression = "attacking == true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ejjtt"]
-switch_mode = 2
 advance_mode = 2
 advance_expression = "attacking == false"
 
@@ -92,7 +91,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ees5s")
 }],
-"loop": true,
+"loop": false,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -143,7 +142,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_770dx"]
 resource_name = "attack"
-length = 0.3
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -163,10 +162,10 @@ tracks/1/path = NodePath("AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.26666668, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [0, 1]
+"values": [0, 1, 0]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -251,10 +250,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sbgbl"]
-size = Vector2(25.625002, 116.14583)
+size = Vector2(38.333336, 266.14584)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_770dx"]
-size = Vector2(82.916664, 29.166664)
+size = Vector2(245, 53.333332)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj66j"]
 bg_color = Color(0, 0, 0, 0.929412)
@@ -282,14 +281,12 @@ anim_player = NodePath("../AnimationPlayer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=851650508]
 texture_filter = 1
-position = Vector2(-5.9604645e-08, 40)
+position = Vector2(-9.166666, 101.666664)
 rotation = 3.1415927
-scale = Vector2(0.3285716, 0.43018022)
 sprite_frames = SubResource("SpriteFrames_cbeah")
 animation = &"idle"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694041983]
-active = false
 libraries/ = SubResource("AnimationLibrary_vc0v1")
 
 [node name="Areas" type="Node2D" parent="." unique_id=1988589983]
@@ -299,12 +296,12 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=2093903645]
-position = Vector2(24.270832, 43.177086)
+position = Vector2(82.08333, 109.166664)
 shape = SubResource("RectangleShape2D_sbgbl")
 debug_color = Color(0.94509804, 0, 0.5921569, 0.10980392)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=544964216]
-position = Vector2(1.4583321, -1.6666665)
+position = Vector2(-9.166666, -1.666667)
 shape = SubResource("RectangleShape2D_770dx")
 debug_color = Color(0.94509804, 0, 0.5921569, 0.10980392)
 
@@ -332,13 +329,8 @@ volume_db = 1.0
 
 [node name="Timers" type="Node" parent="." unique_id=1936062718]
 
-[node name="FreezeTimer" type="Timer" parent="Timers" unique_id=884023553]
-wait_time = 0.8
-one_shot = true
-
-[node name="DeathCleanup" type="Timer" parent="Timers" unique_id=618430510]
-wait_time = 0.8
-one_shot = true
+[node name="MovementTimer" type="Timer" parent="Timers" unique_id=1591850679]
+autostart = true
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1371471529]
 visible = false
@@ -366,5 +358,4 @@ texture = ExtResource("10_iubnm")
 
 [connection signal="area_entered" from="Areas/AbilityRange" to="." method="_on_ability_range_area_entered"]
 [connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]
-[connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
-[connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]
+[connection signal="timeout" from="Timers/MovementTimer" to="." method="_on_movement_timer_timeout"]

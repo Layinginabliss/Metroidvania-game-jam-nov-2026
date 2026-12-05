@@ -4,10 +4,13 @@ const GRAVITY := 4000
 const JUMP_VELOCITY := -1300
 const MAX_FALL_SPEED := 2000.0
 const HOLD_UNPOSSESS_SECONDS = 3
+const RUN_SPEED := 200
 
 # Advance expression variables for animation tree
 @export var charging = false
 @export var attacking = false
+
+@onready var movement_timer: Timer = get_node("Timers/MovementTimer")
 
 
 func _ready() -> void:
@@ -15,12 +18,7 @@ func _ready() -> void:
 	areas = get_node("Areas")
 	possess_btn = get_node("PossessBtn")
 	get_tree().get_first_node_in_group('player').dodged.connect(_on_player_dodged)
-
-
-func _input(event: InputEvent) -> void:
-	if is_possessed:
-		if event.is_action_pressed("unpossess"):
-			die_after_possession()
+	movement_timer.wait_time = [2, 3, 4].pick_random()
 
 
 func _physics_process(delta: float) -> void:
@@ -32,6 +30,9 @@ func _physics_process(delta: float) -> void:
 		areas.scale.x = 1
 		
 
+	if ability_target != null and ability_target.dodged:
+		velocity = Vector2i.ZERO
+		
 	if not is_possessed:
 		ai_y_movement(delta)
 		ai_x_movement()
@@ -50,20 +51,30 @@ func ai_y_movement(delta):
 		
 
 func ai_x_movement():
-	# chasing
-	if player_in_notice_area != null and not player_in_notice_area.dodging:
-		var distance_diff = player_in_notice_area.global_position.x - global_position.x
-		direction = signf(distance_diff)
-		charging = true
-
-		if abs(distance_diff) < 10: #Handles when player is in front/behind enemy
-			velocity.x = 0
-			charging = false
-		else:
-			velocity.x = direction * RUN_SPEED
+	if charging:
+		velocity.x = direction * RUN_SPEED
 	else:
 		velocity.x = 0.0
-		charging = false
+	
+# Handle possession
+func become_possessed():
+	is_possessed = true
+	_add_player_controller()
+	for area in areas.get_children():
+		area.monitorable = false
+		area.monitoring = false
+	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
+	possess_btn.hide()
+
+	
+func _on_movement_timer_timeout() -> void:
+	if not is_possessed:
+		if not attacking:
+			charging = false
+			await get_tree().create_timer([2, 3, 4].pick_random()).timeout
+			direction = [1, -1].pick_random()
+			movement_timer.wait_time = [2, 3, 4].pick_random()
+			charging = true
 
 
 func ability_1():
@@ -83,6 +94,7 @@ func stop_ability_1():
 
 func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 	ability_target = creature_hurtbox.get_parent().get_parent()
+	charging = false
 	ability_1()
 
 

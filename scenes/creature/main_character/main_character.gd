@@ -19,6 +19,7 @@ extends Creature
 const EASE_OUT_CURVE = 0.6
 const SLIDE_SPEED := 900
 const SLIDE_STOP_VELOCITY := 400
+const RUN_SPEED := 450
 
 var dodged_target: CharacterBody2D
 var sliding_delta := 0.0

@@ -4,6 +4,7 @@ const GRAVITY := 4000
 const JUMP_VELOCITY := -1300
 const MAX_FALL_SPEED := 2000.0
 const HOLD_UNPOSSESS_SECONDS = 3
+const RUN_SPEED := 450
 
 # Advance expression variables for animation tree
 @export var charging = false
@@ -58,6 +59,17 @@ func ai_x_movement():
 	else:
 		velocity.x = 0.0
 		charging = false
+		
+		
+# Handle possession
+func become_possessed():
+	is_possessed = true
+	_add_player_controller()
+	for area in areas.get_children():
+		area.monitorable = false
+		area.monitoring = false
+	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
+	possess_btn.hide()
 
 
 func ability_1():

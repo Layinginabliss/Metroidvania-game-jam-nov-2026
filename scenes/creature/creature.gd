@@ -3,7 +3,6 @@ extends CharacterBody2D
 class_name Creature
 
 var PLAYER_CONTROLLER: PackedScene = preload("res://scenes/creature/main_character/player_controller.tscn")
-const RUN_SPEED := 450
 
 signal died
 

@@ -516,16 +516,6 @@ volume_db = 1.0
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1042004070]
 
-[node name="Timers" type="Node" parent="." unique_id=1936062718]
-
-[node name="FreezeTimer" type="Timer" parent="Timers" unique_id=884023553]
-wait_time = 0.8
-one_shot = true
-
-[node name="DeathCleanup" type="Timer" parent="Timers" unique_id=618430510]
-wait_time = 0.8
-one_shot = true
-
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1371471529]
 visible = false
 offset_left = -22.083332
@@ -554,5 +544,3 @@ texture = ExtResource("20_s5bpb")
 [connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]
 [connection signal="area_entered" from="Areas/NoticeArea" to="." method="_on_notice_area_entered"]
 [connection signal="area_exited" from="Areas/NoticeArea" to="." method="_on_notice_area_exited"]
-[connection signal="timeout" from="Timers/FreezeTimer" to="." method="_on_freeze_timer_timeout"]
-[connection signal="timeout" from="Timers/DeathCleanup" to="." method="_on_death_cleanup_timeout"]
