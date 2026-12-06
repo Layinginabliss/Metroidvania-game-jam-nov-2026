@@ -17,7 +17,7 @@ func _ready():
 func _physics_process(delta):
 	creature.direction = Input.get_axis("left", "right")
 	
-	if not creature.overriding_movement:
+	if not creature.ability_in_progress:
 		if _losing_movement:
 			if creature.velocity.y == 0.0:
 				queue_free()
@@ -35,9 +35,6 @@ func _handle_y_movement(delta):
 	# apply gravity
 	if not creature.is_on_floor():
 		creature.velocity.y += Globals.GRAVITY * delta
-	else:
-		if _is_jumping:
-			_is_jumping = false
 			
 	# clamp fall speed
 	if creature.velocity.y > MAX_FALL_SPEED:
@@ -51,7 +48,6 @@ func _handle_x_movement():
 func _handle_jump():
 	if Input.is_action_just_pressed("jump") and creature.is_on_floor():
 		creature.velocity.y = JUMP_VELOCITY
-		_is_jumping = true
 
 
 func _handle_ability_1():

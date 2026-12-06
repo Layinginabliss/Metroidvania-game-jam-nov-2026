@@ -1,11 +1,12 @@
 extends Creature
 
 
-const GRAVITY := 4000
+const WEIGHT = 1.5
 const JUMP_VELOCITY := -1300
 const MAX_FALL_SPEED := 2000.0
 const HOLD_UNPOSSESS_SECONDS = 3
 const RUN_SPEED := 500
+const ATTACK_VELOCITY = 1000
 const IDLE_TIME = 4
 
 # Advance expression variables for animation tree
@@ -16,8 +17,10 @@ const IDLE_TIME = 4
 @onready var possessable: Node2D = get_node("Possessable")
 @onready var areas = get_node("Areas")
 @onready var sprite = get_node("AnimatedSprite2D")
+@onready var ability_range = get_node("Areas/AbilityRange")
 
 var ability_target: CharacterBody2D
+
 
 func _ready() -> void:
 	movement_timer.wait_time = [2, 3, 4].pick_random()
@@ -32,20 +35,20 @@ func _physics_process(delta: float) -> void:
 		areas.scale.x = 1
 		
 
-	if ability_target != null and ability_target.dodged:
-		velocity = Vector2i.ZERO
-		
 	if not possessable.is_possessed:
 		ai_y_movement(delta)
-		ai_x_movement()
 		
-		move_and_slide()
+		if not ability_in_progress:
+			ai_x_movement()
+
+
+	move_and_slide()
 
 
 func ai_y_movement(delta):
 	# apply gravity
 	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+		velocity.y += Globals.GRAVITY * WEIGHT * delta
 
 	# clamp fall speed
 	if velocity.y > MAX_FALL_SPEED:
@@ -83,23 +86,38 @@ func _on_movement_timer_timeout() -> void:
 
 
 func ability_1():
-	attacking = true
-	
+	pounce()
+
 
 func pounce():
-	pass
-	
-	
-func stop_ability_1():
+	velocity.y = JUMP_VELOCITY
+	velocity.x = ATTACK_VELOCITY * direction
+	activate_ability_range()
+
+
+func land():
+	velocity = Vector2i.ZERO
 	attacking = false
+	ability_in_progress = false
+	deactivate_ability_range()
+
+
+func activate_ability_range():
+	ability_range.monitoring = true
+	ability_range.monitorable = true
+
+
+func deactivate_ability_range():
+	ability_range.monitoring = false
+	ability_range.monitorable = false
 
 
 func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 	ability_target = creature_hurtbox.get_parent().get_parent()
-	running = false
-	ability_1()
+	ability_target.take_damage()
+	possessable.possess_btn.hide()
 
 
-func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
-	ability_target = null
-	stop_ability_1()
+func _on_notice_area_area_entered(area: Area2D) -> void:
+	attacking = true
+	ability_in_progress = true

@@ -32,7 +32,76 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
+"values": [&"idle"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wu5bv"]
+resource_name = "attack"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.2666667, 1.3316556, 1.3983223),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 0, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
 "values": [&"run"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.2666667, 1.3333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, -0.08726646259971647, 0.08726646259971647, 0.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.33333334, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"pounce"
+}, {
+"args": [],
+"method": &"land"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_io61s"]
@@ -96,6 +165,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wu5bv"]
 _data = {
 &"RESET": SubResource("Animation_dpf1d"),
+&"attack": SubResource("Animation_wu5bv"),
 &"idle": SubResource("Animation_io61s"),
 &"run": SubResource("Animation_wvf5w")
 }
@@ -169,6 +239,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wvf5w"]
+animation = &"attack"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_io61s"]
 animation = &"idle"
 
@@ -186,15 +259,39 @@ advance_expression = "running == true"
 advance_mode = 2
 advance_expression = "running == false"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0vnfm"]
+advance_mode = 2
+advance_expression = "attacking == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8gj0d"]
+advance_mode = 2
+advance_expression = "attacking == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8imsr"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "attacking == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wcgiu"]
+switch_mode = 2
+advance_mode = 2
+advance_expression = "attacking == false"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dpf1d"]
+states/attack/node = SubResource("AnimationNodeAnimation_wvf5w")
+states/attack/position = Vector2(640, 167)
 states/idle/node = SubResource("AnimationNodeAnimation_io61s")
 states/idle/position = Vector2(552, 52)
 states/run/node = SubResource("AnimationNodeAnimation_dpf1d")
 states/run/position = Vector2(734, 55)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvf5w"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_wu5bv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_qrd8r")]
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvf5w"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_wu5bv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_qrd8r"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_0vnfm"), "run", "attack", SubResource("AnimationNodeStateMachineTransition_8gj0d"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_8imsr"), "attack", "run", SubResource("AnimationNodeStateMachineTransition_wcgiu")]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpf1d"]
 size = Vector2(192, 231)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpf1d"]
+radius = 156.06615
+height = 798.89764
 
 [node name="Wolf" type="CharacterBody2D" unique_id=1011908603]
 collision_layer = 4
@@ -213,7 +310,7 @@ libraries/ = SubResource("AnimationLibrary_wu5bv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1613872765]
 sprite_frames = SubResource("SpriteFrames_wus5k")
-animation = &"run"
+animation = &"idle"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=771816801]
 root_node = NodePath("../AnimatedSprite2D")
@@ -229,12 +326,24 @@ autostart = true
 [node name="Areas" type="Node2D" parent="." unique_id=1136549220]
 
 [node name="AbilityRange" type="Area2D" parent="Areas" unique_id=74243714]
+collision_layer = 128
+collision_mask = 2
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=1515962987]
 position = Vector2(124, -2.5)
 shape = SubResource("RectangleShape2D_dpf1d")
 
+[node name="NoticeArea" type="Area2D" parent="Areas" unique_id=1753517215]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=1566501168]
+position = Vector2(428.7489, -35.76818)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dpf1d")
+
 [connection signal="timeout" from="Timers/MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="area_entered" from="Areas/AbilityRange" to="." method="_on_ability_range_area_entered"]
-[connection signal="area_exited" from="Areas/AbilityRange" to="." method="_on_ability_range_area_exited"]
-[connection signal="area_exited" from="Areas/AbilityRange" to="Possessable" method="_on_ability_range_area_exited"]
+[connection signal="area_entered" from="Areas/NoticeArea" to="." method="_on_notice_area_area_entered"]

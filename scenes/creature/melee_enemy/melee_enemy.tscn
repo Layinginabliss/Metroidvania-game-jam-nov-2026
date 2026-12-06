@@ -2,11 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bosd46vudncrd" path="res://scenes/creature/melee_enemy/melee_enemy.gd" id="1_eykvj"]
 [ext_resource type="Shape2D" uid="uid://b3owjwgj7u4mj" path="res://resources/body_area_shape.tres" id="2_07phd"]
-[ext_resource type="Texture2D" uid="uid://0gv2q8ebvmrt" path="res://assets/graphics/16x32 Punch-Sheet.png" id="2_eclyv"]
 [ext_resource type="PackedScene" uid="uid://biabpr8dabq73" path="res://scenes/creature/possessable.tscn" id="3_07phd"]
-[ext_resource type="Texture2D" uid="uid://gtifegb81j81" path="res://assets/graphics/16x32 Run-Sheet.png" id="4_eclyv"]
-[ext_resource type="Texture2D" uid="uid://fjwkx6itlscj" path="res://assets/graphics/16x32 Hit-Sheet.png" id="5_7dbv1"]
-[ext_resource type="Texture2D" uid="uid://c5xho2mqxpb5c" path="res://assets/graphics/16x32 Idle-Sheet.png" id="5_s5bpb"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="11_7dbv1"]
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="17_tups7"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="18_77x4c"]
@@ -51,99 +47,75 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-34, -18)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dbv1"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(0, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7pucp"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(48, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ah8i8"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(96, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ercsd"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(144, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2btjb"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(192, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dscl"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(240, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwy70"]
-atlas = ExtResource("2_eclyv")
 region = Rect2(288, 48, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulaup"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(0, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5bpb"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(48, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m23vi"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(96, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ebn8g"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(144, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b51xt"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(192, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mk2le"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(240, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2keu"]
-atlas = ExtResource("5_7dbv1")
 region = Rect2(288, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0cumv"]
-atlas = ExtResource("5_s5bpb")
 region = Rect2(0, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kpif0"]
-atlas = ExtResource("5_s5bpb")
 region = Rect2(48, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r5jnj"]
-atlas = ExtResource("5_s5bpb")
 region = Rect2(96, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k1mm3"]
-atlas = ExtResource("5_s5bpb")
 region = Rect2(144, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akks2"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(0, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_64qw4"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(48, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2bn7n"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(96, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m36pi"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(144, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_upqyv"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(192, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5qk87"]
-atlas = ExtResource("4_eclyv")
 region = Rect2(240, 96, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cbeah"]
@@ -461,6 +433,7 @@ debug_color = Color(0.6648279, 0.333461, 0.969958, 0.41960785)
 [node name="Possessable" parent="." unique_id=112442324 instance=ExtResource("3_07phd")]
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=722571229]
+active = false
 tree_root = SubResource("AnimationNodeStateMachine_b51xt")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
@@ -478,7 +451,7 @@ libraries/ = SubResource("AnimationLibrary_vc0v1")
 [node name="Areas" type="Node2D" parent="." unique_id=1988589983]
 
 [node name="AbilityRange" type="Area2D" parent="Areas" unique_id=1835387943]
-collision_layer = 4
+collision_layer = 128
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=1247347981]
@@ -487,6 +460,7 @@ shape = SubResource("RectangleShape2D_s5bpb")
 debug_color = Color(0.9785121, 0, 0.3993647, 0.41960785)
 
 [node name="NoticeArea" type="Area2D" parent="Areas" unique_id=2085257291]
+collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=1967202793]

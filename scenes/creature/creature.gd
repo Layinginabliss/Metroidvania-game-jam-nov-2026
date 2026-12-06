@@ -9,7 +9,7 @@ signal died
 
 var direction: float
 var ability_1_enabled_against = {}
-var overriding_movement := false
+var ability_in_progress := false
 
 
 func ability_1(): #B

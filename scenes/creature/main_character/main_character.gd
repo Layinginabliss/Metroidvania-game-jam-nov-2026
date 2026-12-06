@@ -4,7 +4,6 @@ extends Creature
 @export var dodging := false
 @export var running := false
 @export var hurt := false
-@export var die := false
 @export var possessing := false
 @export var heal := false
 @export var sliding := false
@@ -39,34 +38,33 @@ func _input(event: InputEvent) -> void:
 		if dodging and dodged_target != null:
 			possess_creature()
 			dodging = false
-			die = true
 
 
 func _physics_process(delta: float) -> void:
-	if not overriding_movement: #player controller controls movement, unless an ability overrides it
+	if ability_in_progress: #player controller controls movement, unless an ability overrides it
+		if sliding:
+			if not is_on_floor():
+				velocity.y += Globals.GRAVITY * delta
+				sliding_delta += delta
+				velocity.x = (1 - ease(sliding_delta, EASE_OUT_CURVE)) * SLIDE_SPEED  * sliding_direction
+				
+			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
+				stop_ability_2()
+			
+		elif dodging:
+			velocity = Vector2.ZERO
+			running = true
+	else:
 		if direction < 0:
 			sprite.flip_h = true
 		elif direction > 0:
 			sprite.flip_h = false
-			
-			
+		
 		if velocity == Vector2.ZERO:
 			running = false
 		else:
 			running = true
-	else:
-		if sliding:
-			if not is_on_floor():
-				velocity.y += Globals.GRAVITY * delta
-			sliding_delta += delta
-			velocity.x = (1 - ease(sliding_delta, EASE_OUT_CURVE)) * SLIDE_SPEED  * sliding_direction
-			
-			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
-				stop_ability_2()
-		
-		elif dodging:
-			velocity = Vector2.ZERO
-			
+
 
 # Possession logic
 func possess_creature():
@@ -97,6 +95,7 @@ func take_damage():
 	Globals.player_health -= 1
 	await get_tree().create_timer(0.1).timeout #wait for animation tree to finish. There's probably a better way though
 	hurt = false
+	stop_dodging()
 
 	
 # health component
@@ -113,9 +112,9 @@ func ability_1():
 	dodge()
 
 
-func stop_ability_1():
+func stop_dodging():
 	dodging = false
-	overriding_movement = false
+	ability_in_progress = false
 	dodged_target = null
 	hurtbox.set_collision_layer_value(2, true)
 	
@@ -128,7 +127,7 @@ func dodge():
 					dodged.emit(target)
 					dodged_target = target
 					dodging = true
-					overriding_movement = true
+					ability_in_progress = true
 					dodge_timer.start()
 					hurtbox.set_collision_layer_value(2, false)
 
@@ -140,7 +139,7 @@ func ability_2():
 func stop_ability_2():
 	sliding = false
 	velocity = Vector2.ZERO
-	overriding_movement = false
+	ability_in_progress = false
 	sliding_delta = 0.0
 	
 
@@ -148,7 +147,7 @@ func slide():
 	if not sliding:
 		sliding = true
 		velocity = Vector2.ZERO
-		overriding_movement = true
+		ability_in_progress = true
 		sliding_direction = direction
 	
 
@@ -180,4 +179,4 @@ func _on_hurtbox_area_exited(area: Area2D) -> void:
 
 
 func _on_dodge_timer_timeout() -> void:
-	stop_ability_1()
+	stop_dodging()

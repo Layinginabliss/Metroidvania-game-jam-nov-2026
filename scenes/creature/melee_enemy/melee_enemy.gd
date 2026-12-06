@@ -81,7 +81,6 @@ func ability_1():
 func punch():
 	if ability_target != null:
 		ability_target.take_damage()
-		ability_target.stop_ability_1()
 	possessable.possess_btn.hide()
 
 
