@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			if attacking:
 				if not is_on_floor(): # pouncing
-					velocity.x =  lerp(velocity.x, 0.0, delta)
+					velocity.x = lerp(velocity.x, 0.0, delta)
 					pouncing = true
 				
 				if is_on_floor() and pouncing:

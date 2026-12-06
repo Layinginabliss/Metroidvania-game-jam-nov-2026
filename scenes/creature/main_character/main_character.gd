@@ -19,15 +19,20 @@ extends Creature
 const SLIDE_SPEED := 900
 const SLIDE_STOP_VELOCITY := 400
 const RUN_SPEED := 450
+const JUMP_VELOCITY := -1300
+const MAX_FALL_SPEED := 2000.0 
 
 var dodged_target: CharacterBody2D
-var sliding_direction: int
+var losing_movement := false
+var dodge_enabled_against = {}
 
 signal has_possession_of(target_creature)
 signal dodged(creature: CharacterBody2D)
 
 
 func _ready() -> void:
+	died.connect(finish_movement_then_queue_free)
+	
 	if Globals.player_pos:
 		global_position = Globals.player_pos
 
@@ -37,23 +42,33 @@ func _input(event: InputEvent) -> void:
 		if dodging and dodged_target != null:
 			possess_creature()
 			dodging = false
+			dodged_target = null
+	
+	elif event.is_action_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+		
+	elif event.is_action_pressed("ability_1"):
+		ability_1()
+
+	elif Input.is_action_just_pressed("ability_2"):
+		ability_2()
 
 
 func _physics_process(delta: float) -> void:
 	if ability_in_progress: #player controller controls movement, unless an ability overrides it
 		if sliding:
-			if not is_on_floor():
-				velocity.y += Globals.GRAVITY * delta
-			
-			velocity.x = (1 - ease(delta, Globals.EASE_OUT_CURVE)) * velocity.x  * sliding_direction
-				
-			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
-				stop_ability_2()
+			_handle_slide_movement(delta)
 			
 		elif dodging:
-			velocity = Vector2.ZERO
-			running = true
+			_handle_dodge_movement(delta)
 	else:
+		if losing_movement:
+			if velocity.y == 0.0:
+				queue_free()
+		else:
+			_handle_y_movement(delta)
+			_handle_x_movement()
+		
 		if direction < 0:
 			sprite.flip_h = true
 		elif direction > 0:
@@ -63,6 +78,37 @@ func _physics_process(delta: float) -> void:
 			running = false
 		else:
 			running = true
+	
+	move_and_slide()
+
+
+func _handle_slide_movement(delta):
+	if not is_on_floor():
+		velocity.y += Globals.GRAVITY * delta
+	
+	velocity.x = lerp(velocity.x, 0.0, delta)
+		
+	if abs(velocity.x) < SLIDE_STOP_VELOCITY:
+		stop_sliding()
+
+
+func _handle_dodge_movement(_delta):
+	velocity = Vector2.ZERO
+	running = false
+	
+
+func _handle_y_movement(delta):
+	# apply gravity
+	if not is_on_floor():
+		velocity.y += Globals.GRAVITY * delta
+			
+	# clamp fall speed
+	if velocity.y > MAX_FALL_SPEED:
+		velocity.y = MAX_FALL_SPEED
+
+
+func _handle_x_movement():
+	velocity.x = direction * RUN_SPEED
 
 
 # Possession logic
@@ -106,9 +152,12 @@ func gain_health():
 		heal = false
 
 
-# Triggered by player controller
 func ability_1():
 	dodge()
+	
+
+func ability_2():
+	slide()
 
 
 func stop_dodging():
@@ -116,13 +165,19 @@ func stop_dodging():
 	ability_in_progress = false
 	dodged_target = null
 	hurtbox.set_collision_layer_value(2, true)
+
+
+func stop_sliding():
+	sliding = false
+	velocity = Vector2.ZERO
+	ability_in_progress = false
 	
 	
 func dodge():
-	if not ability_1_enabled_against.values().all(func(v): return v == false):
-		for target in ability_1_enabled_against:
+	if not dodge_enabled_against.values().all(func(v): return v == false):
+		for target in dodge_enabled_against:
 			if not dodging:
-				if ability_1_enabled_against[target] == true:
+				if dodge_enabled_against[target] == true:
 					dodged.emit(target)
 					dodged_target = target
 					dodging = true
@@ -130,37 +185,26 @@ func dodge():
 					dodge_timer.start()
 					hurtbox.set_collision_layer_value(2, false)
 
-	
-func ability_2():
-	slide()
-		
-		
-func stop_ability_2():
-	sliding = false
-	velocity = Vector2.ZERO
-	ability_in_progress = false
-	
 
 func slide():
 	if not sliding:
 		sliding = true
-		velocity = Vector2.ZERO
+		velocity.x = SLIDE_SPEED * direction
 		ability_in_progress = true
-		sliding_direction = direction
 	
 
-func enable_ability_1_against(enemy: CharacterBody2D):
-	ability_1_enabled_against[enemy] = true
+func enable_dodge_against(enemy: CharacterBody2D):
+	dodge_enabled_against[enemy] = true
 	dodge_btn.show()
 
 	
-func disable_ability_1_against(enemy: CharacterBody2D):
+func disable_dodge_against(enemy: CharacterBody2D):
 	dodging = false
 	
-	ability_1_enabled_against[enemy] = false
+	dodge_enabled_against[enemy] = false
 
 	var nobody_enabled = true
-	for creature_enabled in ability_1_enabled_against.values():
+	for creature_enabled in dodge_enabled_against.values():
 		if creature_enabled == true:
 			nobody_enabled = false
 
@@ -169,12 +213,16 @@ func disable_ability_1_against(enemy: CharacterBody2D):
 
 	
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	enable_ability_1_against(area.get_parent().get_parent())
+	enable_dodge_against(area.get_parent().get_parent())
 
 
 func _on_hurtbox_area_exited(area: Area2D) -> void:
-	disable_ability_1_against(area.get_parent().get_parent())
+	disable_dodge_against(area.get_parent().get_parent())
 
 
 func _on_dodge_timer_timeout() -> void:
 	stop_dodging()
+	
+
+func finish_movement_then_queue_free() -> void:
+	losing_movement = true

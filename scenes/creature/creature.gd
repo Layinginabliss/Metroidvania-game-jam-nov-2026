@@ -8,7 +8,6 @@ signal died
 
 
 var direction: float
-var ability_1_enabled_against = {}
 var ability_in_progress := false
 
 
