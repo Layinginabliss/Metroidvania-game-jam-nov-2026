@@ -36,43 +36,45 @@ func _ready() -> void:
 
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("possess"):
-		if dodging and dodged_target != null:
-			possess_creature()
-			dodging = false
-			dodged_target = null
-	
-	elif event.is_action_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if not possessing:
+		if event.is_action_pressed("possess"):
+			if dodging and dodged_target != null:
+				possess_creature()
+				dodging = false
+				dodged_target = null
 		
-	elif event.is_action_pressed("ability_1"):
-		ability_1()
+		elif event.is_action_pressed("jump") and is_on_floor() and not sliding:
+			velocity.y = JUMP_VELOCITY
+			
+		elif event.is_action_pressed("ability_1"):
+			ability_1()
 
-	elif Input.is_action_just_pressed("ability_2"):
-		ability_2()
+		elif event.is_action_pressed("ability_2"):
+			ability_2()
 
 
 func _physics_process(delta: float) -> void:
-	if dodging:
-		_handle_dodge_movement(delta)
-	else:
-		apply_gravity(delta)
-		
-		if sliding:
-			_handle_slide_movement(delta)
-		
-		elif losing_movement:
-			if velocity.y == 0.0:
-				queue_free()
+	if not possessing:
+		if dodging:
+			_handle_dodge_movement(delta)
 		else:
-			_handle_x_movement()
-	
-	if direction < 0:
-		sprite.flip_h = true
-	elif direction > 0:
-		sprite.flip_h = false
-	
-	move_and_slide()
+			apply_gravity(delta)
+			
+			if sliding:
+				_handle_slide_movement(delta)
+			
+			elif losing_movement:
+				if velocity.y == 0.0:
+					queue_free()
+			else:
+				_handle_x_movement()
+		
+		if direction < 0:
+			sprite.flip_h = true
+		elif direction > 0:
+			sprite.flip_h = false
+		
+		move_and_slide()
 
 
 func _handle_slide_movement(delta):
@@ -100,10 +102,7 @@ func apply_gravity(delta):
 
 func _handle_x_movement():
 	velocity.x = direction * RUN_SPEED
-	if direction == 0:
-		running = false
-	else:
-		running = true
+	running = direction != 0
 
 
 # Possession logic

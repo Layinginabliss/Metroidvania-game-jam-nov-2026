@@ -36,22 +36,26 @@ func _physics_process(delta: float) -> void:
 	
 	apply_gravity(delta)
 	
-	if not possessable.is_possessed:
-		if running:
-			velocity.x = direction * RUN_SPEED
+	if possessable.is_possessed:
+		running = direction != 0
+	
+	if running:
+		velocity.x = direction * RUN_SPEED
 
-		elif attacking:
-			if not is_on_floor(): # pouncing
-				velocity.x = lerp(velocity.x, 0.0, delta)
-				pouncing = true
+	elif attacking:
+		if not is_on_floor(): # pouncing
+			velocity.x = lerp(velocity.x, 0.0, delta)
+			pouncing = true
+		
+		if is_on_floor() and pouncing:
+			pouncing = false
+			attacking = false
 			
-			if is_on_floor() and pouncing:
-				pouncing = false
-				attacking = false
+			if not possessable.is_possessed:
 				movement_timer.start()
-		else:
-			velocity = Vector2i.ZERO
-				
+	else:
+		velocity = Vector2i.ZERO
+	
 	move_and_slide()
 
 
@@ -67,6 +71,8 @@ func apply_gravity(delta):
 # Handle possession
 func become_possessed():
 	possessable.set_possessed()
+	running = false
+	attacking = false
 	_add_player_controller()
 	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
 

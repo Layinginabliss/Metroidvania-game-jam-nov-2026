@@ -31,10 +31,9 @@ func set_possessed():
 
 # Become un-possesssed
 func die_after_possession():
-	get_node('PlayerController').finish_movement_then_queue_free()
+	parent.get_node('PlayerController').queue_free()
 	var player = get_tree().get_first_node_in_group('player')
 	player.unpossess_creature()
-	parent.sprite.modulate = Color.WHITE # TODO Remove once we do proper art
 	is_possessed = false
 	# TODO Implement death
 	parent.queue_free()
