@@ -15,13 +15,12 @@ extends Creature
 @onready var dodge_btn = get_node("DodgeButton")
 @onready var dodge_timer = get_node("Timers/DodgeTimer")
 
-const EASE_OUT_CURVE = 0.6
+
 const SLIDE_SPEED := 900
 const SLIDE_STOP_VELOCITY := 400
 const RUN_SPEED := 450
 
 var dodged_target: CharacterBody2D
-var sliding_delta := 0.0
 var sliding_direction: int
 
 signal has_possession_of(target_creature)
@@ -45,8 +44,8 @@ func _physics_process(delta: float) -> void:
 		if sliding:
 			if not is_on_floor():
 				velocity.y += Globals.GRAVITY * delta
-				sliding_delta += delta
-				velocity.x = (1 - ease(sliding_delta, EASE_OUT_CURVE)) * SLIDE_SPEED  * sliding_direction
+			
+			velocity.x = (1 - ease(delta, Globals.EASE_OUT_CURVE)) * velocity.x  * sliding_direction
 				
 			if abs(velocity.x) < SLIDE_STOP_VELOCITY:
 				stop_ability_2()
@@ -140,7 +139,6 @@ func stop_ability_2():
 	sliding = false
 	velocity = Vector2.ZERO
 	ability_in_progress = false
-	sliding_delta = 0.0
 	
 
 func slide():

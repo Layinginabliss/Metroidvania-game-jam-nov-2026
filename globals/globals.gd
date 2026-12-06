@@ -1,6 +1,7 @@
 extends Node
 
 const GRAVITY = 4000
+const EASE_OUT_CURVE = 0.6
 const SAVE_FILE = "user://savegame.txt"
 # signal to GameManager to tell it to update the UI
 signal stat_change

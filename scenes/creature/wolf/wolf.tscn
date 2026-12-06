@@ -49,7 +49,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_wu5bv"]
 resource_name = "attack"
-length = 1.5
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -57,10 +57,10 @@ tracks/0/path = NodePath(".:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 1.2666667, 1.3316556, 1.3983223),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [4, 0, 2, 3, 4]
+"values": [4, 0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -81,10 +81,10 @@ tracks/2/path = NodePath("..:rotation")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 1.2666667, 1.3333334),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0.0, -0.08726646259971647, 0.08726646259971647, 0.0]
+"values": [0.0, -0.08726646259971647]
 }
 tracks/3/type = "method"
 tracks/3/imported = false
@@ -93,14 +93,11 @@ tracks/3/path = NodePath("..")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.33333334, 1.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.33333334),
+"transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"pounce"
-}, {
-"args": [],
-"method": &"land"
 }]
 }
 
@@ -131,6 +128,57 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_qrd8r"]
+resource_name = "land"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0016776323, 0.0666666, 0.13333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0016776323, 0.068344355),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.0, 0.08726646259971647, 0.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_wvf5w"]
@@ -167,6 +215,7 @@ _data = {
 &"RESET": SubResource("Animation_dpf1d"),
 &"attack": SubResource("Animation_wu5bv"),
 &"idle": SubResource("Animation_io61s"),
+&"land": SubResource("Animation_qrd8r"),
 &"run": SubResource("Animation_wvf5w")
 }
 
@@ -245,6 +294,9 @@ animation = &"attack"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_io61s"]
 animation = &"idle"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wu5bv"]
+animation = &"land"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dpf1d"]
 animation = &"run"
 
@@ -259,10 +311,6 @@ advance_expression = "running == true"
 advance_mode = 2
 advance_expression = "running == false"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0vnfm"]
-advance_mode = 2
-advance_expression = "attacking == true"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8gj0d"]
 advance_mode = 2
 advance_expression = "attacking == true"
@@ -272,19 +320,29 @@ switch_mode = 2
 advance_mode = 2
 advance_expression = "attacking == false"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0vnfm"]
+advance_mode = 2
+advance_expression = "attacking == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dpf1d"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wcgiu"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "attacking == false"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dpf1d"]
 states/attack/node = SubResource("AnimationNodeAnimation_wvf5w")
-states/attack/position = Vector2(640, 167)
+states/attack/position = Vector2(491, 190)
 states/idle/node = SubResource("AnimationNodeAnimation_io61s")
 states/idle/position = Vector2(552, 52)
+states/land/node = SubResource("AnimationNodeAnimation_wu5bv")
+states/land/position = Vector2(765, 190)
 states/run/node = SubResource("AnimationNodeAnimation_dpf1d")
 states/run/position = Vector2(734, 55)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvf5w"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_wu5bv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_qrd8r"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_0vnfm"), "run", "attack", SubResource("AnimationNodeStateMachineTransition_8gj0d"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_8imsr"), "attack", "run", SubResource("AnimationNodeStateMachineTransition_wcgiu")]
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wvf5w"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_wu5bv"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_qrd8r"), "run", "attack", SubResource("AnimationNodeStateMachineTransition_8gj0d"), "attack", "land", SubResource("AnimationNodeStateMachineTransition_8imsr"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_0vnfm"), "land", "run", SubResource("AnimationNodeStateMachineTransition_dpf1d"), "land", "idle", SubResource("AnimationNodeStateMachineTransition_wcgiu")]
+graph_offset = Vector2(46, -50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpf1d"]
 size = Vector2(192, 231)
