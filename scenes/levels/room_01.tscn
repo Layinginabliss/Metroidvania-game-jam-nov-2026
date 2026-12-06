@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dhfx1fsj0h78a" path="res://scenes/levels/room_01.gd" id="1_72afm"]
 [ext_resource type="PackedScene" uid="uid://dpi7e7rarhi0s" path="res://scenes/creature/lizard/lizard.tscn" id="3_xhy0y"]
 [ext_resource type="Script" uid="uid://t4rdxlupi0l0" path="res://scenes/levels/camera_2d.gd" id="5_sw8xa"]
-[ext_resource type="PackedScene" uid="uid://dleg5l4a313wr" path="res://scenes/creature/melee_enemy/melee_enemy.tscn" id="5_vwr6b"]
 [ext_resource type="PackedScene" uid="uid://lyc2uvyqagwi" path="res://scenes/creature/wolf/wolf.tscn" id="7_xhy0y"]
 [ext_resource type="PackedScene" uid="uid://6osl0lh4fg7k" path="res://scenes/creature/main_character/main_character.tscn" id="10_omyku"]
 
@@ -75,10 +74,6 @@ offset_bottom = 22.00122
 
 [node name="CabinDoor" type="Marker2D" parent="SpawnPoints" unique_id=681890856]
 position = Vector2(1490, 470)
-
-[node name="MeleeEnemy" parent="." unique_id=1402580464 instance=ExtResource("5_vwr6b")]
-position = Vector2(3955, 935.00006)
-scale = Vector2(6.5, 6.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=965697959]
 position = Vector2(223, 933)

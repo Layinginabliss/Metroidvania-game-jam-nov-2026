@@ -325,58 +325,34 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Areas/Hurtbox/CollisionShape2D:rotation")
+tracks/5/path = NodePath("CollisionShape2D:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0032117472]
+"values": [Vector2(0, 1.33)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Areas/Hurtbox/CollisionShape2D:position")
+tracks/6/path = NodePath("AnimatedSprite2D:rotation")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 1.3333333)]
+"values": [0.0]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("CollisionShape2D:position")
+tracks/7/path = NodePath("AnimatedSprite2D:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 1.33)]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("AnimatedSprite2D:rotation")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("AnimatedSprite2D:position")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -636,46 +612,22 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Areas/Hurtbox/CollisionShape2D:rotation")
+tracks/4/path = NodePath("AnimatedSprite2D:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.5707963267948966]
+"values": [-1.5707963267948966]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Areas/Hurtbox/CollisionShape2D:position")
+tracks/5/path = NodePath("AnimatedSprite2D:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 10)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("AnimatedSprite2D:rotation")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-1.5707963267948966]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("AnimatedSprite2D:position")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -693,6 +645,9 @@ _data = {
 &"run": SubResource("Animation_jmeqb"),
 &"slide": SubResource("Animation_kxllk")
 }
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oqq7w"]
+radius = 24.0578
 
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
@@ -723,15 +678,12 @@ debug_color = Color(0, 0.55597633, 0.90360826, 0.41960785)
 
 [node name="Areas" type="Node2D" parent="." unique_id=2097530973]
 
-[node name="Hurtbox" type="Area2D" parent="Areas" unique_id=613689363]
+[node name="Hurtbox" type="Area2D" parent="Areas" unique_id=1251724454]
 collision_layer = 66
-collision_mask = 128
+collision_mask = 256
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=835749947]
-position = Vector2(0, 1.3333333)
-rotation = 0.0032117472
-shape = ExtResource("9_qtxjs")
-debug_color = Color(0.8648173, 0.5829074, 1, 0.41960785)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=1765206023]
+shape = SubResource("CircleShape2D_oqq7w")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=524625524]
 

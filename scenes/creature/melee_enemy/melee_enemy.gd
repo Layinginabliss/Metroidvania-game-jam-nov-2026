@@ -11,7 +11,6 @@ const RUN_SPEED := 450
 @onready var possessable: Node2D = get_node("Possessable")
 # Advance expression variables for animation tree
 @export var running = false
-@export var punching = false
 
 var player_in_notice_area
 var ability_target
@@ -48,7 +47,7 @@ func ai_y_movement(delta):
 
 func ai_x_movement():
 	# chasing
-	if player_in_notice_area != null and not punching and not player_in_notice_area.dodging:
+	if player_in_notice_area != null and not attacking and not player_in_notice_area.dodging:
 		var distance_diff = player_in_notice_area.global_position.x - global_position.x
 		direction = signf(distance_diff)
 		running = true
@@ -74,7 +73,7 @@ func become_possessed():
 
 
 func ability_1():
-	punching = true
+	attacking = true
 
 
 # Triggered by animation player
@@ -100,4 +99,4 @@ func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
 	ability_target = null
 	possessable.possess_btn.hide()
-	punching = false
+	attacking = false

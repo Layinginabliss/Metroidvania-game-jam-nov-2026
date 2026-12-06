@@ -7,11 +7,11 @@
 [ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="17_tups7"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="18_77x4c"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m23vi"]
-animation = &"idle"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_akks2"]
 animation = &"punch"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m23vi"]
+animation = &"idle"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dbv1"]
 animation = &"run"
@@ -29,22 +29,22 @@ advance_expression = "running == true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_64qw4"]
 advance_mode = 2
-advance_expression = "punching == true"
+advance_expression = "attacking == true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2bn7n"]
 advance_mode = 2
-advance_expression = "punching == false"
+advance_expression = "attacking == false"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_b51xt"]
 states/Start/position = Vector2(197, 100)
+states/attacking/node = SubResource("AnimationNodeAnimation_akks2")
+states/attacking/position = Vector2(420, 168)
 states/idle/node = SubResource("AnimationNodeAnimation_m23vi")
 states/idle/position = Vector2(413, 26)
-states/punch/node = SubResource("AnimationNodeAnimation_akks2")
-states/punch/position = Vector2(420, 168)
 states/run/node = SubResource("AnimationNodeAnimation_7dbv1")
 states/run/position = Vector2(642, 91)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "punch", SubResource("AnimationNodeStateMachineTransition_64qw4"), "punch", "idle", SubResource("AnimationNodeStateMachineTransition_2bn7n")]
-graph_offset = Vector2(-34, -18)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "attacking", SubResource("AnimationNodeStateMachineTransition_64qw4"), "attacking", "idle", SubResource("AnimationNodeStateMachineTransition_2bn7n")]
+graph_offset = Vector2(-61, 75)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dbv1"]
 region = Rect2(0, 48, 48, 48)

@@ -8,14 +8,13 @@ const RUN_SPEED := 200
 
 # Advance expression variables for animation tree
 @export var running = false
-@export var attacking = false
 
 @onready var movement_timer: Timer = get_node("Timers/MovementTimer")
 @onready var possessable: Node2D = get_node("Possessable")
 @onready var sprite = get_node("AnimatedSprite2D")
 @onready var areas = get_node("Areas")
 
-var ability_target
+var ability_target: Creature
 
 func _ready() -> void:
 	movement_timer.wait_time = [2, 3, 4].pick_random()
@@ -60,9 +59,6 @@ func ai_x_movement():
 func become_possessed():
 	possessable.set_possessed()
 	_add_player_controller()
-	for area in areas.get_children():
-		area.monitorable = false
-		area.monitoring = false
 	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
 
 	
@@ -85,7 +81,6 @@ func ability_1():
 func lick():
 	if ability_target != null:
 		ability_target.take_damage()
-		ability_target.stop_ability_1()
 	possessable.possess_btn.hide()
 	
 	
