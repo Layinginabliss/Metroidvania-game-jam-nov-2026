@@ -646,9 +646,6 @@ _data = {
 &"slide": SubResource("Animation_kxllk")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_oqq7w"]
-radius = 24.0578
-
 [node name="MainCharacter" type="CharacterBody2D" unique_id=1253793656]
 z_index = 5
 scale = Vector2(3, 3)
@@ -683,7 +680,7 @@ collision_layer = 66
 collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/Hurtbox" unique_id=1765206023]
-shape = SubResource("CircleShape2D_oqq7w")
+shape = ExtResource("9_qtxjs")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=524625524]
 

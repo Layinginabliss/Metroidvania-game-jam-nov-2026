@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://qjouvigrt34t" path="res://assets/graphics/enemies/Doll_jam_wolf_sprite_sheet_running_256x512.png" id="2_io61s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_io61s"]
-size = Vector2(271, 316)
+size = Vector2(267, 294)
 
 [sub_resource type="Animation" id="Animation_dpf1d"]
 length = 0.001
@@ -345,11 +345,11 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(46, -50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpf1d"]
-size = Vector2(192, 231)
+size = Vector2(192, 170)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpf1d"]
-radius = 156.06615
-height = 798.89764
+radius = 142.0
+height = 766.0
 
 [node name="Wolf" type="CharacterBody2D" unique_id=1011908603]
 collision_layer = 4
@@ -357,7 +357,7 @@ script = ExtResource("1_io61s")
 metadata/_custom_type_script = "uid://cwfd85gdiequx"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071275517]
-position = Vector2(-15.5, -46)
+position = Vector2(-17.5, -35)
 shape = SubResource("RectangleShape2D_io61s")
 
 [node name="Possessable" parent="." unique_id=2041207386 instance=ExtResource("2_dpf1d")]
@@ -386,19 +386,17 @@ autostart = true
 [node name="AbilityRange" type="Area2D" parent="Areas" unique_id=74243714]
 collision_layer = 256
 collision_mask = 2
-monitoring = false
-monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/AbilityRange" unique_id=1515962987]
-position = Vector2(124, -2.5)
+position = Vector2(123, -83)
 shape = SubResource("RectangleShape2D_dpf1d")
 
 [node name="NoticeArea" type="Area2D" parent="Areas" unique_id=1753517215]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=1566501168]
-position = Vector2(428.7489, -35.76818)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/NoticeArea" unique_id=393510897]
+position = Vector2(290, -27)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_dpf1d")
 
