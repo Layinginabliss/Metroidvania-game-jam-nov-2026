@@ -16,6 +16,7 @@ const RUN_SPEED := 200
 
 var ability_target: Creature
 
+
 func _ready() -> void:
 	movement_timer.wait_time = [2, 3, 4].pick_random()
 
@@ -27,19 +28,22 @@ func _physics_process(delta: float) -> void:
 	elif direction > 0:
 		sprite.flip_h = false
 		areas.scale.x = 1
-		
 
-	if ability_target != null and ability_target.dodged:
+	if possessable.is_possessed:
+		running = direction != 0
+		
+	aaply_gravity(delta)
+
+	if running:
+		velocity.x = direction * RUN_SPEED
+	
+	else:
 		velocity = Vector2i.ZERO
 		
-	if not possessable.is_possessed:
-		ai_y_movement(delta)
-		ai_x_movement()
-		
-		move_and_slide()
+	move_and_slide()
 
 
-func ai_y_movement(delta):
+func aaply_gravity(delta):
 	# apply gravity
 	if not is_on_floor():
 		velocity.y += -GRAVITY * delta
@@ -48,18 +52,14 @@ func ai_y_movement(delta):
 	if velocity.y > MAX_FALL_SPEED:
 		velocity.y = MAX_FALL_SPEED
 		
-
-func ai_x_movement():
-	if running:
-		velocity.x = direction * RUN_SPEED
-	else:
-		velocity.x = 0.0
 	
 # Handle possession
 func become_possessed():
 	possessable.set_possessed()
+	running = false
+	attacking = false
 	_add_player_controller()
-	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
+	movement_timer.stop()
 
 	
 func _on_movement_timer_timeout() -> void:
@@ -75,26 +75,22 @@ func _on_movement_timer_timeout() -> void:
 
 
 func ability_1():
-	attacking = true
+	lick()
 	
 
 func lick():
 	if ability_target != null:
 		ability_target.take_damage()
 	possessable.possess_btn.hide()
-	
-	
-func stop_ability_1():
-	attacking = false
 
 
 func _on_ability_range_area_entered(creature_hurtbox: Area2D) -> void:
 	ability_target = creature_hurtbox.get_parent().get_parent()
 	running = false
-	ability_1()
+	attacking = true
 
 
 func _on_ability_range_area_exited(_creature_hurtbox: Area2D) -> void:
 	ability_target = null
 	possessable.possess_btn.hide()
-	stop_ability_1()
+	attacking = false

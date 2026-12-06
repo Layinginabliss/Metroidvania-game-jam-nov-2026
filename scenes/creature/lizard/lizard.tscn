@@ -44,7 +44,7 @@ states/idle/position = Vector2(407, 91)
 states/run/node = SubResource("AnimationNodeAnimation_7dbv1")
 states/run/position = Vector2(641, 91)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ebn8g"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_7dbv1"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_akks2"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_uc36y"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_ejjtt")]
-graph_offset = Vector2(-34, -18)
+graph_offset = Vector2(-8, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uc36y"]
 atlas = ExtResource("3_770dx")
@@ -139,6 +139,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_770dx"]
 resource_name = "attack"
@@ -211,6 +223,21 @@ tracks/1/keys = {
 "values": [0, 1, 0, 3]
 }
 
+[sub_resource type="Animation" id="Animation_vkmta"]
+resource_name = "possessed"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.42745098, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_v06od"]
 resource_name = "run"
 length = 0.9
@@ -246,6 +273,7 @@ _data = {
 &"RESET": SubResource("Animation_7dbv1"),
 &"attack": SubResource("Animation_770dx"),
 &"idle": SubResource("Animation_vgqpy"),
+&"possessed": SubResource("Animation_vkmta"),
 &"run": SubResource("Animation_v06od")
 }
 

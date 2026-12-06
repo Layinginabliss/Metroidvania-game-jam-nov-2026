@@ -74,7 +74,6 @@ func become_possessed():
 	running = false
 	attacking = false
 	_add_player_controller()
-	sprite.modulate = Color.DEEP_PINK # TODO Remove once we do proper art
 
 
 func _on_movement_timer_timeout() -> void:
