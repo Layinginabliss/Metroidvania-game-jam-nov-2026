@@ -4,25 +4,29 @@
 [ext_resource type="Texture2D" uid="uid://bflcpgisjdmnq" path="res://assets/graphics/main_character/Doll_Run_Spritesheet.png" id="2_1oxud"]
 [ext_resource type="PackedScene" uid="uid://dccju4ilifmkc" path="res://scenes/creature/main_character/player_controller.tscn" id="2_3l3k4"]
 [ext_resource type="Texture2D" uid="uid://clw8cnmkpxpbk" path="res://assets/graphics/main_character/Doll_Idle_Spritesheet.png" id="2_oqq7w"]
+[ext_resource type="Texture2D" uid="uid://b00xk6dtvoh10" path="res://assets/graphics/main_character/Doll_Jump_Spritesheet.png" id="3_jn3q4"]
+[ext_resource type="Script" uid="uid://kycceshtgsgo" path="res://scenes/creature/animated_sprite_2d.gd" id="5_a6o66"]
 [ext_resource type="Shape2D" uid="uid://b3owjwgj7u4mj" path="res://resources/body_area_shape.tres" id="9_qtxjs"]
 [ext_resource type="Texture2D" uid="uid://br43j2lsfgx1x" path="res://assets/graphics/hud/transparent-button-xbox-xbox-b-button-ico-11563250430ffphnhh1sb.png" id="24_rq4vc"]
 [ext_resource type="AudioStream" uid="uid://bingmxx3by6h5" path="res://assets/sounds/sfx/footstep.ogg" id="27_ep0i3"]
 [ext_resource type="AudioStream" uid="uid://dcjs1wjtti2on" path="res://assets/sounds/sfx/health.mp3" id="31_lgug4"]
 [ext_resource type="AudioStream" uid="uid://b10vt8vphl7pc" path="res://assets/sounds/sfx/swing-attack.mp3" id="53_xmoj3"]
-[ext_resource type="AudioStream" uid="uid://beusdj05va45p" path="res://assets/sounds/sfx/hit19.mp3.ogg" id="64_efrae"]
 [ext_resource type="AudioStream" uid="uid://brtedo3hvtvq2" path="res://assets/sounds/sfx/Jump.wav" id="67_veupc"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujd6u"]
 animation = &"dodge"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qtxjs"]
-animation = &"heal"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iyhf2"]
-animation = &"hurt"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7brk7"]
 animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jn3q4"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tehd1"]
+animation = &"land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kxllk"]
+animation = &"mid_air"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a6o66"]
 animation = &"possessing"
@@ -68,24 +72,6 @@ advance_expression = "possessing == true"
 advance_mode = 2
 advance_expression = "possessing == false"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xqtka"]
-advance_mode = 2
-advance_expression = "heal == true"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ocpx5"]
-switch_mode = 2
-advance_mode = 2
-advance_expression = "heal == false"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a6o66"]
-advance_mode = 2
-advance_expression = "heal == true"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pnuai"]
-switch_mode = 2
-advance_mode = 2
-advance_expression = "heal == false"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ql1jw"]
 advance_mode = 2
 advance_expression = "sliding == true"
@@ -94,41 +80,50 @@ advance_expression = "sliding == true"
 advance_mode = 2
 advance_expression = "sliding == false"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i6gc5"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t45ys"]
 advance_mode = 2
-advance_expression = "hurt == true"
+advance_expression = "jumping == true"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b56va"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ptlc7"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "hurt == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_slt5d"]
+advance_mode = 2
+advance_expression = "jumping == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jn3q4"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a6o66"]
+advance_mode = 2
+advance_expression = "jumping == true"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qtxjs"]
-advance_mode = 2
-advance_expression = "hurt == true"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rq4vc"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_7brk7"]
-states/Start/position = Vector2(296, 140)
+states/Start/position = Vector2(298, 142)
 states/dodge/node = SubResource("AnimationNodeAnimation_ujd6u")
-states/dodge/position = Vector2(318, -122)
-states/heal/node = SubResource("AnimationNodeAnimation_qtxjs")
-states/heal/position = Vector2(753, -117)
-states/hurt/node = SubResource("AnimationNodeAnimation_iyhf2")
-states/hurt/position = Vector2(753, 50)
+states/dodge/position = Vector2(397, -21)
 states/idle/node = SubResource("AnimationNodeAnimation_7brk7")
 states/idle/position = Vector2(477, 50)
+states/jump/node = SubResource("AnimationNodeAnimation_jn3q4")
+states/jump/position = Vector2(627, -67)
+states/land/node = SubResource("AnimationNodeAnimation_tehd1")
+states/land/position = Vector2(621, -1)
+states/mid_air/node = SubResource("AnimationNodeAnimation_kxllk")
+states/mid_air/position = Vector2(746, -40)
 states/possessing/node = SubResource("AnimationNodeAnimation_a6o66")
 states/possessing/position = Vector2(240, 50)
 states/run/node = SubResource("AnimationNodeAnimation_jmeqb")
 states/run/position = Vector2(477, -111)
 states/slide/node = SubResource("AnimationNodeAnimation_6sb6f")
-states/slide/position = Vector2(477, -243)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ujd6u"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_iyhf2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_6sb6f"), "run", "dodge", SubResource("AnimationNodeStateMachineTransition_tehd1"), "dodge", "run", SubResource("AnimationNodeStateMachineTransition_7brk7"), "idle", "dodge", SubResource("AnimationNodeStateMachineTransition_jmeqb"), "dodge", "idle", SubResource("AnimationNodeStateMachineTransition_kxllk"), "dodge", "possessing", SubResource("AnimationNodeStateMachineTransition_8l8hj"), "possessing", "idle", SubResource("AnimationNodeStateMachineTransition_ua8u2"), "idle", "heal", SubResource("AnimationNodeStateMachineTransition_xqtka"), "heal", "idle", SubResource("AnimationNodeStateMachineTransition_ocpx5"), "run", "heal", SubResource("AnimationNodeStateMachineTransition_a6o66"), "heal", "run", SubResource("AnimationNodeStateMachineTransition_pnuai"), "run", "slide", SubResource("AnimationNodeStateMachineTransition_ql1jw"), "slide", "run", SubResource("AnimationNodeStateMachineTransition_8cig8"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_i6gc5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_b56va"), "run", "hurt", SubResource("AnimationNodeStateMachineTransition_qtxjs"), "hurt", "run", SubResource("AnimationNodeStateMachineTransition_rq4vc")]
-graph_offset = Vector2(-97, -201)
+states/slide/position = Vector2(280, -257)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_ujd6u"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_iyhf2"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_6sb6f"), "run", "dodge", SubResource("AnimationNodeStateMachineTransition_tehd1"), "dodge", "run", SubResource("AnimationNodeStateMachineTransition_7brk7"), "idle", "dodge", SubResource("AnimationNodeStateMachineTransition_jmeqb"), "dodge", "idle", SubResource("AnimationNodeStateMachineTransition_kxllk"), "dodge", "possessing", SubResource("AnimationNodeStateMachineTransition_8l8hj"), "possessing", "idle", SubResource("AnimationNodeStateMachineTransition_ua8u2"), "run", "slide", SubResource("AnimationNodeStateMachineTransition_ql1jw"), "slide", "run", SubResource("AnimationNodeStateMachineTransition_8cig8"), "run", "jump", SubResource("AnimationNodeStateMachineTransition_t45ys"), "jump", "mid_air", SubResource("AnimationNodeStateMachineTransition_ptlc7"), "mid_air", "land", SubResource("AnimationNodeStateMachineTransition_slt5d"), "land", "run", SubResource("AnimationNodeStateMachineTransition_jn3q4"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_a6o66"), "land", "idle", SubResource("AnimationNodeStateMachineTransition_qtxjs")]
+graph_offset = Vector2(63, -157)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kxllk"]
 atlas = ExtResource("2_oqq7w")
@@ -153,6 +148,30 @@ region = Rect2(2316, 0, 579, 387)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ua8u2"]
 atlas = ExtResource("2_oqq7w")
 region = Rect2(2895, 0, 579, 387)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqtka"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(0, 0, 482, 322)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocpx5"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(482, 0, 482, 322)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnuai"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(964, 0, 482, 322)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql1jw"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(1446, 0, 482, 322)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cig8"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(1928, 0, 482, 322)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t45ys"]
+atlas = ExtResource("3_jn3q4")
+region = Rect2(2410, 0, 482, 322)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oqq7w"]
 atlas = ExtResource("2_1oxud")
@@ -219,7 +238,25 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqtka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocpx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnuai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ql1jw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cig8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t45ys")
+}],
 "loop": true,
 "name": &"jump",
 "speed": 5.0
@@ -399,68 +436,6 @@ tracks/2/keys = {
 "values": [Color(1.92523e-07, 0.862648, 0.6675894, 0.74509805)]
 }
 
-[sub_resource type="Animation" id="Animation_qtxjs"]
-resource_name = "heal"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666669, 0.26666668, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1.2513996e-06, 0.6223828, 0.5384651, 1), Color(1, 1, 1, 1), Color(5.2943824e-07, 0.626121, 0.50529575, 1), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "audio"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sounds/HitSound")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("31_lgug4")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/1/use_blend = true
-
-[sub_resource type="Animation" id="Animation_tehd1"]
-resource_name = "hurt"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333, 0.43333334, 0.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "audio"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sounds/HitSound")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("64_efrae")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/1/use_blend = true
-
 [sub_resource type="Animation" id="Animation_iyhf2"]
 resource_name = "idle"
 loop_mode = 1
@@ -487,6 +462,105 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0, 5]
+}
+
+[sub_resource type="Animation" id="Animation_jn3q4"]
+resource_name = "jump"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"leave_floor"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_i6gc5"]
+resource_name = "land"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_ujd6u"]
+resource_name = "mid_air"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 3]
 }
 
 [sub_resource type="Animation" id="Animation_a6o66"]
@@ -638,9 +712,10 @@ tracks/5/keys = {
 _data = {
 &"RESET": SubResource("Animation_7brk7"),
 &"dodge": SubResource("Animation_6sb6f"),
-&"heal": SubResource("Animation_qtxjs"),
-&"hurt": SubResource("Animation_tehd1"),
 &"idle": SubResource("Animation_iyhf2"),
+&"jump": SubResource("Animation_jn3q4"),
+&"land": SubResource("Animation_i6gc5"),
+&"mid_air": SubResource("Animation_ujd6u"),
 &"possessing": SubResource("Animation_a6o66"),
 &"run": SubResource("Animation_jmeqb"),
 &"slide": SubResource("Animation_kxllk")
@@ -663,6 +738,7 @@ position = Vector2(0.33333588, 0.66666603)
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_vxsnf")
 animation = &"idle"
+script = ExtResource("5_a6o66")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=382071799]
 libraries/ = SubResource("AnimationLibrary_ujd6u")

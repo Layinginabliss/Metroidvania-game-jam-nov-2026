@@ -7,6 +7,7 @@ extends Creature
 @export var possessing := false
 @export var heal := false
 @export var sliding := false
+@export var jumping := false
 # --- #
 
 @onready var areas = get_node("Areas")
@@ -25,6 +26,7 @@ const MAX_FALL_SPEED := 2000.0
 var dodged_target: CharacterBody2D
 var losing_movement := false
 var dodge_enabled_against = {}
+var left_floor := false
 
 signal has_possession_of(target_creature)
 signal dodged(creature: CharacterBody2D)
@@ -45,6 +47,7 @@ func _input(event: InputEvent) -> void:
 		
 		elif event.is_action_pressed("jump") and is_on_floor() and not sliding:
 			velocity.y = JUMP_VELOCITY
+			jumping = true
 			
 		elif event.is_action_pressed("ability_1"):
 			ability_1()
@@ -57,6 +60,12 @@ func _physics_process(delta: float) -> void:
 	if not possessing:
 		if dodging:
 			_handle_dodge_movement(delta)
+		
+		if jumping and left_floor and is_on_floor():
+			left_floor = false
+			jumping = false
+			
+			
 		else:
 			apply_gravity(delta)
 			
@@ -131,6 +140,7 @@ func unpossess_creature():
 
 
 func take_damage():
+	sprite.flash(Color.RED)
 	hurt = true
 	Globals.player_health -= 1
 	await get_tree().create_timer(0.1).timeout #wait for animation tree to finish. There's probably a better way though
@@ -141,6 +151,7 @@ func take_damage():
 # health component
 func gain_health():
 	if Globals.player_health < Globals.HEALTH_MAX:
+		
 		Globals.player_health += 1
 		heal = true
 		await get_tree().create_timer(0.1).timeout #wait for animation tree to finish. There's probably a better way though
@@ -182,7 +193,11 @@ func slide():
 	if not sliding:
 		sliding = true
 		velocity.x = SLIDE_SPEED * direction
-	
+
+
+func leave_floor():
+	left_floor = true
+
 
 func enable_dodge_against(enemy: CharacterBody2D):
 	dodge_enabled_against[enemy] = true
